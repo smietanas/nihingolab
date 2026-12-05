@@ -1,0 +1,11 @@
+mediumphone • mediumphone • Generic      • android
+pixel7      • pixel7      • Google       • android
+pixel9      • pixel9      • Google       • android
+
+
+flutter emulators --launch pixel9
+
+adb devices
+
+adb kill-server
+adb start-server
