@@ -35,7 +35,7 @@ const List<GeneralTopic> generalTopics = [
   ),
   GeneralTopic(
     id: 'imasuArimasu',
-    label: 'います / あります – żywe i nieżywe',
+    label: 'Żywe\nNieżywe',
     icon: Icons.pets_rounded,
   ),
   GeneralTopic(
@@ -45,7 +45,7 @@ const List<GeneralTopic> generalTopics = [
   ),
   GeneralTopic(
     id: 'totemoAmari',
-    label: 'Bardzo i nie bardzo',
+    label: 'Bardzo\nnie bardzo',
     icon: Icons.tune_rounded,
   ),
   GeneralTopic(
@@ -55,7 +55,7 @@ const List<GeneralTopic> generalTopics = [
   ),
   GeneralTopic(
     id: 'poniewazKara',
-    label: 'Ponieważ / から',
+    label: 'Ponieważ',
     icon: Icons.chat_bubble_outline_rounded,
   ),
   GeneralTopic(
@@ -70,7 +70,7 @@ const List<GeneralTopic> generalTopics = [
   ),
   GeneralTopic(
     id: 'demonstratives',
-    label: 'これ / それ / あれ\nこの / その / あの',
+    label: 'to, tamto, ten, ta, tamta itp',
     icon: Icons.visibility_rounded,
   ),
 ];

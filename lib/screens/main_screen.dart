@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../components/bottom_menu.dart';
+import '../components/flip_category_tile.dart';
 import '../components/search_field.dart';
 import '../components/responsive_grid.dart';
 import '../components/square_category_tile.dart';
+import '../data/pin_library.dart';
 import 'kanji/kanji_screen.dart';
 import 'flashcards_screen.dart';
 import 'general/general_screen.dart';
@@ -95,7 +97,7 @@ class _MainScreenState extends State<MainScreen> {
       screen: () => const FlashcardsScreen(),
     ),
     (
-      label: 'Hiragana / Katakana',
+      label: 'Hiragana Katakana',
       icon: Icons.brush_rounded,
       screen: () => const KanaMenuScreen(),
     ),
@@ -114,12 +116,76 @@ class _MainScreenState extends State<MainScreen> {
   Widget _tileWidget(
     ({String label, IconData icon, Widget Function() screen}) tile,
   ) {
+    void onPressed() {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => tile.screen()),
+      );
+    }
+    final back = switch (tile.label) {
+      'Hiragana Katakana' => const Text(
+          'あ い う え お\nア イ ウ エ オ',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Color(0xFF7B1FA2),
+            fontSize: 12.5,
+            fontWeight: FontWeight.w800,
+            height: 1.5,
+          ),
+        ),
+      'Kanji' => const Text(
+          '日本語　漢字\n学生　先生',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Color(0xFF7B1FA2),
+            fontSize: 12.5,
+            fontWeight: FontWeight.w800,
+            height: 1.5,
+          ),
+        ),
+      'Szybka powtórka' => AnimatedBuilder(
+          animation: PinLibrary.instance,
+          builder: (context, _) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Podpiętych kategorii\ndo powtórki:',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Color(0xFF5C4632),
+                    fontSize: 11,
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${PinLibrary.instance.items.length}',
+                  style: const TextStyle(
+                    color: Color(0xFF7B1FA2),
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      _ => null,
+    };
+
+    if (back != null) {
+      return FlipCategoryTile(
+        label: tile.label,
+        icon: tile.icon,
+        back: back,
+        onPressed: onPressed,
+      );
+    }
+
     return SquareCategoryTile(
       label: tile.label,
       icon: tile.icon,
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => tile.screen()),
-      ),
+      onPressed: onPressed,
     );
   }
 

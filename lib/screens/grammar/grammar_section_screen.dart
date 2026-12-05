@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../components/bottom_menu.dart';
+import '../../components/category_back_tile.dart';
 import '../../components/search_field.dart';
 import '../../components/responsive_grid.dart';
-import '../../components/square_category_tile.dart';
 import '../../data/grammar_sections.dart';
 import 'grammar_topic_route.dart';
 
@@ -139,7 +139,7 @@ class _GrammarSectionScreenState extends State<GrammarSectionScreen> {
                           childAspectRatio: 1,
                           children: [
                             for (final topic in topics)
-                              SquareCategoryTile(
+                              CategoryBackTile(
                                 label: topic.label,
                                 icon: topic.icon,
                                 maxLines: 3,

@@ -1,0 +1,70 @@
+const Map<String, String> grammarBackLabels = <String, String>{
+  'Nominalizacja こと・の + が すき・じょうず': 'こと・の＋がすき・じょうず',
+  'Dawanie, otrzymywanie, pożyczanie i uczenie':
+      'あげる　かす　おしえる\nもらう　かりる　ならう',
+  'Położenie względem czegoś': 'うえ　した\nひだり　みぎ\nまえ　うしろ',
+  'Od… do… – から / まで': 'から　まで',
+  'Chęć zrobienia\n～たい': '～たい',
+  'Chęć posiadania\nほしい': 'ほしい',
+  'Zachęta\n～ましょう': '～ましょう',
+  'Propozycja\n～ませんか': '～ませんか',
+  'Łączenie przymiotników – ～くて、～で': '～くて、～で',
+  'Stopniowanie – いちばん': 'いちばん',
+  'Porównywanie より・ほうが': 'より・ほうが',
+  '～なります – stawać się': '～なります\nstawać się',
+  '～まえに – przed': '～まえに',
+  '～とき – kiedy': '～とき',
+  'Sposób robienia – ～かた': '～かた',
+  'Doświadczenie – ～たことがあります': '～た　ことが　あります',
+  'Forma て – łączenie czynności': '～て、～て、czasownik',
+  'Czynność ciągła – ～ています': '～ています',
+  'Mieć coś – をもっています': 'をもっています',
+  'Można – ～てもいいです': '～てもいいです',
+  'Nie można – ～てはいけません': '～ていけません',
+  'Prośba „nie rób” – ～ないでください': '～ないでください',
+  'Prośba – ～てください': '～てください',
+  'Zaraz po – ～てから': '～てから、…',
+  'Forma ない i obowiązki':
+      '～ない\n～なければなりません\n～なくてもいいです',
+  'Forma przecząca – ～ない': '～ない',
+  'Musieć – ～なければなりません': '～なければなりません',
+  'Nie trzeba – ～なくてもいいです': '～なくてもいいです',
+  'Wiele czynności – ～たり、～たりする': '～たり、～たり　する',
+};
+
+const Map<String, String> grammarDisplayLabels = <String, String>{
+  'Nominalizacja こと・の + が すき・じょうず': 'Nominalizacja',
+  'Dawanie, otrzymywanie, pożyczanie i uczenie':
+      'Dawanie, otrzymywanie,\npożyczanie i uczenie',
+  'Od… do… – から / まで': 'Od… do…',
+  'Chęć zrobienia\n～たい': 'Chęć zrobienia',
+  'Chęć posiadania\nほしい': 'Chęć posiadania',
+  'Zachęta\n～ましょう': 'Zachęta',
+  'Propozycja\n～ませんか': 'Propozycja',
+  'Łączenie przymiotników – ～くて、～で': 'Łączenie przymiotników',
+  'Stopniowanie – いちばん': 'Stopniowanie',
+  'Porównywanie より・ほうが': 'Porównywanie',
+  '～なります – stawać się': 'Stawać się',
+  '～まえに – przed': 'Przed',
+  '～とき – kiedy': 'Kiedy',
+  'Sposób robienia – ～かた': 'Sposób robienia',
+  'Doświadczenie – ～たことがあります': 'Doświadczenie',
+  'Forma łączna ～て': 'Forma łączna',
+  'Forma て – łączenie czynności': 'Łączenie czynności',
+  'Czynność ciągła – ～ています': 'Czynność ciągła',
+  'Mieć coś – をもっています': 'Mieć coś',
+  'Można – ～てもいいです': 'Można',
+  'Nie można – ～てはいけません': 'Nie można',
+  'Prośba „nie rób” – ～ないでください': 'Prośba „nie rób”',
+  'Prośba – ～てください': 'Prośba',
+  'Zaraz po – ～てから': 'Zaraz po',
+  'Forma przecząca – ～ない': 'Forma przecząca',
+  'Musieć – ～なければなりません': 'Musieć',
+  'Nie trzeba – ～なくてもいいです': 'Nie trzeba',
+  'Wiele czynności – ～たり、～たりする': 'Wiele czynności',
+};
+
+String? grammarBackLabel(String label) => grammarBackLabels[label];
+
+String grammarDisplayLabel(String label) =>
+    grammarDisplayLabels[label] ?? label;

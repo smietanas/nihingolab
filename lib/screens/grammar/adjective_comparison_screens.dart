@@ -17,6 +17,7 @@ class KuteScreen extends StatelessWidget {
           title: 'い → くて',
           color: Color(0xFF5C6BC0),
           description: 'Przymiotniki い: odcinamy い i dodajemy くて.',
+          strikeI: true,
           patterns: [
             _Pattern([
               _Part('い-przymiotnik', 'końcówka い', Color(0xFF5C6BC0)),
@@ -249,8 +250,9 @@ class _ComparisonScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
-                    section.title,
+                  child: _StrikeText(
+                    text: section.title,
+                    enabled: section.strikeI,
                     style: const TextStyle(
                       color: _accent,
                       fontSize: 16,
@@ -267,8 +269,9 @@ class _ComparisonScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  section.description,
+                _StrikeText(
+                  text: section.description,
+                  enabled: section.strikeI,
                   style: TextStyle(
                     color: _text.withValues(alpha: 0.8),
                     fontSize: 13,
@@ -284,7 +287,8 @@ class _ComparisonScreen extends StatelessWidget {
                       runSpacing: 8,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        for (final part in pattern.parts) _chip(part),
+                        for (final part in pattern.parts)
+                          _chip(part, section.strikeI),
                       ],
                     ),
                   ),
@@ -296,7 +300,7 @@ class _ComparisonScreen extends StatelessWidget {
     );
   }
 
-  Widget _chip(_Part part) {
+  Widget _chip(_Part part, bool strikeI) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
@@ -308,8 +312,9 @@ class _ComparisonScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            part.text,
+          _StrikeText(
+            text: part.text,
+            enabled: strikeI,
             style: TextStyle(
               color: part.color,
               fontSize: 14,
@@ -351,6 +356,39 @@ class _ComparisonScreen extends StatelessWidget {
   }
 }
 
+class _StrikeText extends StatelessWidget {
+  const _StrikeText({
+    required this.text,
+    required this.style,
+    required this.enabled,
+  });
+
+  final String text;
+  final TextStyle style;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!enabled || !text.contains('い')) {
+      return Text(text, style: style);
+    }
+
+    final spans = <TextSpan>[];
+    for (final part in text.split('い')) {
+      spans.add(TextSpan(text: part));
+      spans.add(
+        const TextSpan(
+          text: 'い',
+          style: TextStyle(decoration: TextDecoration.lineThrough),
+        ),
+      );
+    }
+    spans.removeLast();
+
+    return Text.rich(TextSpan(style: style, children: spans));
+  }
+}
+
 class _Part {
   const _Part(this.text, this.note, this.color, {this.romaji});
 
@@ -372,10 +410,12 @@ class _Section {
     required this.color,
     required this.description,
     required this.patterns,
+    this.strikeI = false,
   });
 
   final String title;
   final Color color;
   final String description;
   final List<_Pattern> patterns;
+  final bool strikeI;
 }

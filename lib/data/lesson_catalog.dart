@@ -251,11 +251,11 @@ const Set<String> _coreGeneralTitles = {
   'Przymiotniki',
   'Czasowniki',
   'Pytania – spis',
-  'これ / それ / あれ\nこの / その / あの',
-  'います / あります – żywe i nieżywe',
+  'to, tamto, ten, ta, tamta itp',
+  'Żywe\nNieżywe',
   'Stopniowanie',
-  'Bardzo i nie bardzo',
-  'Ponieważ / から',
+  'Bardzo\nnie bardzo',
+  'Ponieważ',
 };
 
 List<LessonInfo>? _cachedLessons;

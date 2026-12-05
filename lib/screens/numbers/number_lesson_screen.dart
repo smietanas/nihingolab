@@ -59,21 +59,21 @@ class NumberLessonScreen extends StatelessWidget {
     'Godziny': <String>['godzina', 'godziny', 'godzin'],
     'Ilość godzin': <String>['godzina', 'godziny', 'godzin'],
     'Minuty': <String>['minuta', 'minuty', 'minut'],
-    'Klasyfikatory – maszyny': <String>['maszyna', 'maszyny', 'maszyn'],
-    'Klasyfikatory – płaskie': <String>['arkusz', 'arkusze', 'arkuszy'],
-    'Klasyfikatory – długie': <String>[
+    'Klasyfikatory maszyny': <String>['maszyna', 'maszyny', 'maszyn'],
+    'Klasyfikatory płaskie': <String>['arkusz', 'arkusze', 'arkuszy'],
+    'Klasyfikatory długie': <String>[
       'długa rzecz',
       'długie rzeczy',
       'długich rzeczy',
     ],
-    'Klasyfikatory – ludzie': <String>['osoba', 'osoby', 'osób'],
-    'Klasyfikatory – okrągłe': <String>[
+    'Klasyfikatory ludzie': <String>['osoba', 'osoby', 'osób'],
+    'Klasyfikatory okrągłe': <String>[
       'okrągła rzecz',
       'okrągłe rzeczy',
       'okrągłych rzeczy',
     ],
-    'Klasyfikatory – kanciaste': <String>['pudełko', 'pudełka', 'pudełek'],
-    'Klasyfikatory – napoje': <String>['kawa', 'kawy', 'kaw'],
+    'Klasyfikatory kanciaste': <String>['pudełko', 'pudełka', 'pudełek'],
+    'Klasyfikatory napoje': <String>['kawa', 'kawy', 'kaw'],
   };
 
   static const Map<int, String> _ordinalDays = <int, String>{

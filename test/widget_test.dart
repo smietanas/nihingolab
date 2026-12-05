@@ -195,7 +195,8 @@ void main() {
   ) async {
     await _startApp(tester);
 
-    expect(find.byType(SquareCategoryTile), findsNWidgets(12));
+    expect(find.byType(SquareCategoryTile), findsNWidgets(9));
+    expect(find.byType(FlipCategoryTile), findsNWidgets(3));
     expect(find.text('Ogólne'), findsOneWidget);
     expect(find.text('Liczbowe'), findsOneWidget);
     expect(find.text('Gramatyki'), findsOneWidget);
@@ -205,7 +206,7 @@ void main() {
     expect(find.text('Odgadnij gramatyki'), findsOneWidget);
     expect(find.text('Zgadnij formę czasownika'), findsOneWidget);
     expect(find.text('Fiszki'), findsOneWidget);
-    expect(find.text('Hiragana / Katakana'), findsOneWidget);
+    expect(find.text('Hiragana Katakana'), findsOneWidget);
     expect(find.text('Kanji'), findsOneWidget);
     expect(find.text('Szybka powtórka'), findsOneWidget);
 
@@ -614,8 +615,8 @@ void main() {
     await _openGeneral(tester);
 
     expect(find.byType(GeneralScreen), findsOneWidget);
-    expect(find.byType(SquareCategoryTile), findsNWidgets(9));
-    expect(find.byType(FlipCategoryTile), findsNWidgets(3));
+    expect(find.byType(SquareCategoryTile), findsNWidgets(4));
+    expect(find.byType(FlipCategoryTile), findsNWidgets(8));
     expect(find.text('Partykuły'), findsOneWidget);
     expect(find.text('Przymiotniki'), findsOneWidget);
     expect(find.text('Czasowniki'), findsOneWidget);
@@ -655,10 +656,10 @@ void main() {
     await _openGeneral(tester);
 
     await tester.ensureVisible(
-      find.text('これ / それ / あれ\nこの / その / あの'),
+      find.text('to, tamto, ten, ta, tamta itp'),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('これ / それ / あれ\nこの / その / あの'));
+    await tester.tap(find.text('to, tamto, ten, ta, tamta itp'));
     await tester.pumpAndSettle();
 
     expect(find.text('これ・それ・あれ'), findsOneWidget);
@@ -674,10 +675,10 @@ void main() {
     await _openGeneral(tester);
 
     await tester.ensureVisible(
-      find.text('います / あります – żywe i nieżywe'),
+      find.text('Żywe\nNieżywe'),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('います / あります – żywe i nieżywe'));
+    await tester.tap(find.text('Żywe\nNieżywe'));
     await tester.pumpAndSettle();
 
     expect(
@@ -747,10 +748,10 @@ void main() {
     await _openGeneral(tester);
 
     await tester.ensureVisible(
-      find.text('Bardzo i nie bardzo'),
+      find.text('Bardzo\nnie bardzo'),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Bardzo i nie bardzo'));
+    await tester.tap(find.text('Bardzo\nnie bardzo'));
     await tester.pumpAndSettle();
 
     expect(find.text('とても'), findsOneWidget);
@@ -827,7 +828,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(GrammarScreen), findsOneWidget);
-    expect(find.byType(SquareCategoryTile), findsNWidgets(8));
+    expect(find.byType(SquareCategoryTile), findsNWidgets(7));
+    expect(find.byType(FlipCategoryTile), findsOneWidget);
     expect(
       find.text('Podstawowe konstrukcje i wyrażanie preferencji'),
       findsOneWidget,
@@ -848,10 +850,10 @@ void main() {
     await tester.enterText(find.byType(TextField), 'なります');
     await tester.pumpAndSettle();
 
-    expect(find.byType(SquareCategoryTile), findsOneWidget);
-    expect(find.text('～なります – stawać się'), findsOneWidget);
+    expect(find.byType(FlipCategoryTile), findsOneWidget);
+    expect(find.text('Stawać się'), findsOneWidget);
 
-    await tester.tap(find.text('～なります – stawać się'));
+    await tester.tap(find.text('Stawać się'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('さむく なります'), findsOneWidget);
@@ -870,7 +872,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Wiek');
     await tester.pumpAndSettle();
 
-    expect(find.byType(SquareCategoryTile), findsOneWidget);
+    expect(find.byType(FlipCategoryTile), findsOneWidget);
   });
 
   testWidgets('Narimasu grammar is available', (WidgetTester tester) async {
@@ -881,9 +883,9 @@ void main() {
     await tester.tap(find.text('Przymiotniki i porównywanie'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('～なります – stawać się'));
+    await tester.ensureVisible(find.text('Stawać się'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('～なります – stawać się'));
+    await tester.tap(find.text('Stawać się'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('さむく なります'), findsOneWidget);
@@ -908,7 +910,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(
-      find.text('Nominalizacja こと・の + が すき・じょうず'),
+      find.text('Nominalizacja'),
     );
     await tester.pumpAndSettle();
 
@@ -934,7 +936,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(
-      find.text('Dawanie, otrzymywanie, pożyczanie i uczenie'),
+      find.text('Dawanie, otrzymywanie,\npożyczanie i uczenie'),
     );
     await tester.pumpAndSettle();
 
@@ -963,7 +965,7 @@ void main() {
     await tester.tap(find.text('Forma て'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Mieć coś – をもっています'));
+    await tester.tap(find.text('Mieć coś'));
     await tester.pumpAndSettle();
 
     expect(find.text('を もっています – mieć / posiadać'), findsOneWidget);
@@ -1015,7 +1017,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Od… do… – から / まで'));
+    await tester.tap(find.text('Od… do…'));
     await tester.pumpAndSettle();
 
     expect(find.text('から・まで'), findsOneWidget);
@@ -1040,9 +1042,9 @@ void main() {
   ) async {
     await _openGeneral(tester);
 
-    await tester.ensureVisible(find.text('Ponieważ / から'));
+    await tester.ensureVisible(find.text('Ponieważ'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Ponieważ / から'));
+    await tester.tap(find.text('Ponieważ'));
     await tester.pumpAndSettle();
 
     expect(find.text('Partykuła から – ponieważ'), findsOneWidget);
@@ -1069,7 +1071,7 @@ void main() {
     await tester.tap(find.text('Chęci i propozycje'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Chęć zrobienia\n～たい'));
+    await tester.tap(find.text('Chęć zrobienia'));
     await tester.pumpAndSettle();
 
     expect(find.text('～たい / ～たくない'), findsOneWidget);
@@ -1081,7 +1083,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Wróć'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Zachęta\n～ましょう'));
+    await tester.tap(find.text('Zachęta'));
     await tester.pumpAndSettle();
 
     expect(find.text('～ましょう – chodźmy!'), findsOneWidget);
@@ -1146,7 +1148,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Chęci i propozycje'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Zachęta\n～ましょう'));
+    await tester.tap(find.text('Zachęta'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Powtórka'));
     await tester.pumpAndSettle();
@@ -1166,7 +1168,7 @@ void main() {
     await tester.tap(find.text('Forma ない i obowiązki'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Forma przecząca – ～ない'));
+    await tester.tap(find.text('Forma przecząca'));
     await tester.pumpAndSettle();
     expect(
       find.textContaining('Forma przecząca czasowników mówi'),
@@ -1175,7 +1177,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Wróć'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Musieć – ～なければなりません'));
+    await tester.tap(find.text('Musieć'));
     await tester.pumpAndSettle();
     expect(find.textContaining('oznacza obowiązek'), findsOneWidget);
   });
@@ -1190,7 +1192,7 @@ void main() {
     await tester.tap(find.text('Przymiotniki i porównywanie'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Porównywanie より・ほうが'));
+    await tester.tap(find.text('Porównywanie'));
     await tester.pumpAndSettle();
 
     expect(find.text('より'), findsWidgets);
@@ -1221,7 +1223,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Wróć'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Łączenie przymiotników – ～くて、～で'));
+    await tester.tap(find.text('Łączenie przymiotników'));
     await tester.pumpAndSettle();
 
     expect(find.text('くて'), findsOneWidget);
@@ -1245,7 +1247,7 @@ void main() {
     await tester.tap(find.text('Czas i kolejność czynności'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('～まえに – przed'));
+    await tester.tap(find.text('Przed'));
     await tester.pumpAndSettle();
 
     expect(find.text('Rzeczownik + の + まえに'), findsOneWidget);
@@ -1258,7 +1260,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Wróć'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Sposób robienia – ～かた'));
+    await tester.tap(find.text('Sposób robienia'));
     await tester.pumpAndSettle();
 
     expect(find.text('〜かた – sposób robienia'), findsOneWidget);
@@ -1279,7 +1281,7 @@ void main() {
     await tester.tap(find.text('Forma て'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Forma て – łączenie czynności'));
+    await tester.tap(find.text('Łączenie czynności'));
     await tester.pumpAndSettle();
 
     expect(
@@ -1294,7 +1296,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Wróć'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Można – ～てもいいです'));
+    await tester.tap(find.text('Można'));
     await tester.pumpAndSettle();
 
     expect(find.text('～ても いいです – można'), findsOneWidget);
@@ -1315,9 +1317,9 @@ void main() {
     await tester.tap(find.text('Forma て'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Zaraz po – ～てから'));
+    await tester.ensureVisible(find.text('Zaraz po'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Zaraz po – ～てから'));
+    await tester.tap(find.text('Zaraz po'));
     await tester.pumpAndSettle();
 
     expect(find.text('〜てから、kolejna czynność'), findsOneWidget);
@@ -1342,9 +1344,9 @@ void main() {
     await tester.tap(find.text('Forma て'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Forma łączna ～て'), findsOneWidget);
+    expect(find.text('Forma łączna'), findsOneWidget);
 
-    await tester.tap(find.text('Forma łączna ～て'));
+    await tester.tap(find.text('Forma łączna'));
     await tester.pumpAndSettle();
 
     expect(find.text('Czasowniki I-stopniowe'), findsOneWidget);
@@ -1462,8 +1464,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(GrammarSectionScreen), findsOneWidget);
+    expect(find.byType(FlipCategoryTile), findsNWidgets(3));
 
-    await tester.tap(find.text('Forma przecząca – ～ない'));
+    await tester.tap(find.text('Forma przecząca'));
     await tester.pumpAndSettle();
 
     expect(find.text('Czasowniki I-stopniowe'), findsOneWidget);
@@ -1978,9 +1981,9 @@ void main() {
   ) async {
     await _startApp(tester);
 
-    await tester.ensureVisible(find.text('Hiragana / Katakana'));
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Hiragana / Katakana'));
+    await tester.tap(find.text('Hiragana Katakana'));
     await tester.pumpAndSettle();
 
     expect(find.byType(KanaMenuScreen), findsOneWidget);
@@ -2005,9 +2008,9 @@ void main() {
   ) async {
     await _startApp(tester);
 
-    await tester.ensureVisible(find.text('Hiragana / Katakana'));
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Hiragana / Katakana'));
+    await tester.tap(find.text('Hiragana Katakana'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Hiragana'));
     await tester.pumpAndSettle();
@@ -2044,9 +2047,9 @@ void main() {
   ) async {
     await _startApp(tester);
 
-    await tester.ensureVisible(find.text('Hiragana / Katakana'));
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Hiragana / Katakana'));
+    await tester.tap(find.text('Hiragana Katakana'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Katakana'));
     await tester.pumpAndSettle();
@@ -2062,9 +2065,9 @@ void main() {
   ) async {
     await _startApp(tester);
 
-    await tester.ensureVisible(find.text('Hiragana / Katakana'));
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Hiragana / Katakana'));
+    await tester.tap(find.text('Hiragana Katakana'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Hiragana'));
     await tester.pumpAndSettle();
@@ -2989,14 +2992,36 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(NumbersScreen), findsOneWidget);
-    expect(find.byType(SquareCategoryTile), findsNWidgets(19));
+    expect(find.byType(SquareCategoryTile), findsNWidgets(2));
+    expect(find.byType(FlipCategoryTile), findsNWidgets(18));
     expect(find.text('Liczby'), findsOneWidget);
+    expect(find.text('Ilość razy'), findsOneWidget);
     expect(find.text('Wiek'), findsOneWidget);
     expect(find.text('Godziny'), findsOneWidget);
     expect(find.text('Minuty'), findsOneWidget);
     expect(find.text('Liczebniki porządkowe'), findsOneWidget);
-    expect(find.text('Klasyfikatory – maszyny'), findsOneWidget);
-    expect(find.text('Klasyfikatory – kanciaste'), findsOneWidget);
+    expect(find.text('Klasyfikatory maszyny'), findsOneWidget);
+    expect(find.text('Klasyfikatory kanciaste'), findsOneWidget);
+  });
+
+  testWidgets('Ilość razy lesson shows counters and frequency', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+    await tester.tap(find.text('Liczbowe'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Ilość razy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ilość razy'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('じゅっかい'), findsWidgets);
+    expect(
+      find.text('Ile razy w tygodniu czytasz książkę?'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('まいしゅう'), findsWidgets);
   });
 
   testWidgets('Ordinal numbers link to classifiers', (
@@ -3014,9 +3039,9 @@ void main() {
     expect(find.textContaining('klasyfikator + め'), findsOneWidget);
     expect(find.text('３人目'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Klasyfikatory – ludzie'));
+    await tester.ensureVisible(find.text('Klasyfikatory ludzie'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Klasyfikatory – ludzie'));
+    await tester.tap(find.text('Klasyfikatory ludzie'));
     await tester.pumpAndSettle();
 
     expect(
@@ -3066,9 +3091,9 @@ void main() {
     await tester.tap(find.text('Liczbowe'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Klasyfikatory – maszyny'));
+    await tester.ensureVisible(find.text('Klasyfikatory maszyny'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Klasyfikatory – maszyny'));
+    await tester.tap(find.text('Klasyfikatory maszyny'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('台 (だい / dai)'), findsOneWidget);

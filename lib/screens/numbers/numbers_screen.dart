@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../components/bottom_menu.dart';
+import '../../components/flip_category_tile.dart';
 import '../../components/search_field.dart';
 import '../../components/responsive_grid.dart';
 import '../../components/square_category_tile.dart';
@@ -19,6 +20,7 @@ class NumbersScreen extends StatefulWidget {
 
 class _NumbersScreenState extends State<NumbersScreen> {
   static const Color _accent = Color(0xFF8C5A2B);
+  static const Color _jpColor = Color(0xFF7B1FA2);
 
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
@@ -40,6 +42,56 @@ class _NumbersScreenState extends State<NumbersScreen> {
             ? TopicLessonScreen(topic: info)
             : NumberLessonScreen(topic: info, numberLesson: numberLesson),
       ),
+    );
+  }
+
+  Widget _tile(int index, NumberTopic topic) {
+    final backLabel = switch (topic.id) {
+      'timesCount' => '~かい',
+      'age' => '~さい',
+      'hours' => '~じ',
+      'minutes' => '~ふん　~ぷん',
+      'hourCount' => '~じかん',
+      'monthDay' => '~にち',
+      'weekCount' => '~しゅうかん',
+      'monthName' => '~がつ',
+      'monthCount' => '~げつ',
+      'yearCount' => '~ねん',
+      'ordinal' => 'klasyfikator + め',
+      'classMachines' => '~だい',
+      'classFlat' => '~まい',
+      'classLong' => '~ほん　~ぼん　~ぽん',
+      'classPeople' => '~にん',
+      'classRound' => '~つ',
+      'classSquare' => '~こ',
+      'classDrinks' => 'はい　ぱい　ばい',
+      _ => null,
+    };
+
+    if (backLabel != null) {
+      return FlipCategoryTile(
+        label: topic.label,
+        icon: topic.icon,
+        maxLines: 3,
+        back: Text(
+          backLabel,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: _jpColor,
+            fontSize: 12.5,
+            fontWeight: FontWeight.w800,
+            height: 1.4,
+          ),
+        ),
+        onPressed: () => _openTopic(index, topic),
+      );
+    }
+
+    return SquareCategoryTile(
+      label: topic.label,
+      icon: topic.icon,
+      maxLines: 3,
+      onPressed: () => _openTopic(index, topic),
     );
   }
 
@@ -127,15 +179,7 @@ class _NumbersScreenState extends State<NumbersScreen> {
                           childAspectRatio: 1,
                           children: [
                             for (final entry in topics)
-                              SquareCategoryTile(
-                                label: entry.topic.label,
-                                icon: entry.topic.icon,
-                                maxLines: 3,
-                                onPressed: () => _openTopic(
-                                  entry.index,
-                                  entry.topic,
-                                ),
-                              ),
+                              _tile(entry.index, entry.topic),
                           ],
                         ),
                       ),

@@ -14,6 +14,11 @@ class NumberTopic {
 
 const List<NumberTopic> numberTopics = [
   NumberTopic(id: 'numbers', label: 'Liczby', icon: Icons.calculate_rounded),
+  NumberTopic(
+    id: 'timesCount',
+    label: 'Ilość razy',
+    icon: Icons.repeat_rounded,
+  ),
   NumberTopic(id: 'age', label: 'Wiek', icon: Icons.cake_rounded),
   NumberTopic(id: 'hours', label: 'Godziny', icon: Icons.schedule_rounded),
   NumberTopic(id: 'minutes', label: 'Minuty', icon: Icons.timer_rounded),
@@ -59,37 +64,37 @@ const List<NumberTopic> numberTopics = [
   ),
   NumberTopic(
     id: 'classMachines',
-    label: 'Klasyfikatory – maszyny',
+    label: 'Klasyfikatory maszyny',
     icon: Icons.directions_car_rounded,
   ),
   NumberTopic(
     id: 'classFlat',
-    label: 'Klasyfikatory – płaskie',
+    label: 'Klasyfikatory płaskie',
     icon: Icons.credit_card_rounded,
   ),
   NumberTopic(
     id: 'classLong',
-    label: 'Klasyfikatory – długie',
+    label: 'Klasyfikatory długie',
     icon: Icons.straighten_rounded,
   ),
   NumberTopic(
     id: 'classPeople',
-    label: 'Klasyfikatory – ludzie',
+    label: 'Klasyfikatory ludzie',
     icon: Icons.people_rounded,
   ),
   NumberTopic(
     id: 'classRound',
-    label: 'Klasyfikatory – okrągłe',
+    label: 'Klasyfikatory okrągłe',
     icon: Icons.circle_outlined,
   ),
   NumberTopic(
     id: 'classSquare',
-    label: 'Klasyfikatory – kanciaste',
+    label: 'Klasyfikatory kanciaste',
     icon: Icons.square_outlined,
   ),
   NumberTopic(
     id: 'classDrinks',
-    label: 'Klasyfikatory – napoje',
+    label: 'Klasyfikatory napoje',
     icon: Icons.local_cafe_rounded,
   ),
 ];

@@ -462,7 +462,7 @@ const List<NumberLesson> numberLessons = [
     ],
   ),
   NumberLesson(
-    label: 'Klasyfikatory – maszyny',
+    label: 'Klasyfikatory maszyny',
     sections: [
       NumberSection(
         title: 'Liczebnik na maszyny – 台 (だい / dai)',
@@ -483,7 +483,7 @@ const List<NumberLesson> numberLessons = [
     ],
   ),
   NumberLesson(
-    label: 'Klasyfikatory – płaskie',
+    label: 'Klasyfikatory płaskie',
     sections: [
       NumberSection(
         title: 'Liczebnik na płaskie przedmioty – 枚 (まい / mai)',
@@ -504,7 +504,7 @@ const List<NumberLesson> numberLessons = [
     ],
   ),
   NumberLesson(
-    label: 'Klasyfikatory – długie',
+    label: 'Klasyfikatory długie',
     sections: [
       NumberSection(
         title: 'Liczebnik na długie przedmioty – 本 (ほん / hon)',
@@ -525,7 +525,7 @@ const List<NumberLesson> numberLessons = [
     ],
   ),
   NumberLesson(
-    label: 'Klasyfikatory – ludzie',
+    label: 'Klasyfikatory ludzie',
     sections: [
       NumberSection(
         title: 'Liczebnik na ludzi – 人 (にん / nin)',
@@ -546,7 +546,7 @@ const List<NumberLesson> numberLessons = [
     ],
   ),
   NumberLesson(
-    label: 'Klasyfikatory – okrągłe',
+    label: 'Klasyfikatory okrągłe',
     sections: [
       NumberSection(
         title: '〜つ – ogólny klasyfikator na okrągłe rzeczy',
@@ -567,7 +567,7 @@ const List<NumberLesson> numberLessons = [
     ],
   ),
   NumberLesson(
-    label: 'Klasyfikatory – kanciaste',
+    label: 'Klasyfikatory kanciaste',
     sections: [
       NumberSection(
         title: '〜個 (こ / ko) – ogólny klasyfikator na rzeczy kanciaste',
@@ -588,7 +588,7 @@ const List<NumberLesson> numberLessons = [
     ],
   ),
   NumberLesson(
-    label: 'Klasyfikatory – napoje',
+    label: 'Klasyfikatory napoje',
     sections: [
       NumberSection(
         title: '〜杯 (はい / hai) – hausty, drinki',
@@ -656,33 +656,97 @@ const List<NumberLesson> numberLessons = [
         ],
         links: [
           NumberLink(
-            label: 'Klasyfikatory – maszyny',
-            targetLabel: 'Klasyfikatory – maszyny',
+            label: 'Klasyfikatory maszyny',
+            targetLabel: 'Klasyfikatory maszyny',
           ),
           NumberLink(
-            label: 'Klasyfikatory – płaskie',
-            targetLabel: 'Klasyfikatory – płaskie',
+            label: 'Klasyfikatory płaskie',
+            targetLabel: 'Klasyfikatory płaskie',
           ),
           NumberLink(
-            label: 'Klasyfikatory – długie',
-            targetLabel: 'Klasyfikatory – długie',
+            label: 'Klasyfikatory długie',
+            targetLabel: 'Klasyfikatory długie',
           ),
           NumberLink(
-            label: 'Klasyfikatory – ludzie',
-            targetLabel: 'Klasyfikatory – ludzie',
+            label: 'Klasyfikatory ludzie',
+            targetLabel: 'Klasyfikatory ludzie',
           ),
           NumberLink(
-            label: 'Klasyfikatory – okrągłe',
-            targetLabel: 'Klasyfikatory – okrągłe',
+            label: 'Klasyfikatory okrągłe',
+            targetLabel: 'Klasyfikatory okrągłe',
           ),
           NumberLink(
-            label: 'Klasyfikatory – kanciaste',
-            targetLabel: 'Klasyfikatory – kanciaste',
+            label: 'Klasyfikatory kanciaste',
+            targetLabel: 'Klasyfikatory kanciaste',
           ),
           NumberLink(
-            label: 'Klasyfikatory – napoje',
-            targetLabel: 'Klasyfikatory – napoje',
+            label: 'Klasyfikatory napoje',
+            targetLabel: 'Klasyfikatory napoje',
           ),
+        ],
+      ),
+    ],
+  ),
+  NumberLesson(
+    label: 'Ilość razy',
+    sections: [
+      NumberSection(
+        title: '～回（かい）',
+        subtitle: 'Ilość razy',
+        rows: [
+          NumberRow(japanese: '～回', romaji: 'かい', note: 'raz, razy'),
+          NumberRow(japanese: '何回', romaji: 'なんかい', note: 'ile razy?'),
+        ],
+      ),
+      NumberSection(
+        title: 'Liczenie razy',
+        rows: [
+          NumberRow(japanese: '１回', romaji: 'いっかい', note: 'raz'),
+          NumberRow(japanese: '２回', romaji: 'にかい', note: 'dwa razy'),
+          NumberRow(japanese: '３回', romaji: 'さんかい', note: 'trzy razy'),
+          NumberRow(japanese: '４回', romaji: 'よんかい', note: 'cztery razy'),
+          NumberRow(japanese: '５回', romaji: 'ごかい', note: 'pięć razy'),
+          NumberRow(japanese: '６回', romaji: 'ろっかい', note: 'sześć razy'),
+          NumberRow(japanese: '７回', romaji: 'ななかい', note: 'siedem razy'),
+          NumberRow(japanese: '８回', romaji: 'はっかい', note: 'osiem razy'),
+          NumberRow(japanese: '９回', romaji: 'きゅうかい', note: 'dziewięć razy'),
+          NumberRow(japanese: '１０回', romaji: 'じゅっかい', note: 'dziesięć razy'),
+        ],
+      ),
+      NumberSection(
+        title: 'Pytanie',
+        rows: [
+          NumberRow(
+            japanese: '何回？',
+            romaji: 'しゅうに なんかいぐらい ほんを よみますか？',
+            note: 'Ile razy w tygodniu czytasz książkę?',
+          ),
+        ],
+      ),
+      NumberSection(
+        title: 'Określenia czasu',
+        rows: [
+          NumberRow(japanese: '週に', romaji: 'しゅうに', note: 'w tygodniu'),
+          NumberRow(
+            japanese: '一週間に',
+            romaji: 'いっしゅうかんに',
+            note: 'w ciągu jednego tygodnia',
+          ),
+          NumberRow(japanese: '月に', romaji: 'つきに', note: 'w miesiącu'),
+          NumberRow(
+            japanese: '一ヶ月に',
+            romaji: 'いっかげつに',
+            note: 'w ciągu jednego miesiąca',
+          ),
+          NumberRow(japanese: '一年に', romaji: 'いちねんに', note: 'w ciągu roku'),
+        ],
+      ),
+      NumberSection(
+        title: 'Częstotliwość',
+        subtitle: 'Przy まいしゅう i まいつき nie dodajemy partykuły に.',
+        rows: [
+          NumberRow(japanese: '毎週', romaji: 'まいしゅう', note: 'co tydzień'),
+          NumberRow(japanese: '毎月', romaji: 'まいつき', note: 'co miesiąc'),
         ],
       ),
     ],

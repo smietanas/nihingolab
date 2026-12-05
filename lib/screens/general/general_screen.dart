@@ -31,6 +31,7 @@ class GeneralScreen extends StatefulWidget {
 
 class _GeneralScreenState extends State<GeneralScreen> {
   static const Color _accent = Color(0xFF8C5A2B);
+  static const Color _text = Color(0xFF5C4632);
 
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
@@ -57,15 +58,15 @@ class _GeneralScreenState extends State<GeneralScreen> {
       'Partykuły' => const ParticlesScreen(),
       'Przymiotniki' => const AdjectivesScreen(),
       'Czasowniki' => const VerbsScreen(),
-      'います / あります – żywe i nieżywe' => const ImasuArimasuScreen(),
+      'Żywe\nNieżywe' => const ImasuArimasuScreen(),
       'Pytania – spis' => const QuestionWordsScreen(),
-      'これ / それ / あれ\nこの / その / あの' =>
+      'to, tamto, ten, ta, tamta itp' =>
         const DemonstrativesScreen(),
       'Stopniowanie' => const SukiKiraiScreen(),
-      'Bardzo i nie bardzo' => const TotemoAmariScreen(),
+      'Bardzo\nnie bardzo' => const TotemoAmariScreen(),
       'Coś, kiedyś, gdzieś itp.' => const CosKiedysScreen(),
       'Dni tygodnia' => const DaysOfWeekScreen(),
-      'Ponieważ / から' => const PoniewazKaraScreen(),
+      'Ponieważ' => const PoniewazKaraScreen(),
       'Miesiące' => const MonthsScreen(),
       _ => TopicLessonScreen(
           topic: LessonInfo(
@@ -75,6 +76,48 @@ class _GeneralScreenState extends State<GeneralScreen> {
           ),
         ),
     };
+  }
+
+  static const Color _jpColor = Color(0xFF7B1FA2);
+
+  Widget _backLine(String japanese, [String? polish]) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          japanese,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: _jpColor,
+            fontSize: 12.5,
+            fontWeight: FontWeight.w800,
+            height: 1.3,
+          ),
+        ),
+        if (polish != null)
+          Text(
+            polish,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: _text.withValues(alpha: 0.75),
+              fontSize: 10,
+              height: 1.2,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _backGroup(List<Widget> lines) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var index = 0; index < lines.length; index++) ...[
+          if (index > 0) const SizedBox(height: 8),
+          lines[index],
+        ],
+      ],
+    );
   }
 
   Widget _tile(GeneralTopic topic) {
@@ -88,26 +131,31 @@ class _GeneralScreenState extends State<GeneralScreen> {
             height: 1.5,
           ),
         ),
-      'Stopniowanie' => const Text(
-          'すき　きらい',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: _accent,
-            fontSize: 12.5,
-            fontWeight: FontWeight.w700,
-            height: 1.5,
-          ),
-        ),
-      'Bardzo i nie bardzo' => const Text(
-          'とても　あまり',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: _accent,
-            fontSize: 12.5,
-            fontWeight: FontWeight.w700,
-            height: 1.5,
-          ),
-        ),
+      'Przymiotniki' => _backGroup([
+          _backLine('~い'),
+          _backLine('~な'),
+        ]),
+      'Czasowniki' => _backGroup([
+          _backLine('いちだん'),
+          _backLine('ごだん'),
+        ]),
+      'Stopniowanie' => _backGroup([
+          _backLine('すき', 'lubić'),
+          _backLine('きらい', 'nie lubić'),
+        ]),
+      'Żywe\nNieżywe' => _backGroup([
+          _backLine('います', 'żywe'),
+          _backLine('あります', 'nieżywe'),
+        ]),
+      'Bardzo\nnie bardzo' => _backGroup([
+          _backLine('とても', 'bardzo'),
+          _backLine('あまり', 'nie bardzo'),
+        ]),
+      'Ponieważ' => _backLine('から', 'ponieważ'),
+      'to, tamto, ten, ta, tamta itp' => _backGroup([
+          _backLine('これ　それ　あれ'),
+          _backLine('この　その　あの'),
+        ]),
       _ => null,
     };
 
