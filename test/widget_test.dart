@@ -31,6 +31,7 @@ import 'package:nihingolab/data/lesson_catalog.dart';
 import 'package:nihingolab/data/listening_library.dart';
 import 'package:nihingolab/data/pin_library.dart';
 import 'package:nihingolab/data/questions_library.dart';
+import 'package:nihingolab/data/remote_list.dart';
 import 'package:nihingolab/data/sentences_library.dart';
 import 'package:nihingolab/data/verb_forms_library.dart';
 import 'package:nihingolab/main.dart';
@@ -1516,6 +1517,7 @@ void main() {
     expect(find.text('Fiszki'), findsOneWidget);
     expect(find.text('Zgadnij formę czasownika'), findsOneWidget);
     expect(find.text('Kopia zapasowa stanu'), findsOneWidget);
+    expect(find.text('Listy z internetu'), findsOneWidget);
     expect(find.text('Ogólne'), findsNothing);
     expect(find.text('Liczbowe'), findsNothing);
     expect(find.text('Gramatyki'), findsNothing);
@@ -3592,5 +3594,38 @@ void main() {
     expect(prefs.getBool('examples_initialized_v1'), isTrue);
     expect(prefs.getString('questions_v1'), contains('Test'));
     file.deleteSync();
+  });
+
+  testWidgets('Remote lists panel shows ready presets', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+    await tester.tap(find.byTooltip('Panel administratora'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Listy z internetu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Listy z internetu'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pytania'), findsOneWidget);
+    expect(find.text('Zdania'), findsOneWidget);
+  });
+
+  test('Remote list parser accepts raw and JSONBin envelopes', () {
+    const raw = '[{"jp":"なんじに　おきましたか","pl":"O której się obudziłeś?"}]';
+    final rawPairs = parseRemoteList(raw);
+    expect(rawPairs.length, 1);
+    expect(rawPairs.first.japanese, 'なんじに　おきましたか');
+    expect(rawPairs.first.polish, 'O której się obudziłeś?');
+
+    final wrapped =
+        '{"record":[{"jp":"なにをしましたか","pl":"Co dzisiaj robiłaś?"}],'
+        '"metadata":{"id":"test"}}';
+    final wrappedPairs = parseRemoteList(wrapped);
+    expect(wrappedPairs.length, 1);
+    expect(wrappedPairs.first.japanese, 'なにをしましたか');
+
+    expect(() => parseRemoteList('{"other":[]}'), throwsA(isA<FormatException>()));
   });
 }

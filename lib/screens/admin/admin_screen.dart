@@ -30,6 +30,7 @@ import '../../utils/grammar_guess_import.dart';
 import '../../utils/json_import.dart';
 import '../../utils/state_backup.dart';
 import 'lesson_admin_screen.dart';
+import 'remote_lists_admin_panel.dart';
 
 class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key});
@@ -552,8 +553,11 @@ class _AdminScreenState extends State<AdminScreen> {
             1 => 'Pytania',
             2 => 'Odgadnij ze słuchu',
              3 => 'Odgadnij gramatyki',
-             4 => 'Fiszki',
-             _ => 'Panel administratora',
+              4 => 'Fiszki',
+              5 => 'Zgadnij formę czasownika',
+              6 => 'Kanji',
+              7 => 'Listy z internetu',
+              _ => 'Panel administratora',
           };
 
     return Scaffold(
@@ -647,6 +651,8 @@ class _AdminScreenState extends State<AdminScreen> {
                           3 => _buildGrammarGuessAdmin(),
                           4 => _buildFlashcardsAdmin(),
                           5 => const VerbFormsAdminPanel(),
+                          6 => const KanjiAdminPanel(),
+                          7 => const RemoteListsAdminPanel(),
                           _ => const KanjiAdminPanel(),
                         },
                       ),
@@ -702,6 +708,11 @@ class _AdminScreenState extends State<AdminScreen> {
         label: 'Kanji',
         icon: Icons.font_download_rounded,
         onTap: () => setState(() => _section = 6),
+      ),
+      (
+        label: 'Listy z internetu',
+        icon: Icons.cloud_download_rounded,
+        onTap: () => setState(() => _section = 7),
       ),
       (
         label: 'Kopia zapasowa stanu',
