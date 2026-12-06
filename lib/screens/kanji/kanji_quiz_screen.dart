@@ -292,6 +292,7 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
     String character,
     String reading,
     String meaning,
+    List<String> readings,
   ) {
     final spans = <TextSpan>[];
     if (character.isNotEmpty && word.contains(character)) {
@@ -300,20 +301,59 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
         spans.add(TextSpan(text: parts[index]));
         if (index < parts.length - 1) {
           spans.add(
-          TextSpan(
-            text: character,
-            style: const TextStyle(
-              color: Color(0xFF7B1FA2),
-              fontWeight: FontWeight.w800,
+            TextSpan(
+              text: character,
+              style: const TextStyle(
+                color: Color(0xFF7B1FA2),
+                fontWeight: FontWeight.w800,
+              ),
             ),
-          ),
           );
         }
       }
     } else {
       spans.add(TextSpan(text: word));
     }
-    spans.add(TextSpan(text: ' ($reading) – $meaning'));
+
+    final normalizedReading = _toHiragana(reading);
+    final matchedReading = readings
+        .map(_toHiragana)
+        .where((item) => item.isNotEmpty && normalizedReading.contains(item))
+        .toList();
+
+    spans.add(const TextSpan(text: ' ('));
+    if (matchedReading.isNotEmpty) {
+      final segment = matchedReading.first;
+      final start = normalizedReading.indexOf(segment);
+      spans.add(TextSpan(text: reading.substring(0, start)));
+      spans.add(
+        TextSpan(
+          text: reading.substring(start, start + segment.length),
+          style: const TextStyle(
+            color: Color(0xFF7B1FA2),
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      );
+      spans.add(
+        TextSpan(
+          text: reading.substring(start + segment.length),
+        ),
+      );
+    } else if (word.length == 1) {
+      spans.add(
+        TextSpan(
+          text: reading,
+          style: const TextStyle(
+            color: Color(0xFF7B1FA2),
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      );
+    } else {
+      spans.add(TextSpan(text: reading));
+    }
+    spans.add(TextSpan(text: ') – $meaning'));
 
     return Text.rich(
       TextSpan(
@@ -325,6 +365,18 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
         children: spans,
       ),
     );
+  }
+
+  String _toHiragana(String text) {
+    final buffer = StringBuffer();
+    for (final unit in text.codeUnits) {
+      if (unit >= 0x30A1 && unit <= 0x30F6) {
+        buffer.writeCharCode(unit - 0x60);
+      } else {
+        buffer.writeCharCode(unit);
+      }
+    }
+    return buffer.toString();
   }
 
   Widget _answerCard(KanjiEntry entry) {
@@ -370,8 +422,13 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
           ),
           for (final example in entry.examples.take(2)) ...[
             const SizedBox(height: 6),
-            _exampleText(example.word, entry.character, example.reading,
-                example.meaning),
+            _exampleText(
+              example.word,
+              entry.character,
+              example.reading,
+              example.meaning,
+              entry.readings,
+            ),
           ],
         ],
       ),
