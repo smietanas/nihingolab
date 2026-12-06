@@ -13,6 +13,7 @@ import '../../components/deck_picker.dart';
 import '../../components/kanji_admin_panel.dart';
 import '../../components/search_field.dart';
 import '../../components/square_category_tile.dart';
+import '../../components/update_gate.dart';
 import '../../components/verb_forms_admin_panel.dart';
 import '../../data/app_settings.dart';
 import '../../data/flashcard_library.dart';
@@ -30,6 +31,7 @@ import '../../utils/grammar_guess_import.dart';
 import '../../utils/json_import.dart';
 import '../../utils/state_backup.dart';
 import 'lesson_admin_screen.dart';
+import 'feedback_screen.dart';
 import 'remote_lists_admin_panel.dart';
 
 class AdminScreen extends StatefulWidget {
@@ -713,6 +715,25 @@ class _AdminScreenState extends State<AdminScreen> {
         label: 'Listy z internetu',
         icon: Icons.cloud_download_rounded,
         onTap: () => setState(() => _section = 7),
+      ),
+      (
+        label: 'Wyślij feedback',
+        icon: Icons.feedback_rounded,
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const FeedbackScreen()),
+          );
+        },
+      ),
+      (
+        label: 'Sprawdź aktualizację',
+        icon: Icons.system_update_rounded,
+        onTap: () {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Sprawdzam aktualizację…')),
+          );
+          UpdateGate.requestCheck();
+        },
       ),
       (
         label: 'Kopia zapasowa stanu',

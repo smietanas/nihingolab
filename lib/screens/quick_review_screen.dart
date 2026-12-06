@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../components/bottom_menu.dart';
+import '../components/app_guide.dart';
 import '../components/flip_category_tile.dart';
 import '../components/responsive_grid.dart';
 import '../data/pin_card_labels.dart';
@@ -45,6 +46,12 @@ class QuickReviewScreen extends StatelessWidget {
                           letterSpacing: 0.3,
                         ),
                       ),
+                    ),
+                    IconButton(
+                      onPressed: () => AppGuide.show(context, initialPage: 2),
+                      icon: const Icon(Icons.help_outline_rounded),
+                      color: AppColors.accent,
+                      tooltip: 'Jak działa powtórka?',
                     ),
                     IconButton(
                       onPressed: () => _createGroup(context),

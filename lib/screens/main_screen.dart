@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../components/bottom_menu.dart';
 import '../components/flip_category_tile.dart';
+import '../components/update_gate.dart';
 import '../components/search_field.dart';
 import '../components/responsive_grid.dart';
 import '../components/square_category_tile.dart';
@@ -33,6 +34,14 @@ class _MainScreenState extends State<MainScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
   bool _searchVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      UpdateGate.requestCheck();
+    });
+  }
 
   @override
   void dispose() {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'components/update_gate.dart';
 import 'data/app_settings.dart';
 import 'data/examples_library.dart';
 import 'data/flashcard_library.dart';
@@ -46,6 +47,8 @@ class MyApp extends StatelessWidget {
           title: 'NihingoLab',
           theme: AppTheme.light(),
           initialRoute: '/welcome',
+          builder: (context, child) =>
+              UpdateGate(child: child ?? const SizedBox.shrink()),
           routes: {
             '/welcome': (_) => const WelcomeScreen(),
             '/main': (_) => const MainScreen(),

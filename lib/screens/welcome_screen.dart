@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import '../components/app_guide.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -132,8 +135,17 @@ class WelcomeScreen extends StatelessWidget {
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(
-                        onPressed: () =>
-                            Navigator.of(context).pushReplacementNamed('/main'),
+                        onPressed: () async {
+                          if (kReleaseMode && await AppGuide.shouldShow()) {
+                            await AppGuide.markShown();
+                            if (context.mounted) {
+                              await AppGuide.show(context);
+                            }
+                          }
+                          if (context.mounted) {
+                            Navigator.of(context).pushReplacementNamed('/main');
+                          }
+                        },
                         style: FilledButton.styleFrom(
                           backgroundColor: _accent,
                           foregroundColor: Colors.white,

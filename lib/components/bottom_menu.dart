@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
+import '../components/app_guide.dart';
 import '../screens/admin/admin_screen.dart';
 import '../screens/common/info_screen.dart';
 
@@ -82,6 +83,12 @@ class _BottomMenuState extends State<BottomMenu> {
       icon: Icons.admin_panel_settings_rounded,
       tooltip: 'Panel administratora',
       onTap: _openAdmin,
+    ));
+
+    items.add((
+      icon: Icons.help_outline_rounded,
+      tooltip: 'Przewodnik',
+      onTap: () => AppGuide.show(context),
     ));
 
     return items;
