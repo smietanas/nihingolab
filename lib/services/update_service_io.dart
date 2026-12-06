@@ -45,10 +45,29 @@ Future<void> downloadAndInstall(String url) async {
 
   final request = http.Request('GET', Uri.parse(url));
   final response = await http.Client().send(request);
+  if (response.statusCode != 200) {
+    throw Exception('Plik aktualizacji niedostępny (HTTP ${response.statusCode})');
+  }
+
   final sink = file.openWrite();
-  await response.stream.pipe(sink);
-  await sink.flush();
-  await sink.close();
+  try {
+    await response.stream.pipe(sink);
+    await sink.flush();
+  } finally {
+    await sink.close();
+  }
+
+  final bytes = await file.openRead(0, 2).toList();
+  final isApk =
+      bytes.isNotEmpty &&
+      bytes.first.isNotEmpty &&
+      bytes.first[0] == 0x50 &&
+      bytes.first.length > 1 &&
+      bytes.first[1] == 0x4b;
+  if (!isApk) {
+    file.deleteSync();
+    throw Exception('Pobrany plik nie jest poprawnym APK');
+  }
 
   await OpenFilex.open(
     file.path,
