@@ -79,7 +79,7 @@ class _UpdateGateState extends State<UpdateGate> {
           title: const Text('Dostępna aktualizacja'),
           content: Text(
             'Nowa wersja ${info.version} jest gotowa. '
-            'Pobierz ją i zainstaluj, aby zachować swoje dane.',
+            'Zaktualizuj aplikację, aby być zawsze na bieżąco.',
           ),
           actions: [
             TextButton(

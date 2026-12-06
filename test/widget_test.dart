@@ -261,7 +261,7 @@ void main() {
     await tester.tap(find.byType(OutlinedButton).first);
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Odczyty:'), findsOneWidget);
+    expect(find.textContaining('Czytania:'), findsOneWidget);
     expect(find.text('Losuj następne'), findsOneWidget);
 
     await tester.tap(find.text('Losuj następne'));

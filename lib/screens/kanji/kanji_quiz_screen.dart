@@ -53,10 +53,13 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
 
     final entry = pool[_random.nextInt(pool.length)];
     final distractors = <String>[];
-    final candidates = _allEntries.where(
-      (item) => item.meaning.trim().toLowerCase() !=
-          entry.meaning.trim().toLowerCase(),
-    );
+    final candidates = _allEntries
+        .where(
+          (item) => item.meaning.trim().toLowerCase() !=
+              entry.meaning.trim().toLowerCase(),
+        )
+        .toList();
+    candidates.shuffle(_random);
 
     for (final candidate in candidates) {
       if (distractors.length >= 3) break;
@@ -284,6 +287,46 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
     );
   }
 
+  Widget _exampleText(
+    String word,
+    String character,
+    String reading,
+    String meaning,
+  ) {
+    final spans = <TextSpan>[];
+    if (character.isNotEmpty && word.contains(character)) {
+      final parts = word.split(character);
+      for (var index = 0; index < parts.length; index++) {
+        spans.add(TextSpan(text: parts[index]));
+        if (index < parts.length - 1) {
+          spans.add(
+          TextSpan(
+            text: character,
+            style: const TextStyle(
+              color: Color(0xFF7B1FA2),
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          );
+        }
+      }
+    } else {
+      spans.add(TextSpan(text: word));
+    }
+    spans.add(TextSpan(text: ' ($reading) – $meaning'));
+
+    return Text.rich(
+      TextSpan(
+        style: const TextStyle(
+          color: AppColors.text,
+          fontSize: 13,
+          height: 1.4,
+        ),
+        children: spans,
+      ),
+    );
+  }
+
   Widget _answerCard(KanjiEntry entry) {
     final correct = _selected == entry.meaning.trim();
     return Container(
@@ -318,7 +361,7 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Odczyty: ${entry.readings.join(' · ')}',
+            'Czytania: ${entry.readings.join(' · ')}',
             style: const TextStyle(color: AppColors.text, fontSize: 13.5),
           ),
           Text(
@@ -327,14 +370,8 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
           ),
           for (final example in entry.examples.take(2)) ...[
             const SizedBox(height: 6),
-            Text(
-              '${example.word} (${example.reading}) – ${example.meaning}',
-              style: const TextStyle(
-                color: AppColors.text,
-                fontSize: 13,
-                height: 1.4,
-              ),
-            ),
+            _exampleText(example.word, entry.character, example.reading,
+                example.meaning),
           ],
         ],
       ),
