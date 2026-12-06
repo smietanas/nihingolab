@@ -238,6 +238,36 @@ void main() {
     expect(find.byType(KanjiScreen), findsOneWidget);
     expect(find.text('Kanji JLPT'), findsOneWidget);
     expect(find.text('Moje talie'), findsOneWidget);
+    expect(find.text('Odgadnij'), findsOneWidget);
+  });
+
+  testWidgets('Kanji quiz shows four choices, answer and next draw', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.ensureVisible(find.text('Kanji'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kanji'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Odgadnij'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Odgadnij kanji'), findsOneWidget);
+    expect(find.text('Co znaczy ten znak?'), findsOneWidget);
+    expect(find.byType(OutlinedButton), findsNWidgets(4));
+
+    await tester.tap(find.byType(OutlinedButton).first);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Odczyty:'), findsOneWidget);
+    expect(find.text('Losuj następne'), findsOneWidget);
+
+    await tester.tap(find.text('Losuj następne'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(OutlinedButton), findsNWidgets(4));
   });
 
   test('Kanji library starts empty and manages lists', () {

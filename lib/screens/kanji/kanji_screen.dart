@@ -5,6 +5,7 @@ import '../../components/square_category_tile.dart';
 import '../../theme/app_theme.dart';
 import 'kanji_decks_screen.dart';
 import 'kanji_levels_screen.dart';
+import 'kanji_quiz_screen.dart';
 
 class KanjiScreen extends StatelessWidget {
   const KanjiScreen({super.key});
@@ -78,6 +79,17 @@ class KanjiScreen extends StatelessWidget {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (_) => const KanjiDecksScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                      SquareCategoryTile(
+                        label: 'Odgadnij',
+                        icon: Icons.quiz_rounded,
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const KanjiQuizScreen(),
                             ),
                           );
                         },
