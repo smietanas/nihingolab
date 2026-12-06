@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'components/update_gate.dart';
+import 'navigation.dart';
 import 'data/app_settings.dart';
 import 'data/examples_library.dart';
 import 'data/flashcard_library.dart';
@@ -45,6 +46,7 @@ class MyApp extends StatelessWidget {
       builder: (context, _) => _PersistenceFlush(
         child: MaterialApp(
           title: 'NihingoLab',
+          navigatorKey: appNavigatorKey,
           theme: AppTheme.light(),
           initialRoute: '/welcome',
           builder: (context, child) =>

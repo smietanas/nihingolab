@@ -732,7 +732,7 @@ class _AdminScreenState extends State<AdminScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Sprawdzam aktualizację…')),
           );
-          UpdateGate.requestCheck();
+          UpdateGate.requestCheck(showResult: true);
         },
       ),
       (

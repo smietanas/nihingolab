@@ -3,14 +3,19 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../navigation.dart';
 import '../services/update_service.dart';
 
 class UpdateGate extends StatefulWidget {
   const UpdateGate({super.key, required this.child});
 
   static final ValueNotifier<int> checkRequested = ValueNotifier<int>(0);
+  static bool _showResultOnNextCheck = false;
 
-  static void requestCheck() => checkRequested.value++;
+  static void requestCheck({bool showResult = false}) {
+    _showResultOnNextCheck = showResult;
+    checkRequested.value++;
+  }
 
   final Widget child;
 
@@ -21,6 +26,7 @@ class UpdateGate extends StatefulWidget {
 class _UpdateGateState extends State<UpdateGate> {
   bool _checked = false;
   bool _busy = false;
+  bool _showResult = false;
 
   @override
   void initState() {
@@ -30,6 +36,8 @@ class _UpdateGateState extends State<UpdateGate> {
 
   void _onRequested() {
     _checked = false;
+    _showResult = UpdateGate._showResultOnNextCheck;
+    UpdateGate._showResultOnNextCheck = false;
     unawaited(_check());
   }
 
@@ -39,12 +47,28 @@ class _UpdateGateState extends State<UpdateGate> {
     super.dispose();
   }
 
+  BuildContext? get _dialogContext => appNavigatorKey.currentContext;
+
+  void _message(String text) {
+    final context = _dialogContext;
+    if (context == null) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(text)),
+    );
+  }
+
   Future<void> _check() async {
     if (_checked || !kReleaseMode) return;
+    final context = _dialogContext;
+    if (context == null) return;
     _checked = true;
 
     final info = await checkForUpdate();
-    if (!mounted || info == null) return;
+    if (!context.mounted) return;
+    if (info == null) {
+      if (_showResult) _message('Nie znaleziono nowszej wersji lub brak połączenia');
+      return;
+    }
 
     bool? update;
     try {
@@ -52,24 +76,25 @@ class _UpdateGateState extends State<UpdateGate> {
         context: context,
         barrierDismissible: false,
         builder: (dialogContext) => AlertDialog(
-        title: const Text('Dostępna aktualizacja'),
-        content: Text(
-          'Nowa wersja ${info.version} jest gotowa. '
-          'Pobierz ją i zainstaluj, aby zachować swoje dane.',
+          title: const Text('Dostępna aktualizacja'),
+          content: Text(
+            'Nowa wersja ${info.version} jest gotowa. '
+            'Pobierz ją i zainstaluj, aby zachować swoje dane.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('Później'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: const Text('Aktualizuj'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Później'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Aktualizuj'),
-          ),
-        ],
-      ),
-    );
+      );
     } catch (_) {
+      if (_showResult) _message('Nie udało się pokazać dialogu aktualizacji');
       return;
     }
 
@@ -79,15 +104,11 @@ class _UpdateGateState extends State<UpdateGate> {
   }
 
   Future<void> _download(String url) async {
-    setState(() => _busy = true);
+    if (mounted) setState(() => _busy = true);
     try {
       await downloadAndInstall(url);
     } catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Nie udało się pobrać aktualizacji: $error')),
-        );
-      }
+      _message('Nie udało się pobrać aktualizacji: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
