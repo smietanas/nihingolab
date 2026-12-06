@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
+import '../../components/bottom_menu.dart';
 import '../../data/kana.dart';
 
 class KanaMicExerciseScreen extends StatefulWidget {
@@ -454,6 +455,7 @@ class _KanaMicExerciseScreenState extends State<KanaMicExerciseScreen> {
                   ),
                 ),
               ),
+              const BottomMenu(),
             ],
           ),
         ),

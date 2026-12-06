@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../components/bottom_menu.dart';
 import '../../components/kana_scroll_rail.dart';
 import '../../data/kana.dart';
 
@@ -156,11 +157,12 @@ class _KanaChartScreenState extends State<KanaChartScreen> {
                         ),
                       ),
                     ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+                   ],
+                 ),
+               ),
+               const BottomMenu(),
+             ],
+           ),
         ),
       ),
     );

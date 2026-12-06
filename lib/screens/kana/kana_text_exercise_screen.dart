@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../components/bottom_menu.dart';
 import '../../components/kana_scroll_rail.dart';
 import '../../components/square_category_tile.dart';
 import '../../data/kana.dart';
@@ -194,6 +195,7 @@ class _KanaTextExerciseScreenState extends State<KanaTextExerciseScreen> {
                     ? _buildModeSelection()
                     : _buildExercise(),
               ),
+              const BottomMenu(),
             ],
           ),
         ),

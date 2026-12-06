@@ -10,6 +10,7 @@ import 'data/grammar_guess_library.dart';
 import 'data/listening_library.dart';
 import 'data/pin_library.dart';
 import 'data/questions_library.dart';
+import 'data/review_groups_library.dart';
 import 'data/sentences_library.dart';
 import 'data/verb_forms_library.dart';
 import 'screens/main_screen.dart';
@@ -25,6 +26,7 @@ Future<void> main() async {
   await ExamplesLibrary.instance.load();
   await GrammarGuessLibrary.instance.load();
   await PinLibrary.instance.load();
+  await ReviewGroupsLibrary.instance.load();
   await FlashcardLibrary.instance.load();
   await VerbFormsLibrary.instance.load();
   await KanjiLibrary.instance.load();

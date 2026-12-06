@@ -92,17 +92,17 @@ class _BottomMenuState extends State<BottomMenu> {
     final items = _items();
 
     return Container(
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: 5),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(24),
+              top: Radius.circular(16),
             ),
             boxShadow: [
               BoxShadow(
                 color: Colors.brown.withValues(alpha: 0.12),
-                blurRadius: 16,
-                offset: const Offset(0, -4),
+                blurRadius: 8,
+                offset: const Offset(0, -2),
               ),
             ],
           ),
@@ -150,14 +150,14 @@ class _BottomMenuItem extends StatelessWidget {
         message: tooltip,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
           decoration: BoxDecoration(
             color: selected ? const Color(0xFFF3E2C6) : Colors.transparent,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(
             icon,
-            size: 26,
+            size: 23,
             color: selected
                 ? _BottomMenuState._accent
                 : _BottomMenuState._inactive,

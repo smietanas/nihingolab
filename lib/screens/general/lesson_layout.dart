@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 
+import '../../components/bottom_menu.dart';
 import '../../components/expandable_info_button.dart';
 import '../../components/particle_text.dart';
 import '../../data/app_settings.dart';
@@ -180,7 +181,8 @@ class _LessonLayoutState extends State<LessonLayout> {
                   onGoHome: () =>
                       Navigator.of(context).popUntil((route) => route.isFirst),
                 ),
-            ],
+               const BottomMenu(),
+             ],
           ),
         ),
       ),

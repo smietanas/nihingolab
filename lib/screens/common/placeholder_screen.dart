@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../components/bottom_menu.dart';
+
 const Color _accent = Color(0xFF8C5A2B);
 const Color _text = Color(0xFF5C4632);
 
@@ -83,6 +85,7 @@ class PlaceholderScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              const BottomMenu(),
             ],
           ),
         ),

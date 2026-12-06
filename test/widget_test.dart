@@ -3237,6 +3237,8 @@ void main() {
     expect(find.byType(ExpandableInfoButton), findsNWidgets(10));
     expect(find.text('は (wa)', findRichText: true), findsOneWidget);
 
+    await tester.ensureVisible(find.text('は (wa)', findRichText: true));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('は (wa)', findRichText: true));
     await tester.pumpAndSettle();
 
@@ -3285,6 +3287,31 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Partykuły'), findsOneWidget);
+    expect(find.byType(FlipCategoryTile), findsNWidgets(1));
+
+    await tester.tap(find.byTooltip('Nowa grupa'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Gramatyka');
+    await tester.tap(find.text('Utwórz'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Gramatyka'), findsOneWidget);
+    expect(find.text('0 lekcji'), findsOneWidget);
+
+    final pinTile = find.byType(FlipCategoryTile).first;
+    final from = tester.getCenter(pinTile);
+    final to = tester.getCenter(find.text('Gramatyka'));
+    await tester.drag(pinTile, to - from);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Partykuły'), findsNothing);
+    expect(find.text('1 lekcji'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Usuń grupę'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Usuń'));
+    await tester.pumpAndSettle();
+    expect(find.text('Partykuły'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Odepnij'));
     await tester.pumpAndSettle();
@@ -3327,7 +3354,7 @@ void main() {
 
     expect(find.textContaining('Tematem zdania', findRichText: true), findsNothing);
 
-    await tester.tap(find.byTooltip('Ekran główny'));
+    await tester.tap(find.byTooltip('Ekran główny').last);
     await tester.pumpAndSettle();
 
     expect(find.byType(MainScreen), findsOneWidget);
