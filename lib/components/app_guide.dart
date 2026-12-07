@@ -81,6 +81,7 @@ class AppGuide {
   }) {
     return Navigator.of(context).push(
       MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/guide'),
         builder: (_) => _GuideScreen(initialPage: initialPage),
       ),
     );

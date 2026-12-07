@@ -109,6 +109,7 @@ class _LessonLayoutState extends State<LessonLayout> {
                       onPressed: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(
+                            settings: const RouteSettings(name: '/admin'),
                             builder: (_) => LessonAdminScreen(
                               lesson: lessonInfoFor(
                                 widget.lessonId,

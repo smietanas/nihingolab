@@ -19,7 +19,19 @@ class _BottomMenuState extends State<BottomMenu> {
   static const Color _accent = AppColors.accent;
   static const Color _inactive = AppColors.inactive;
 
-  String? _selectedLabel;
+  String? get _currentRoute => ModalRoute.of(context)?.settings.name;
+
+  String get _highlightedRoute {
+    final route = _currentRoute;
+    if (route != null &&
+        (route == '/admin' ||
+            route == '/info/app' ||
+            route == '/info/author' ||
+            route == '/guide')) {
+      return route;
+    }
+    return '/main';
+  }
 
   void _goHome() {
     final navigator = Navigator.of(context);
@@ -31,13 +43,17 @@ class _BottomMenuState extends State<BottomMenu> {
 
   void _openAdmin() {
     Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const AdminScreen()),
+      MaterialPageRoute(
+        settings: const RouteSettings(name: '/admin'),
+        builder: (_) => const AdminScreen(),
+      ),
     );
   }
 
   void _openInfo() {
     Navigator.of(context).push(
       MaterialPageRoute(
+        settings: const RouteSettings(name: '/info/app'),
         builder: (_) => const InfoScreen(
           title: 'O aplikacji',
           body: appInfoText,
@@ -50,6 +66,7 @@ class _BottomMenuState extends State<BottomMenu> {
   void _openAuthor() {
     Navigator.of(context).push(
       MaterialPageRoute(
+        settings: const RouteSettings(name: '/info/author'),
         builder: (_) => const InfoScreen(
           title: 'O autorze',
           body: authorInfoText,
@@ -59,11 +76,22 @@ class _BottomMenuState extends State<BottomMenu> {
     );
   }
 
-  List<({IconData icon, String tooltip, VoidCallback onTap})> _items() {
-    final items = <({IconData icon, String tooltip, VoidCallback onTap})>[
+  List<({
+    IconData icon,
+    String tooltip,
+    String routeName,
+    VoidCallback onTap,
+  })> _items() {
+    final items = <({
+      IconData icon,
+      String tooltip,
+      String routeName,
+      VoidCallback onTap,
+    })>[
       (
         icon: Icons.home_rounded,
         tooltip: 'Ekran główny',
+        routeName: '/main',
         onTap: _goHome,
       ),
     ];
@@ -71,23 +99,27 @@ class _BottomMenuState extends State<BottomMenu> {
     items.add((
       icon: Icons.quiz_rounded,
       tooltip: 'O aplikacji',
+      routeName: '/info/app',
       onTap: _openInfo,
     ));
     items.add((
       icon: Icons.person_rounded,
       tooltip: 'O autorze',
+      routeName: '/info/author',
       onTap: _openAuthor,
     ));
 
     items.add((
       icon: Icons.admin_panel_settings_rounded,
       tooltip: 'Panel administratora',
+      routeName: '/admin',
       onTap: _openAdmin,
     ));
 
     items.add((
       icon: Icons.help_outline_rounded,
       tooltip: 'Przewodnik',
+      routeName: '/guide',
       onTap: () => AppGuide.show(context),
     ));
 
@@ -122,9 +154,9 @@ class _BottomMenuState extends State<BottomMenu> {
                   _BottomMenuItem(
                     icon: item.icon,
                     tooltip: item.tooltip,
-                    selected: _selectedLabel == item.tooltip,
+                    selected: _highlightedRoute == item.routeName,
                     onTap: () {
-                      setState(() => _selectedLabel = item.tooltip);
+                      if (_currentRoute == item.routeName) return;
                       item.onTap();
                     },
                   ),
