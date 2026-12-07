@@ -12,6 +12,7 @@ import '../../components/bottom_menu.dart';
 import '../../components/deck_picker.dart';
 import '../../components/kanji_admin_panel.dart';
 import '../../components/search_field.dart';
+import '../../components/responsive_grid.dart';
 import '../../components/square_category_tile.dart';
 import '../../components/update_gate.dart';
 import '../../components/verb_forms_admin_panel.dart';
@@ -1987,8 +1988,7 @@ class _AdminScreenState extends State<AdminScreen> {
   }
 
   Widget _tilesGrid(List<Widget> tiles) {
-    return GridView.count(
-      crossAxisCount: 3,
+    return ResponsiveCategoryGrid(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: 16,

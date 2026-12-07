@@ -9,6 +9,14 @@ import '../screens/common/info_screen.dart';
 class BottomMenu extends StatefulWidget {
   const BottomMenu({super.key, this.initialIndex = -1});
 
+  static final ValueNotifier<int> switchRequested = ValueNotifier<int>(0);
+  static int _lastDirection = 0;
+
+  static void requestSwitch(int direction) {
+    _lastDirection = direction;
+    switchRequested.value++;
+  }
+
   final int initialIndex;
 
   @override
@@ -18,9 +26,6 @@ class BottomMenu extends StatefulWidget {
 class _BottomMenuState extends State<BottomMenu> {
   static const Color _accent = AppColors.accent;
   static const Color _inactive = AppColors.inactive;
-
-  double? _dragStartX;
-  double? _dragEndX;
 
   String? get _currentRoute => ModalRoute.of(context)?.settings.name;
 
@@ -34,6 +39,33 @@ class _BottomMenuState extends State<BottomMenu> {
       return route;
     }
     return '/main';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    BottomMenu.switchRequested.addListener(_onSwitchRequested);
+  }
+
+  void _onSwitchRequested() =>
+      _switchPage(BottomMenu._lastDirection);
+
+  @override
+  void dispose() {
+    BottomMenu.switchRequested.removeListener(_onSwitchRequested);
+    super.dispose();
+  }
+
+  void _switchPage(int direction) {
+    final items = _items();
+    final index = items.indexWhere(
+      (item) => item.routeName == _highlightedRoute,
+    );
+    if (index < 0) return;
+
+    final next = (index + direction + items.length) % items.length;
+    if (items[next].routeName == _currentRoute) return;
+    items[next].onTap();
   }
 
   void _goHome() {
@@ -148,39 +180,9 @@ class _BottomMenuState extends State<BottomMenu> {
               ),
             ],
           ),
-          child: GestureDetector(
-            onHorizontalDragStart: (details) {
-              _dragStartX = details.globalPosition.dx;
-              _dragEndX = _dragStartX;
-            },
-            onHorizontalDragUpdate: (details) {
-              _dragEndX = details.globalPosition.dx;
-            },
-            onHorizontalDragEnd: (details) {
-              final start = _dragStartX;
-              final end = _dragEndX;
-              _dragStartX = null;
-              _dragEndX = null;
-              if (start == null || end == null) return;
-
-              final delta = end - start;
-              final velocity = details.primaryVelocity ?? 0;
-              if (delta.abs() < 24 && velocity.abs() < 200) return;
-
-              final index = items.indexWhere(
-                (item) => item.routeName == _highlightedRoute,
-              );
-              if (index < 0) return;
-
-              final movement = velocity.abs() >= 200 ? velocity : delta;
-              final direction = movement < 0 ? 1 : -1;
-              final next = (index + direction + items.length) % items.length;
-              if (items[next].routeName == _currentRoute) return;
-              items[next].onTap();
-            },
-            child: SafeArea(
-              top: false,
-              child: Row(
+          child: SafeArea(
+            top: false,
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 for (final item in items)
@@ -196,8 +198,7 @@ class _BottomMenuState extends State<BottomMenu> {
               ],
             ),
           ),
-        ),
-      );
+        );
   }
 }
 

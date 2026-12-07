@@ -16,13 +16,13 @@ const List<RemoteListPreset> remoteListPresets = [
   RemoteListPreset(
     id: 'conversation_questions',
     name: 'Pytania',
-    url: 'https://api.jsonbin.io/v3/b/6b14054175de94618d452dbd/latest',
+    url: 'https://smietanas.github.io/nihingolab/lists/pytania.json',
     description: '143 pytań po japońsku z polskim tłumaczeniem',
   ),
   RemoteListPreset(
     id: 'no_sentences',
     name: 'Zdania',
-    url: 'https://api.jsonbin.io/v3/b/6b14025575de94618d4529ab/latest',
+    url: 'https://smietanas.github.io/nihingolab/lists/zdania.json',
     description: '260 zdań z partykułą の i polskim tłumaczeniem',
   ),
 ];

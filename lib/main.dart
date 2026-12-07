@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'components/menu_swipe_detector.dart';
 import 'components/update_gate.dart';
 import 'navigation.dart';
 import 'data/app_settings.dart';
@@ -49,8 +50,11 @@ class MyApp extends StatelessWidget {
           navigatorKey: appNavigatorKey,
           theme: AppTheme.light(),
           initialRoute: '/welcome',
-          builder: (context, child) =>
-              UpdateGate(child: child ?? const SizedBox.shrink()),
+          builder: (context, child) => MenuSwipeDetector(
+            child: UpdateGate(
+              child: child ?? const SizedBox.shrink(),
+            ),
+          ),
           routes: {
             '/welcome': (_) => const WelcomeScreen(),
             '/main': (_) => const MainScreen(),
