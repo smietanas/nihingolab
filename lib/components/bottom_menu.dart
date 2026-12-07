@@ -19,6 +19,9 @@ class _BottomMenuState extends State<BottomMenu> {
   static const Color _accent = AppColors.accent;
   static const Color _inactive = AppColors.inactive;
 
+  double? _dragStartX;
+  double? _dragEndX;
+
   String? get _currentRoute => ModalRoute.of(context)?.settings.name;
 
   String get _highlightedRoute {
@@ -145,9 +148,39 @@ class _BottomMenuState extends State<BottomMenu> {
               ),
             ],
           ),
-          child: SafeArea(
-            top: false,
-            child: Row(
+          child: GestureDetector(
+            onHorizontalDragStart: (details) {
+              _dragStartX = details.globalPosition.dx;
+              _dragEndX = _dragStartX;
+            },
+            onHorizontalDragUpdate: (details) {
+              _dragEndX = details.globalPosition.dx;
+            },
+            onHorizontalDragEnd: (details) {
+              final start = _dragStartX;
+              final end = _dragEndX;
+              _dragStartX = null;
+              _dragEndX = null;
+              if (start == null || end == null) return;
+
+              final delta = end - start;
+              final velocity = details.primaryVelocity ?? 0;
+              if (delta.abs() < 24 && velocity.abs() < 200) return;
+
+              final index = items.indexWhere(
+                (item) => item.routeName == _highlightedRoute,
+              );
+              if (index < 0) return;
+
+              final movement = velocity.abs() >= 200 ? velocity : delta;
+              final direction = movement < 0 ? 1 : -1;
+              final next = (index + direction + items.length) % items.length;
+              if (items[next].routeName == _currentRoute) return;
+              items[next].onTap();
+            },
+            child: SafeArea(
+              top: false,
+              child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 for (final item in items)
@@ -163,7 +196,8 @@ class _BottomMenuState extends State<BottomMenu> {
               ],
             ),
           ),
-        );
+        ),
+      );
   }
 }
 

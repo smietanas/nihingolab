@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:nihingolab/components/bottom_menu.dart';
 import 'package:nihingolab/components/expandable_info_button.dart';
 import 'package:nihingolab/components/flip_category_tile.dart';
 import 'package:nihingolab/components/square_category_tile.dart';
@@ -1517,6 +1518,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('O autorze'), findsOneWidget);
+  });
+
+  testWidgets('Bottom menu switches pages on horizontal swipe', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.drag(find.byType(BottomMenu), const Offset(-240, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.text('O aplikacji'), findsOneWidget);
   });
 
   testWidgets('Bottom menu home returns to main screen', (
