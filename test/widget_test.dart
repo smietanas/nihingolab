@@ -1529,6 +1529,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('O aplikacji'), findsOneWidget);
+
+    await tester.drag(find.byType(InfoScreen), const Offset(-240, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.text('O autorze'), findsOneWidget);
   });
 
   testWidgets('Bottom menu home returns to main screen', (

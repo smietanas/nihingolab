@@ -38,9 +38,6 @@ class _MenuSwipeDetectorState extends State<MenuSwipeDetector> {
         if (startX == null || endX == null || startY == null) return;
         if (ModalRoute.of(context)?.settings.name == '/guide') return;
 
-        final height = MediaQuery.of(context).size.height;
-        if (startY < height - 150) return;
-
         final delta = endX - startX;
         final velocity = details.primaryVelocity ?? 0;
         if (delta.abs() < 24 && velocity.abs() < 200) return;
