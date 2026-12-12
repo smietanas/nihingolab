@@ -889,6 +889,8 @@ void main() {
     expect(find.text('Czasownik przeczenie'), findsOneWidget);
     expect(find.text('Czasownik czas przeszły'), findsOneWidget);
     expect(find.text('あかいくるまがある。'), findsOneWidget);
+    expect(find.text('たべない → たべなかった'), findsOneWidget);
+    expect(find.text('ない → なかった'), findsOneWidget);
     expect(find.text('Przymiotnik twierdzenie'), findsNothing);
 
     await tester.tap(find.byTooltip('Wróć'));

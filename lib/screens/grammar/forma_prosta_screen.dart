@@ -347,6 +347,28 @@ class _FormaProstaBody extends StatelessWidget {
                           ]),
                         ],
                       ),
+                      _card(
+                        title: 'Czasownik przeszły przeczący',
+                        color: _red,
+                        subtitle:
+                            'Czas przeszły przeczący w formie prostej '
+                            'tworzymy przez zamianę ない → なかった.',
+                        children: [
+                          _groupLabel('Przykłady', _red),
+                          _example('たべない → たべなかった', 'nie jadłem', _red),
+                          _example('のまない → のまなかった', 'nie piłem', _red),
+                          _example('いかない → いかなかった', 'nie poszedłem', _red),
+                          _example('わからない → わからなかった', 'nie rozumiałem', _red),
+                          _example('こない → こなかった', 'nie przyszedłem', _red),
+                          _divider(_red),
+                          _groupLabel('Schemat', _accent),
+                          _example('～ない', 'teraźniejszy przeczący', _purple),
+                          _example('～なかった', 'przeszły przeczący', _red),
+                          _divider(_red),
+                          _groupLabel('Zapamiętaj', _accent),
+                          _remember(const ['ない → なかった'], _red),
+                        ],
+                      ),
                     ],
                   ),
                 if (category == _FormaProstaCategory.adjectives) ...[
