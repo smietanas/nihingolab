@@ -1943,6 +1943,8 @@ class _AdminScreenState extends State<AdminScreen> {
     };
     const grammarIds = {
       'forma_te',
+      'formaProstaCzasowniki',
+      'formaProstaPrzymiotniki',
       'komentowanie',
       'opisywanie_stanu',
       'doswiadczenie',

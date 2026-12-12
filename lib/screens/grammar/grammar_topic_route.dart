@@ -7,6 +7,7 @@ import '../common/placeholder_screen.dart';
 import '../general/topic_lesson_screen.dart';
 import 'doswiadczenie_screen.dart';
 import 'forma_te_screen.dart';
+import 'forma_prosta_screen.dart';
 import 'adjective_comparison_screens.dart';
 import 'te_form_screens.dart';
 import 'time_sequence_screens.dart';
@@ -77,6 +78,10 @@ Widget buildGrammarTopicScreen(GrammarTopic topic) {
       return const NominalizationScreen();
     case 'Forma łączna ～て':
       return const FormaTeScreen();
+    case 'Czasowniki':
+      return const FormaProstaCzasownikiScreen();
+    case 'Przymiotniki':
+      return const FormaProstaPrzymiotnikiScreen();
     case 'Komentowanie wyglądu':
       return const KomentowanieScreen();
     case 'Opisywanie stanu':

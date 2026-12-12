@@ -53,9 +53,13 @@ class NarimasuScreen extends StatelessWidget {
                 title: 'い-przymiotniki',
                 color: _purple,
                 parts: [
-                  _Part('さむい', _purple),
-                  _Part(' + く なります ', _text),
-                  _Part('さむく なります', _green),
+                  const _Part('さむい', _purple),
+                  const _Part(' → ', _text),
+                  const _Part('さむい', _purple, strikeSuffix: 'い'),
+                  const _Part(' + ', _text),
+                  const _Part('く なります', _green),
+                  const _Part(' → ', _text),
+                  const _Part('さむく なります', _green),
                 ],
                 note: 'staje się zimno / robi się zimno',
               ),
@@ -130,14 +134,16 @@ class NarimasuScreen extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             for (final part in parts)
-              Text(
-                part.text,
-                style: TextStyle(
-                  color: part.color,
-                  fontSize: 20,
-                  fontWeight: part.color == _text
-                      ? FontWeight.w500
-                      : FontWeight.w700,
+              Text.rich(
+                TextSpan(
+                  style: TextStyle(
+                    color: part.color,
+                    fontSize: 20,
+                    fontWeight: part.color == _text
+                        ? FontWeight.w500
+                        : FontWeight.w700,
+                  ),
+                  children: _spans(part),
                 ),
               ),
           ],
@@ -152,6 +158,25 @@ class NarimasuScreen extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  List<TextSpan> _spans(_Part part) {
+    final suffix = part.strikeSuffix;
+    if (suffix == null || suffix.isEmpty || !part.text.endsWith(suffix)) {
+      return [TextSpan(text: part.text)];
+    }
+
+    final head = part.text.substring(0, part.text.length - suffix.length);
+    return [
+      TextSpan(text: head),
+      TextSpan(
+        text: suffix,
+        style: const TextStyle(
+          decoration: TextDecoration.lineThrough,
+          decorationThickness: 2,
+        ),
+      ),
+    ];
   }
 
   Widget _card({required Color color, required Widget child}) {
@@ -175,8 +200,9 @@ class NarimasuScreen extends StatelessWidget {
 }
 
 class _Part {
-  const _Part(this.text, this.color);
+  const _Part(this.text, this.color, {this.strikeSuffix});
 
   final String text;
   final Color color;
+  final String? strikeSuffix;
 }

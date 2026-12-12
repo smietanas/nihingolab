@@ -859,7 +859,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(GrammarScreen), findsOneWidget);
-    expect(find.byType(SquareCategoryTile), findsNWidgets(7));
+    expect(find.byType(SquareCategoryTile), findsNWidgets(8));
     expect(find.byType(FlipCategoryTile), findsOneWidget);
     expect(
       find.text('Podstawowe konstrukcje i wyrażanie preferencji'),
@@ -867,6 +867,103 @@ void main() {
     );
     expect(find.text('Forma て'), findsOneWidget);
   });
+
+  testWidgets('Forma prosta section has separate category tiles', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.tap(find.text('Gramatyki'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Forma prosta'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Czasowniki'), findsOneWidget);
+    expect(find.text('Przymiotniki'), findsOneWidget);
+    expect(find.text('Czasownik teraźniejszość'), findsNothing);
+
+    await tester.tap(find.text('Czasowniki'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Czasownik teraźniejszość'), findsOneWidget);
+    expect(find.text('Czasownik przeczenie'), findsOneWidget);
+    expect(find.text('Czasownik czas przeszły'), findsOneWidget);
+    expect(find.text('あかいくるまがある。'), findsOneWidget);
+    expect(find.text('Przymiotnik twierdzenie'), findsNothing);
+
+    await tester.tap(find.byTooltip('Wróć'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Przymiotniki'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Przymiotnik twierdzenie'), findsOneWidget);
+    expect(find.text('Przymiotnik przeczenie'), findsOneWidget);
+    expect(find.text('Przymiotnik przeszły'), findsOneWidget);
+    expect(find.text('たかくない'), findsWidgets);
+    expect(find.text('Czasownik teraźniejszość'), findsNothing);
+  });
+
+  testWidgets('Quick forms drawers slide in and out', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    expect(find.text('て'), findsOneWidget);
+    expect(find.text('た'), findsOneWidget);
+    expect(find.textContaining('つくって'), findsNothing);
+
+    await tester.tap(find.text('て'));
+    await tester.pumpAndSettle();
+
+    bool isRuleLine(RichText rich, String condition, String result) {
+      final text = rich.text.toPlainText();
+      return text.contains(condition) && text.contains(result);
+    }
+
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is RichText && isRuleLine(widget, 'TSU /', 'TTE (って)'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('つくって'), findsOneWidget);
+
+    await tester.tap(find.text('て'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is RichText && isRuleLine(widget, 'TSU /', 'TTE (って)'),
+      ),
+      findsNothing,
+    );
+
+    await tester.tap(find.text('た'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is RichText && isRuleLine(widget, 'TSU /', 'TTA (った)'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('さした'), findsOneWidget);
+
+    await tester.tap(find.text('た'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is RichText && isRuleLine(widget, 'TSU /', 'TTA (った)'),
+      ),
+      findsNothing,
+    );
+  });
+
 
   testWidgets('Grammar search is visible and searches all topics', (
     WidgetTester tester,
@@ -920,6 +1017,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('さむく なります'), findsOneWidget);
+    bool hasStruckI(InlineSpan span) {
+      if (span is TextSpan) {
+        if (span.text == 'い' &&
+            span.style?.decoration == TextDecoration.lineThrough) {
+          return true;
+        }
+        for (final child in span.children ?? const <InlineSpan>[]) {
+          if (hasStruckI(child)) return true;
+        }
+      }
+      return false;
+    }
+
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget is RichText && hasStruckI(widget.text),
+      ),
+      findsWidgets,
+    );
 
     await tester.tap(find.text('Przykłady'));
     await tester.pumpAndSettle();
@@ -1520,7 +1636,7 @@ void main() {
     expect(find.text('O autorze'), findsOneWidget);
   });
 
-  testWidgets('Bottom menu switches pages on horizontal swipe', (
+  testWidgets('Horizontal swipe does not switch pages', (
     WidgetTester tester,
   ) async {
     await _startApp(tester);
@@ -1528,12 +1644,8 @@ void main() {
     await tester.drag(find.byType(BottomMenu), const Offset(-240, 0));
     await tester.pumpAndSettle();
 
-    expect(find.text('O aplikacji'), findsOneWidget);
-
-    await tester.drag(find.byType(InfoScreen), const Offset(-240, 0));
-    await tester.pumpAndSettle();
-
-    expect(find.text('O autorze'), findsOneWidget);
+    expect(find.byType(MainScreen), findsOneWidget);
+    expect(find.byType(InfoScreen), findsNothing);
   });
 
   testWidgets('Bottom menu home returns to main screen', (
@@ -2876,6 +2988,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Do powtórki: 4'), findsOneWidget);
+      expect(find.textContaining('Karty: 12'), findsOneWidget);
+      expect(find.textContaining('Nowe karty: 12'), findsOneWidget);
+      expect(find.textContaining('Do nauki: 0'), findsOneWidget);
 
       Future<void> rate(String label) async {
         await tester.tap(find.text('Pokaż japoński'));

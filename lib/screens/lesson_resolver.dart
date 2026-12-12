@@ -10,6 +10,7 @@ import 'general/days_of_week_screen.dart';
 import 'general/demonstratives_screen.dart';
 import 'grammar/doswiadczenie_screen.dart';
 import 'grammar/forma_te_screen.dart';
+import 'grammar/forma_prosta_screen.dart';
 import 'general/imasu_arimasu_screen.dart';
 import 'grammar/adjective_comparison_screens.dart';
 import 'grammar/te_form_screens.dart';
@@ -45,6 +46,10 @@ Widget? lessonScreenForId(String id) {
       return const AdjectivesScreen();
     case 'forma_te':
       return const FormaTeScreen();
+    case 'formaProstaCzasowniki':
+      return const FormaProstaCzasownikiScreen();
+    case 'formaProstaPrzymiotniki':
+      return const FormaProstaPrzymiotnikiScreen();
     case 'narimasu':
       return const NarimasuScreen();
     case 'komentowanie':
@@ -209,6 +214,10 @@ Widget? _grammarTopicScreen(GrammarTopic topic) {
       return const NominalizationScreen();
     case 'Forma łączna ～て':
       return const FormaTeScreen();
+    case 'Czasowniki':
+      return const FormaProstaCzasownikiScreen();
+    case 'Przymiotniki':
+      return const FormaProstaPrzymiotnikiScreen();
     case 'Komentowanie wyglądu':
       return const KomentowanieScreen();
     case 'Opisywanie stanu':

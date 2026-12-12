@@ -96,7 +96,7 @@ const List<GrammarSection> grammarSections = [
         description:
             '～なります oznacza „stawać się…”, „robić się…”.\n\n'
             'い-przymiotniki:\n'
-            'さむい → さむい + く なります → さむく なります '
+            'さむい → さむ(い przekreślone) + く なります → さむく なります '
             '(staje się zimno / robi się zimno)\n\n'
             'な-przymiotniki:\n'
             'ひまな → ひまな + に なります → ひまに なります '
@@ -131,6 +131,20 @@ const List<GrammarSection> grammarSections = [
       GrammarTopic(
         label: 'Doświadczenie – ～たことがあります',
         icon: Icons.history_rounded,
+      ),
+    ],
+  ),
+  GrammarSection(
+    title: 'Forma prosta',
+    icon: Icons.rule_rounded,
+    topics: [
+      GrammarTopic(
+        label: 'Czasowniki',
+        icon: Icons.directions_run_rounded,
+      ),
+      GrammarTopic(
+        label: 'Przymiotniki',
+        icon: Icons.palette_rounded,
       ),
     ],
   ),

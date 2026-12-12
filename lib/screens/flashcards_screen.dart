@@ -103,6 +103,12 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       _queueReady = true;
     }
     final due = _queue;
+    final newCount = deckCards
+        .where((card) => card.repetitions == 0 && card.intervalDays == 0)
+        .length;
+    final learningCount = deckCards
+        .where((card) => card.repetitions == 0 && card.intervalDays > 0)
+        .length;
 
     if (_library.cards.isEmpty) {
       return const Center(
@@ -121,10 +127,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     final deckName = allDecks
         ? 'Wszystkie talie'
         : _library.decks
-            .where((deck) => deck.id == selectedDeckId)
-            .map((deck) => deck.name)
-            .firstOrNull ??
-        'Domyślna';
+                  .where((deck) => deck.id == selectedDeckId)
+                  .map((deck) => deck.name)
+                  .firstOrNull ??
+              'Domyślna';
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
@@ -139,24 +145,34 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
               for (final deck in _library.decks)
                 deck.id: _library.cardCountForDeck(deck.id),
             },
-              onSelected: (value) {
-                setState(() {
-                  _selectedDeckId = value;
-                  _showAnswer = false;
-                  _queue = <Flashcard>[];
-                  _queueReady = false;
-                });
-              },
+            onSelected: (value) {
+              setState(() {
+                _selectedDeckId = value;
+                _showAnswer = false;
+                _queue = <Flashcard>[];
+                _queueReady = false;
+              });
+            },
           ),
           const SizedBox(height: 14),
           Text(
-            'Talia: $deckName · Karty: ${deckCards.length} · '
-            'Do powtórki: ${due.length}',
+            'Talia: $deckName',
             style: const TextStyle(
               color: _accent,
               fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _statChip('Karty: ${deckCards.length}', _accent),
+              _statChip('Nowe karty: $newCount', const Color(0xFF1E88E5)),
+              _statChip('Do powtórki: ${due.length}', const Color(0xFF2E7D32)),
+              _statChip('Do nauki: $learningCount', const Color(0xFFC62828)),
+            ],
           ),
           const SizedBox(height: 16),
           if (deckCards.isEmpty)
@@ -182,13 +198,31 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(color: _text, fontSize: 15),
                   ),
-
                 ],
               ),
             )
           else
             _cardView(due.first),
         ],
+      ),
+    );
+  }
+
+  Widget _statChip(String label, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }
@@ -203,11 +237,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       ),
       child: const Column(
         children: [
-          Icon(
-            Icons.layers_outlined,
-            size: 48,
-            color: _accent,
-          ),
+          Icon(Icons.layers_outlined, size: 48, color: _accent),
           SizedBox(height: 12),
           Text(
             'Ta talia nie ma jeszcze fiszek.',
@@ -346,8 +376,10 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       _showAnswer = false;
       _queue.removeWhere((item) => item.id == card.id);
       if (quality == qualityBad && _queue.isNotEmpty) {
-        final position =
-            (_queue.length * 0.75).round().clamp(1, _queue.length).toInt();
+        final position = (_queue.length * 0.75)
+            .round()
+            .clamp(1, _queue.length)
+            .toInt();
         _queue.insert(position, card);
       }
     });
@@ -373,13 +405,8 @@ class _RatingButton extends StatelessWidget {
         foregroundColor: color,
         side: BorderSide(color: color.withValues(alpha: 0.5)),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
       ),
       child: Text(label),
     );

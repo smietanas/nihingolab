@@ -32,6 +32,22 @@ const Lesson komentowanieTopicLesson = Lesson(
   questions: [],
 );
 
+const Lesson formaProstaCzasownikiTopicLesson = Lesson(
+  title: 'Forma prosta – czasowniki',
+  description: 'Forma słownikowa i czasy czasowników.',
+  sections: [],
+  examples: [],
+  questions: [],
+);
+
+const Lesson formaProstaPrzymiotnikiTopicLesson = Lesson(
+  title: 'Forma prosta – przymiotniki',
+  description: 'Forma słownikowa i czasy przymiotników.',
+  sections: [],
+  examples: [],
+  questions: [],
+);
+
 const Lesson narimasuTopicLesson = Lesson(
   title: '～なります – stawać się',
   description: '～なります oznacza „stawać się…”, „robić się…”.',

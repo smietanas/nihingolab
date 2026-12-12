@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'components/menu_swipe_detector.dart';
+import 'components/quick_forms_drawer.dart';
 import 'components/update_gate.dart';
 import 'navigation.dart';
 import 'data/app_settings.dart';
@@ -50,7 +50,7 @@ class MyApp extends StatelessWidget {
           navigatorKey: appNavigatorKey,
           theme: AppTheme.light(),
           initialRoute: '/welcome',
-          builder: (context, child) => MenuSwipeDetector(
+          builder: (context, child) => QuickFormsDrawer(
             child: UpdateGate(
               child: child ?? const SizedBox.shrink(),
             ),

@@ -30,6 +30,8 @@ const Map<String, String> grammarBackLabels = <String, String>{
   'Musieć – ～なければなりません': '～なければなりません',
   'Nie trzeba – ～なくてもいいです': '～なくてもいいです',
   'Wiele czynności – ～たり、～たりする': '～たり、～たり　する',
+  'Czasowniki': 'かく　いく　たべる\nのむ　かう\nだ　ある　いる',
+  'Przymiotniki': 'いそがしい　おいしい\nきれいだ　しずかだ',
 };
 
 const Map<String, String> grammarDisplayLabels = <String, String>{

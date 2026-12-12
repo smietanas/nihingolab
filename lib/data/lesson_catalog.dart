@@ -241,6 +241,8 @@ const Set<String> _dedicatedGrammarTitles = {
   'Wiele czynności – ～たり、～たりする',
   'Doświadczenie – ～たことがあります',
   'Forma łączna ～て',
+  'Czasowniki',
+  'Przymiotniki',
   '～なります – stawać się',
   'Komentowanie wyglądu',
   'Opisywanie stanu',
@@ -333,6 +335,10 @@ String? grammarTopicLessonId(String label) {
   switch (normalized) {
     case 'Forma łączna ～て':
       return 'forma_te';
+    case 'Czasowniki':
+      return 'formaProstaCzasowniki';
+    case 'Przymiotniki':
+      return 'formaProstaPrzymiotniki';
     case '～なります – stawać się':
       return 'narimasu';
     case 'Komentowanie wyglądu':
