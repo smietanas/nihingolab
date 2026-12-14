@@ -30,7 +30,6 @@ class RemoteListsAdminPanel extends StatefulWidget {
 class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
   final _nameController = TextEditingController();
   final _urlController = TextEditingController();
-  final _keyController = TextEditingController();
 
   List<RemotePair>? _preview;
   String? _previewName;
@@ -51,7 +50,6 @@ class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
   void dispose() {
     _nameController.dispose();
     _urlController.dispose();
-    _keyController.dispose();
     super.dispose();
   }
 
@@ -115,17 +113,11 @@ class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
     });
 
     try {
-      final response = await http.get(
-        uri,
-        headers: _keyController.text.trim().isEmpty
-            ? const <String, String>{}
-            : <String, String>{'X-Access-Key': _keyController.text.trim()},
-      );
+      final response = await http.get(uri);
       if (response.statusCode != 200) {
         throw Exception(
           response.statusCode == 401
-              ? 'Bina jest prywatny – wpisz klucz X-Access-Key poniżej '
-                    'albo ustaw publiczny odczyt w JSONBin'
+              ? 'Bina jest prywatny – ustaw publiczny odczyt w JSONBin'
               : 'Błąd HTTP ${response.statusCode}',
         );
       }
@@ -267,15 +259,6 @@ class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
             decoration: const InputDecoration(
               labelText: 'Adres URL JSON',
               hintText: 'https://api.jsonbin.io/v3/b/<id>/latest',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _keyController,
-            obscureText: true,
-            decoration: const InputDecoration(
-              labelText: 'Klucz JSONBin (X-Access-Key, opcjonalnie)',
               border: OutlineInputBorder(),
             ),
           ),

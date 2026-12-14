@@ -1,12 +1,2067 @@
 [
-  ["くるま", "kuruma", "samochód"],
-  ["ねこ", "neko", "kot"],
-  ["ほん", "hon", "książka"],
-  ["いぬ", "inu", "pies"],
-  ["さかな", "sakana", "ryba"],
-  ["みず", "mizu", "woda"],
-  ["やま", "yama", "góra"],
-  ["そら", "sora", "niebo"],
-  ["とけい", "tokei", "zegar"],
-  ["がっこう", "gakkou", "szkoła"]
+  {
+    "pl": "pić",
+    "jp": "のむ",
+    "romaji": "nomu"
+  },
+  {
+    "pl": "bawić się",
+    "jp": "あそぶ",
+    "romaji": "asobu"
+  },
+  {
+    "pl": "iść",
+    "jp": "いく",
+    "romaji": "iku"
+  },
+  {
+    "pl": "budzić się",
+    "jp": "おきる",
+    "romaji": "okiru"
+  },
+  {
+    "pl": "pisać",
+    "jp": "かく",
+    "romaji": "kaku"
+  },
+  {
+    "pl": "czytać",
+    "jp": "よむ",
+    "romaji": "yomu"
+  },
+  {
+    "pl": "przyjść",
+    "jp": "くる",
+    "romaji": "kuru"
+  },
+  {
+    "pl": "robić",
+    "jp": "する",
+    "romaji": "suru"
+  },
+  {
+    "pl": "brać prysznic",
+    "jp": "あびる",
+    "romaji": "abiru"
+  },
+  {
+    "pl": "otwierać",
+    "jp": "あける",
+    "romaji": "akeru"
+  },
+  {
+    "pl": "myć",
+    "jp": "あらう",
+    "romaji": "arau"
+  },
+  {
+    "pl": "iść pieszo",
+    "jp": "あるく",
+    "romaji": "aruku"
+  },
+  {
+    "pl": "spotykać",
+    "jp": "あう",
+    "romaji": "au"
+  },
+  {
+    "pl": "uczyć się",
+    "jp": "べんきょうする",
+    "romaji": "benkyou suru"
+  },
+  {
+    "pl": "wracać do domu",
+    "jp": "かえる",
+    "romaji": "kaeru"
+  },
+  {
+    "pl": "wchodzić",
+    "jp": "はいる",
+    "romaji": "hairu"
+  },
+  {
+    "pl": "biegać",
+    "jp": "はしる",
+    "romaji": "hashiru"
+  },
+  {
+    "pl": "kupować",
+    "jp": "かう",
+    "romaji": "kau"
+  },
+  {
+    "pl": "pływać",
+    "jp": "およぐ",
+    "romaji": "oyogu"
+  },
+  {
+    "pl": "jeść",
+    "jp": "たべる",
+    "romaji": "taberu"
+  },
+  {
+    "pl": "płacić",
+    "jp": "はらう",
+    "romaji": "harau"
+  },
+  {
+    "pl": "być / mieć (nieożywione)",
+    "jp": "ある",
+    "romaji": "aru"
+  },
+  {
+    "pl": "być / mieć (ożywione)",
+    "jp": "いる",
+    "romaji": "iru"
+  },
+  {
+    "pl": "podróżować",
+    "jp": "りょこうする",
+    "romaji": "ryokou suru"
+  },
+  {
+    "pl": "przygotowywać / robić / gotować",
+    "jp": "つくる",
+    "romaji": "tsukuru"
+  },
+  {
+    "pl": "używać",
+    "jp": "つかう",
+    "romaji": "tsukau"
+  },
+  {
+    "pl": "zmieniać",
+    "jp": "かえる",
+    "romaji": "kaeru"
+  },
+  {
+    "pl": "odpoczywać",
+    "jp": "やすむ",
+    "romaji": "yasumu"
+  },
+  {
+    "pl": "kończyć",
+    "jp": "おわる",
+    "romaji": "owaru"
+  },
+  {
+    "pl": "pracować",
+    "jp": "はたらく",
+    "romaji": "hataraku"
+  },
+  {
+    "pl": "rozmawiać",
+    "jp": "はなす",
+    "romaji": "hanasu"
+  },
+  {
+    "pl": "uczyć się (np. na uczelni)",
+    "jp": "まなぶ",
+    "romaji": "manabu"
+  },
+  {
+    "pl": "śmiać się",
+    "jp": "わらう",
+    "romaji": "warau"
+  },
+  {
+    "pl": "złościć się",
+    "jp": "おこる",
+    "romaji": "okoru"
+  },
+  {
+    "pl": "śpiewać",
+    "jp": "うたう",
+    "romaji": "utau"
+  },
+  {
+    "pl": "tańczyć",
+    "jp": "おどる",
+    "romaji": "odoru"
+  },
+  {
+    "pl": "rozwiązywać (np. zadania)",
+    "jp": "とく",
+    "romaji": "toku"
+  },
+  {
+    "pl": "czekać",
+    "jp": "まつ",
+    "romaji": "matsu"
+  },
+  {
+    "pl": "kupić",
+    "jp": "かう",
+    "romaji": "kau"
+  },
+  {
+    "pl": "mieć problem",
+    "jp": "こまる",
+    "romaji": "komaru"
+  },
+  {
+    "pl": "powiedzieć",
+    "jp": "いう",
+    "romaji": "iu"
+  },
+  {
+    "pl": "polecać",
+    "jp": "すすめる",
+    "romaji": "susumeru"
+  },
+  {
+    "pl": "zmazać / wymazać",
+    "jp": "けす",
+    "romaji": "kesu"
+  },
+  {
+    "pl": "wiedzieć / rozumieć",
+    "jp": "わかる",
+    "romaji": "wakaru"
+  },
+  {
+    "pl": "wysyłać",
+    "jp": "おくる",
+    "romaji": "okuru"
+  },
+  {
+    "pl": "dać",
+    "jp": "あげる",
+    "romaji": "ageru"
+  },
+  {
+    "pl": "pożyczyć komuś",
+    "jp": "かす",
+    "romaji": "kasu"
+  },
+  {
+    "pl": "uczyć / przekazywać wiedzę",
+    "jp": "おしえる",
+    "romaji": "oshieru"
+  },
+  {
+    "pl": "dzwonić",
+    "jp": "かける",
+    "romaji": "kakeru"
+  },
+  {
+    "pl": "otrzymywać od kogoś",
+    "jp": "もらう",
+    "romaji": "morau"
+  },
+  {
+    "pl": "pożyczać od kogoś",
+    "jp": "かりる",
+    "romaji": "kariru"
+  },
+  {
+    "pl": "uczyć się od kogoś",
+    "jp": "ならう",
+    "romaji": "narau"
+  },
+  {
+    "pl": "oddawać",
+    "jp": "かえす",
+    "romaji": "kaesu"
+  },
+  {
+    "pl": "chcieć (rzeczy)",
+    "jp": "ほしい",
+    "romaji": "hoshii"
+  },
+  {
+    "pl": "puszczać (np. fajerwerki)",
+    "jp": "あげる",
+    "romaji": "ageru"
+  },
+  {
+    "pl": "zamawiać",
+    "jp": "ちゅうもんする",
+    "romaji": "chuumon suru"
+  },
+  {
+    "pl": "sprzątać",
+    "jp": "そうじする",
+    "romaji": "souji suru"
+  },
+  {
+    "pl": "planować",
+    "jp": "けいかくする",
+    "romaji": "keikaku suru"
+  },
+  {
+    "pl": "odbijać / fotografować",
+    "jp": "うつす",
+    "romaji": "utsusu"
+  },
+  {
+    "pl": "zapominać",
+    "jp": "わすれる",
+    "romaji": "wasureru"
+  },
+  {
+    "pl": "być spragnionym / wysychać",
+    "jp": "かわく",
+    "romaji": "kawaku"
+  },
+  {
+    "pl": "starać się",
+    "jp": "がんばる",
+    "romaji": "ganbaru"
+  },
+  {
+    "pl": "przenosić",
+    "jp": "はこぶ",
+    "romaji": "hakobu"
+  },
+  {
+    "pl": "wkładać / wlewać",
+    "jp": "いれる",
+    "romaji": "ireru"
+  },
+  {
+    "pl": "sprawdzać",
+    "jp": "かくにんする",
+    "romaji": "kakunin suru"
+  },
+  {
+    "pl": "wymieniać pieniądze",
+    "jp": "りょうがえする",
+    "romaji": "ryougae suru"
+  },
+  {
+    "pl": "padać (deszcz / śnieg)",
+    "jp": "ふる",
+    "romaji": "furu"
+  },
+  {
+    "pl": "przeprowadzać się",
+    "jp": "ひっこす",
+    "romaji": "hikkosu"
+  },
+  {
+    "pl": "ćwiczyć (umiejętność)",
+    "jp": "れんしゅうする",
+    "romaji": "renshuu suru"
+  },
+  {
+    "pl": "spacerować",
+    "jp": "さんぽする",
+    "romaji": "sanpo suru"
+  },
+  {
+    "pl": "rosnąć / wyrastać",
+    "jp": "はえる",
+    "romaji": "haeru"
+  },
+  {
+    "pl": "zatrzymywać się",
+    "jp": "とまる",
+    "romaji": "tomaru"
+  },
+  {
+    "pl": "zatrzymywać coś",
+    "jp": "とめる",
+    "romaji": "tomeru"
+  },
+  {
+    "pl": "naciskać / pchać",
+    "jp": "おす",
+    "romaji": "osu"
+  },
+  {
+    "pl": "gubić / tracić przedmiot",
+    "jp": "なくす",
+    "romaji": "nakusu"
+  },
+  {
+    "pl": "martwić się",
+    "jp": "しんぱいする",
+    "romaji": "shinpai suru"
+  },
+  {
+    "pl": "ćwiczyć fizycznie",
+    "jp": "うんどうする",
+    "romaji": "undou suru"
+  },
+  {
+    "pl": "męczyć się",
+    "jp": "つかれる",
+    "romaji": "tsukareru"
+  },
+  {
+    "pl": "zdejmować ubranie",
+    "jp": "ぬぐ",
+    "romaji": "nugu"
+  },
+  {
+    "pl": "ciąć",
+    "jp": "きる",
+    "romaji": "kiru"
+  },
+  {
+    "pl": "wołać",
+    "jp": "よぶ",
+    "romaji": "yobu"
+  },
+  {
+    "pl": "śpieszyć się",
+    "jp": "いそぐ",
+    "romaji": "isogu"
+  },
+  {
+    "pl": "trzymać",
+    "jp": "もつ",
+    "romaji": "motsu"
+  },
+  {
+    "pl": "zaczynać",
+    "jp": "はじめる",
+    "romaji": "hajimeru"
+  },
+  {
+    "pl": "kontynuować",
+    "jp": "つづける",
+    "romaji": "tsuzukeru"
+  },
+  {
+    "pl": "pamiętać",
+    "jp": "おぼえる",
+    "romaji": "oboeru"
+  },
+  {
+    "pl": "myśleć",
+    "jp": "かんがえる",
+    "romaji": "kangaeru"
+  },
+  {
+    "pl": "wybierać",
+    "jp": "えらぶ",
+    "romaji": "erabu"
+  },
+  {
+    "pl": "mieszkać",
+    "jp": "すむ",
+    "romaji": "sumu"
+  },
+  {
+    "pl": "zakładać (górna część ubrania)",
+    "jp": "きる",
+    "romaji": "kiru"
+  },
+  {
+    "pl": "zakładać (nakrycie głowy)",
+    "jp": "かぶる",
+    "romaji": "kaburu"
+  },
+  {
+    "pl": "zakładać (dolna część ubrania)",
+    "jp": "はく",
+    "romaji": "haku"
+  },
+  {
+    "pl": "zakładać (okulary / maskę / słuchawki)",
+    "jp": "かける",
+    "romaji": "kakeru"
+  },
+  {
+    "pl": "chudnąć",
+    "jp": "やせる",
+    "romaji": "yaseru"
+  },
+  {
+    "pl": "grubnąć",
+    "jp": "ふとる",
+    "romaji": "futoru"
+  },
+  {
+    "pl": "działać / poruszać się",
+    "jp": "うごく",
+    "romaji": "ugoku"
+  },
+  {
+    "pl": "rządzić / zarządzać",
+    "jp": "おさめる",
+    "romaji": "osameru"
+  },
+  {
+    "pl": "tracić (np. przyjaźń, miłość)",
+    "jp": "うしなう",
+    "romaji": "ushinau"
+  },
+  {
+    "pl": "bronić",
+    "jp": "まもる",
+    "romaji": "mamoru"
+  },
+  {
+    "pl": "kłaść / umieszczać",
+    "jp": "おく",
+    "romaji": "oku"
+  },
+  {
+    "pl": "grać na instrumencie strunowym",
+    "jp": "ひく",
+    "romaji": "hiku"
+  },
+  {
+    "pl": "fundować / płacić za kogoś",
+    "jp": "おごる",
+    "romaji": "ogoru"
+  },
+  {
+    "pl": "psuć się / być zepsutym",
+    "jp": "こわれる",
+    "romaji": "kowareru"
+  },
+  {
+    "pl": "wysiadać / schodzić",
+    "jp": "おりる",
+    "romaji": "oriru"
+  },
+  {
+    "pl": "wychodzić / wyjeżdżać",
+    "jp": "でる",
+    "romaji": "deru"
+  },
+  {
+    "pl": "wsiadać / jechać pojazdem",
+    "jp": "のる",
+    "romaji": "noru"
+  },
+  {
+    "pl": "pokazywać",
+    "jp": "みせる",
+    "romaji": "miseru"
+  },
+  {
+    "pl": "ta osoba / on / ona",
+    "jp": "あのひと",
+    "romaji": "ano hito"
+  },
+  {
+    "pl": "sufiks narodowości",
+    "jp": "じん",
+    "romaji": "~jin"
+  },
+  {
+    "pl": "nauczyciel / instruktor",
+    "jp": "せんせい",
+    "romaji": "sensei"
+  },
+  {
+    "pl": "nauczyciel (zawód)",
+    "jp": "きょうし",
+    "romaji": "kyoushi"
+  },
+  {
+    "pl": "uczeń / student",
+    "jp": "がくせい",
+    "romaji": "gakusei"
+  },
+  {
+    "pl": "pracownik firmy",
+    "jp": "かいしゃいん",
+    "romaji": "kaishain"
+  },
+  {
+    "pl": "lekarz",
+    "jp": "いしゃ",
+    "romaji": "isha"
+  },
+  {
+    "pl": "ile lat",
+    "jp": "なんさい",
+    "romaji": "nansai"
+  },
+  {
+    "pl": "tak",
+    "jp": "はい",
+    "romaji": "hai"
+  },
+  {
+    "pl": "nie",
+    "jp": "いいえ",
+    "romaji": "iie"
+  },
+  {
+    "pl": "przepraszam, ale...",
+    "jp": "しつれいですが",
+    "romaji": "shitsurei desu ga"
+  },
+  {
+    "pl": "miło mi (na początku przedstawienia się)",
+    "jp": "はじめまして",
+    "romaji": "hajimemashite"
+  },
+  {
+    "pl": "miło mi poznać (na zakończenie przedstawienia się)",
+    "jp": "どうぞよろしくおねがいします",
+    "romaji": "douzo yoroshiku onegaishimasu"
+  },
+  {
+    "pl": "to jest pan/pani",
+    "jp": "これは～さんです",
+    "romaji": "kore wa ~ san desu"
+  },
+  {
+    "pl": "uczelnia / uniwersytet",
+    "jp": "だいがく",
+    "romaji": "daigaku"
+  },
+  {
+    "pl": "sala / klasa",
+    "jp": "きょうしつ",
+    "romaji": "kyoushitsu"
+  },
+  {
+    "pl": "stołówka",
+    "jp": "しょくどう",
+    "romaji": "shokudou"
+  },
+  {
+    "pl": "biuro",
+    "jp": "じむしょ",
+    "romaji": "jimusho"
+  },
+  {
+    "pl": "sala konferencyjna",
+    "jp": "かいぎしつ",
+    "romaji": "kaigishitsu"
+  },
+  {
+    "pl": "recepcja / sekretariat",
+    "jp": "うけつけ",
+    "romaji": "uketsuke"
+  },
+  {
+    "pl": "pokój",
+    "jp": "へや",
+    "romaji": "heya"
+  },
+  {
+    "pl": "schody",
+    "jp": "かいだん",
+    "romaji": "kaidan"
+  },
+  {
+    "pl": "toaleta (japońskie określenie)",
+    "jp": "おてあらい",
+    "romaji": "otearai"
+  },
+  {
+    "pl": "kraj",
+    "jp": "(お)くに",
+    "romaji": "(o) kuni"
+  },
+  {
+    "pl": "firma",
+    "jp": "かいしゃ",
+    "romaji": "kaisha"
+  },
+  {
+    "pl": "dom (home)",
+    "jp": "うち",
+    "romaji": "uchi"
+  },
+  {
+    "pl": "dom (budynek)",
+    "jp": "いえ",
+    "romaji": "ie"
+  },
+  {
+    "pl": "telefon",
+    "jp": "でんわ",
+    "romaji": "denwa"
+  },
+  {
+    "pl": "buty",
+    "jp": "くつ",
+    "romaji": "kutsu"
+  },
+  {
+    "pl": "krawat",
+    "jp": "ねくたい",
+    "romaji": "nekutai"
+  },
+  {
+    "pl": "papierosy",
+    "jp": "たばこ",
+    "romaji": "tabako"
+  },
+  {
+    "pl": "stoisko / dział sklepowy",
+    "jp": "うりば",
+    "romaji": "uriba"
+  },
+  {
+    "pl": "magazyn / czasopismo",
+    "jp": "ざっし",
+    "romaji": "zasshi"
+  },
+  {
+    "pl": "książka",
+    "jp": "ほん",
+    "romaji": "hon"
+  },
+  {
+    "pl": "samochód",
+    "jp": "くるま",
+    "romaji": "kuruma"
+  },
+  {
+    "pl": "samochód (formalnie)",
+    "jp": "じどうしゃ",
+    "romaji": "jidousha"
+  },
+  {
+    "pl": "język japoński",
+    "jp": "にほんご",
+    "romaji": "nihongo"
+  },
+  {
+    "pl": "mały notes / terminarz",
+    "jp": "てちょう",
+    "romaji": "techou"
+  },
+  {
+    "pl": "parasol",
+    "jp": "かさ",
+    "romaji": "kasa"
+  },
+  {
+    "pl": "biurko",
+    "jp": "つくえ",
+    "romaji": "tsukue"
+  },
+  {
+    "pl": "ołówek",
+    "jp": "えんぴつ",
+    "romaji": "enpitsu"
+  },
+  {
+    "pl": "klucze",
+    "jp": "かぎ",
+    "romaji": "kagi"
+  },
+  {
+    "pl": "słownik",
+    "jp": "じしょ",
+    "romaji": "jisho"
+  },
+  {
+    "pl": "gazeta",
+    "jp": "しんぶん",
+    "romaji": "shinbun"
+  },
+  {
+    "pl": "zaimki wskazujące (blisko mnie)",
+    "jp": "これ",
+    "romaji": "kore"
+  },
+  {
+    "pl": "zaimki wskazujące (blisko ciebie)",
+    "jp": "それ",
+    "romaji": "sore"
+  },
+  {
+    "pl": "zaimki wskazujące (daleko od nas)",
+    "jp": "あれ",
+    "romaji": "are"
+  },
+  {
+    "pl": "notes należy do kogo?",
+    "jp": "これはだれののーとですか",
+    "romaji": "kore wa dare no nooto desu ka"
+  },
+  {
+    "pl": "który to notes? (czyj?)",
+    "jp": "こののーとはだれのですか",
+    "romaji": "kono nooto wa dare no desu ka"
+  },
+  {
+    "pl": "nad / na / ponad",
+    "jp": "うえ",
+    "romaji": "ue"
+  },
+  {
+    "pl": "pod / poniżej",
+    "jp": "した",
+    "romaji": "shita"
+  },
+  {
+    "pl": "lewo",
+    "jp": "ひだり",
+    "romaji": "hidari"
+  },
+  {
+    "pl": "prawo",
+    "jp": "みぎ",
+    "romaji": "migi"
+  },
+  {
+    "pl": "z tyłu / za",
+    "jp": "うしろ",
+    "romaji": "ushiro"
+  },
+  {
+    "pl": "z przodu / przed",
+    "jp": "まえ",
+    "romaji": "mae"
+  },
+  {
+    "pl": "w środku / wewnątrz",
+    "jp": "なか",
+    "romaji": "naka"
+  },
+  {
+    "pl": "pomiędzy",
+    "jp": "あいだ",
+    "romaji": "aida"
+  },
+  {
+    "pl": "obok",
+    "jp": "となり",
+    "romaji": "tonari"
+  },
+  {
+    "pl": "w pobliżu",
+    "jp": "ちかく",
+    "romaji": "chikaku"
+  },
+  {
+    "pl": "w okolicy",
+    "jp": "まわり",
+    "romaji": "mawari"
+  },
+  {
+    "pl": "centrum handlowe",
+    "jp": "でぱあと",
+    "romaji": "depaato"
+  },
+  {
+    "pl": "bank",
+    "jp": "ぎんこう",
+    "romaji": "ginkou"
+  },
+  {
+    "pl": "poczta",
+    "jp": "ゆうびんきょく",
+    "romaji": "yuubinkyoku"
+  },
+  {
+    "pl": "biblioteka",
+    "jp": "としょかん",
+    "romaji": "toshokan"
+  },
+  {
+    "pl": "galeria sztuki",
+    "jp": "びじゅつかん",
+    "romaji": "bijutsukan"
+  },
+  {
+    "pl": "teraz",
+    "jp": "いま",
+    "romaji": "ima"
+  },
+  {
+    "pl": "połowa",
+    "jp": "はん",
+    "romaji": "han"
+  },
+  {
+    "pl": "która godzina",
+    "jp": "なんじ",
+    "romaji": "nanji"
+  },
+  {
+    "pl": "ile minut",
+    "jp": "なんぷん",
+    "romaji": "nanpun"
+  },
+  {
+    "pl": "przed południem",
+    "jp": "ごぜん",
+    "romaji": "gozen"
+  },
+  {
+    "pl": "po południu",
+    "jp": "ごご",
+    "romaji": "gogo"
+  },
+  {
+    "pl": "rano",
+    "jp": "あさ",
+    "romaji": "asa"
+  },
+  {
+    "pl": "południe",
+    "jp": "ひる",
+    "romaji": "hiru"
+  },
+  {
+    "pl": "wieczór",
+    "jp": "ばん / よる",
+    "romaji": "ban / yoru"
+  },
+  {
+    "pl": "przedwczoraj",
+    "jp": "おととい",
+    "romaji": "ototoi"
+  },
+  {
+    "pl": "wczoraj",
+    "jp": "きのう",
+    "romaji": "kinou"
+  },
+  {
+    "pl": "dziś",
+    "jp": "きょう",
+    "romaji": "kyou"
+  },
+  {
+    "pl": "jutro",
+    "jp": "あした",
+    "romaji": "ashita"
+  },
+  {
+    "pl": "pojutrze",
+    "jp": "あさって",
+    "romaji": "asatte"
+  },
+  {
+    "pl": "dziś rano",
+    "jp": "けさ",
+    "romaji": "kesa"
+  },
+  {
+    "pl": "dziś wieczorem",
+    "jp": "こんばん",
+    "romaji": "konban"
+  },
+  {
+    "pl": "wolne / wakacje",
+    "jp": "やすみ",
+    "romaji": "yasumi"
+  },
+  {
+    "pl": "przerwa obiadowa",
+    "jp": "ひるやすみ",
+    "romaji": "hiruyasumi"
+  },
+  {
+    "pl": "każdego ranka",
+    "jp": "まいあさ",
+    "romaji": "maiasa"
+  },
+  {
+    "pl": "każdego wieczora",
+    "jp": "まいばん",
+    "romaji": "maiban"
+  },
+  {
+    "pl": "codziennie",
+    "jp": "まいにち",
+    "romaji": "mainichi"
+  },
+  {
+    "pl": "numer",
+    "jp": "ばんごう",
+    "romaji": "bangou"
+  },
+  {
+    "pl": "jaki numer",
+    "jp": "なんばん",
+    "romaji": "nanban"
+  },
+  {
+    "pl": "ciężko, prawda?",
+    "jp": "たいへんですね",
+    "romaji": "taihen desu ne"
+  },
+  {
+    "pl": "potem / po tym",
+    "jp": "それから",
+    "romaji": "sore kara"
+  },
+  {
+    "pl": "i / następnie",
+    "jp": "そして",
+    "romaji": "soshite"
+  },
+  {
+    "pl": "lekarstwa",
+    "jp": "くすり",
+    "romaji": "kusuri"
+  },
+  {
+    "pl": "tak samo / razem",
+    "jp": "いっしょ",
+    "romaji": "issho"
+  },
+  {
+    "pl": "tutaj",
+    "jp": "ここ",
+    "romaji": "koko"
+  },
+  {
+    "pl": "dobrze?",
+    "jp": "いい",
+    "romaji": "ii"
+  },
+  {
+    "pl": "od dzisiaj",
+    "jp": "きょうから",
+    "romaji": "kyou kara"
+  },
+  {
+    "pl": "naprawdę",
+    "jp": "ほんと",
+    "romaji": "honto"
+  },
+  {
+    "pl": "droga",
+    "jp": "みち",
+    "romaji": "michi"
+  },
+  {
+    "pl": "urodziny",
+    "jp": "たんじょうび",
+    "romaji": "tanjoubi"
+  },
+  {
+    "pl": "w zeszłym roku",
+    "jp": "きょねん",
+    "romaji": "kyonen"
+  },
+  {
+    "pl": "nie wiem",
+    "jp": "しらない",
+    "romaji": "shiranai"
+  },
+  {
+    "pl": "mieć wolne / mieć czas",
+    "jp": "ひまがある",
+    "romaji": "hima ga aru"
+  },
+  {
+    "pl": "pogoda",
+    "jp": "てんき",
+    "romaji": "tenki"
+  },
+  {
+    "pl": "festiwal",
+    "jp": "おまつり",
+    "romaji": "omatsuri"
+  },
+  {
+    "pl": "zima",
+    "jp": "ふゆ",
+    "romaji": "fuyu"
+  },
+  {
+    "pl": "zrozumiałem / przyjąłem do wiadomości",
+    "jp": "りょうかいです",
+    "romaji": "ryoukai desu"
+  },
+  {
+    "pl": "ma to sens / rozumiem",
+    "jp": "なるほど",
+    "romaji": "naruhodo"
+  },
+  {
+    "pl": "fotograf",
+    "jp": "しゃしんか",
+    "romaji": "shashinka"
+  },
+  {
+    "pl": "posiłek",
+    "jp": "しょくじ",
+    "romaji": "shokuji"
+  },
+  {
+    "pl": "taki sam",
+    "jp": "おなじ",
+    "romaji": "onaji"
+  },
+  {
+    "pl": "osoba (grzecznie)",
+    "jp": "かた",
+    "romaji": "kata"
+  },
+  {
+    "pl": "własna żona",
+    "jp": "つま",
+    "romaji": "tsuma"
+  },
+  {
+    "pl": "zawsze",
+    "jp": "いつも",
+    "romaji": "itsumo"
+  },
+  {
+    "pl": "być dobrym w czymś",
+    "jp": "じょうず",
+    "romaji": "jouzu"
+  },
+  {
+    "pl": "styl życia",
+    "jp": "せいかつ",
+    "romaji": "seikatsu"
+  },
+  {
+    "pl": "dużo (przysłówek)",
+    "jp": "たくさん",
+    "romaji": "takusan"
+  },
+  {
+    "pl": "proszę chwilę poczekać",
+    "jp": "ちょっとまってください",
+    "romaji": "chotto matte kudasai"
+  },
+  {
+    "pl": "w takim razie",
+    "jp": "じゃ",
+    "romaji": "ja"
+  },
+  {
+    "pl": "miasto",
+    "jp": "まち",
+    "romaji": "machi"
+  },
+  {
+    "pl": "nie przeszkadza mi to / okej",
+    "jp": "いいよ",
+    "romaji": "ii yo"
+  },
+  {
+    "pl": "na zewnątrz",
+    "jp": "そと",
+    "romaji": "soto"
+  },
+  {
+    "pl": "w przyszłym miesiącu",
+    "jp": "らいげつ",
+    "romaji": "raigetsu"
+  },
+  {
+    "pl": "obietnica",
+    "jp": "やくそく",
+    "romaji": "yakusoku"
+  },
+  {
+    "pl": "umówiłem się z kimś",
+    "jp": "やくそくがある",
+    "romaji": "yakusoku ga aru"
+  },
+  {
+    "pl": "kwiaciarnia",
+    "jp": "はなや",
+    "romaji": "hanaya"
+  },
+  {
+    "pl": "być kiepskim w czymś",
+    "jp": "へた",
+    "romaji": "heta"
+  },
+  {
+    "pl": "nie być dobrym w czymś",
+    "jp": "じょうずじゃない",
+    "romaji": "jouzu janai"
+  },
+  {
+    "pl": "mój mąż",
+    "jp": "おっと",
+    "romaji": "otto"
+  },
+  {
+    "pl": "czyjś mąż",
+    "jp": "だんなさん",
+    "romaji": "danna san"
+  },
+  {
+    "pl": "czyjaś żona",
+    "jp": "おくさん",
+    "romaji": "okusan"
+  },
+  {
+    "pl": "zeszły tydzień",
+    "jp": "せんしゅう",
+    "romaji": "senshuu"
+  },
+  {
+    "pl": "obecny tydzień",
+    "jp": "こんしゅう",
+    "romaji": "konshuu"
+  },
+  {
+    "pl": "przyszły tydzień",
+    "jp": "らいしゅう",
+    "romaji": "raishuu"
+  },
+  {
+    "pl": "sprawa do załatwienia / zajęcie",
+    "jp": "ようじ",
+    "romaji": "youji"
+  },
+  {
+    "pl": "czasami",
+    "jp": "ときどき",
+    "romaji": "tokidoki"
+  },
+  {
+    "pl": "w ogóle / wcale",
+    "jp": "ぜんぜん",
+    "romaji": "zenzen"
+  },
+  {
+    "pl": "często",
+    "jp": "よく",
+    "romaji": "yoku"
+  },
+  {
+    "pl": "podręcznik",
+    "jp": "きょうかしょ",
+    "romaji": "kyoukasho"
+  },
+  {
+    "pl": "dzbanek na wodę",
+    "jp": "みずさし",
+    "romaji": "mizusashi"
+  },
+  {
+    "pl": "kamień",
+    "jp": "いし",
+    "romaji": "ishi"
+  },
+  {
+    "pl": "tam",
+    "jp": "そこ",
+    "romaji": "soko"
+  },
+  {
+    "pl": "zazwyczaj",
+    "jp": "たいてい",
+    "romaji": "taitei"
+  },
+  {
+    "pl": "bagaże / torby / paczki",
+    "jp": "にもつ",
+    "romaji": "nimotsu"
+  },
+  {
+    "pl": "ona",
+    "jp": "かのじょ",
+    "romaji": "kanojo"
+  },
+  {
+    "pl": "on",
+    "jp": "かれ",
+    "romaji": "kare"
+  },
+  {
+    "pl": "jego",
+    "jp": "かれの",
+    "romaji": "kare no"
+  },
+  {
+    "pl": "bliski",
+    "jp": "ちかい",
+    "romaji": "chikai"
+  },
+  {
+    "pl": "u ciebie / po twojej stronie",
+    "jp": "そちら",
+    "romaji": "sochira"
+  },
+  {
+    "pl": "pomoc / pomaganie",
+    "jp": "てつだい",
+    "romaji": "tetsudai"
+  },
+  {
+    "pl": "pomagać",
+    "jp": "てつだう",
+    "romaji": "tetsudau"
+  },
+  {
+    "pl": "dziwny",
+    "jp": "へん",
+    "romaji": "hen"
+  },
+  {
+    "pl": "pora deszczowa",
+    "jp": "つゆ",
+    "romaji": "tsuyu"
+  },
+  {
+    "pl": "pora roku",
+    "jp": "きせつ",
+    "romaji": "kisetsu"
+  },
+  {
+    "pl": "duszno",
+    "jp": "むしあつい",
+    "romaji": "mushiatsui"
+  },
+  {
+    "pl": "temperatura",
+    "jp": "きおん",
+    "romaji": "kion"
+  },
+  {
+    "pl": "kropka",
+    "jp": "てん",
+    "romaji": "ten"
+  },
+  {
+    "pl": "stopnie",
+    "jp": "ど",
+    "romaji": "do"
+  },
+  {
+    "pl": "pamiętnik",
+    "jp": "にっき",
+    "romaji": "nikki"
+  },
+  {
+    "pl": "przyszłość",
+    "jp": "みらい",
+    "romaji": "mirai"
+  },
+  {
+    "pl": "razem",
+    "jp": "いっしょに",
+    "romaji": "isshoni"
+  },
+  {
+    "pl": "dźwięk",
+    "jp": "おと",
+    "romaji": "oto"
+  },
+  {
+    "pl": "pociąg",
+    "jp": "でんしゃ",
+    "romaji": "densha"
+  },
+  {
+    "pl": "rower",
+    "jp": "じてんしゃ",
+    "romaji": "jitensha"
+  },
+  {
+    "pl": "samolot",
+    "jp": "ひこうき",
+    "romaji": "hikouki"
+  },
+  {
+    "pl": "statek / łódka",
+    "jp": "ふね",
+    "romaji": "fune"
+  },
+  {
+    "pl": "metro",
+    "jp": "ちかてつ",
+    "romaji": "chikatetsu"
+  },
+  {
+    "pl": "pociąg ekspresowy",
+    "jp": "しんかんせん",
+    "romaji": "shinkansen"
+  },
+  {
+    "pl": "koń",
+    "jp": "うま",
+    "romaji": "uma"
+  },
+  {
+    "pl": "królik",
+    "jp": "うさぎ",
+    "romaji": "usagi"
+  },
+  {
+    "pl": "krowa",
+    "jp": "うし",
+    "romaji": "ushi"
+  },
+  {
+    "pl": "świnia",
+    "jp": "ぶた",
+    "romaji": "buta"
+  },
+  {
+    "pl": "owca",
+    "jp": "ひつじ",
+    "romaji": "hitsuji"
+  },
+  {
+    "pl": "małpa",
+    "jp": "さる",
+    "romaji": "saru"
+  },
+  {
+    "pl": "niedźwiedź",
+    "jp": "くま",
+    "romaji": "kuma"
+  },
+  {
+    "pl": "wilk",
+    "jp": "おおかみ",
+    "romaji": "ookami"
+  },
+  {
+    "pl": "lis",
+    "jp": "きつね",
+    "romaji": "kitsune"
+  },
+  {
+    "pl": "jeleń",
+    "jp": "しか",
+    "romaji": "shika"
+  },
+  {
+    "pl": "krewni",
+    "jp": "しんるい",
+    "romaji": "shinrui"
+  },
+  {
+    "pl": "zakupy",
+    "jp": "かいもの",
+    "romaji": "kaimono"
+  },
+  {
+    "pl": "rodzice",
+    "jp": "りょうしん",
+    "romaji": "ryoushin"
+  },
+  {
+    "pl": "pytanie",
+    "jp": "しつもん",
+    "romaji": "shitsumon"
+  },
+  {
+    "pl": "dokumenty",
+    "jp": "しょるい",
+    "romaji": "shorui"
+  },
+  {
+    "pl": "prosto",
+    "jp": "まっすぐ",
+    "romaji": "massugu"
+  },
+  {
+    "pl": "spodobać się",
+    "jp": "きにいる",
+    "romaji": "ki ni iru"
+  },
+  {
+    "pl": "słonecznie",
+    "jp": "はれ",
+    "romaji": "hare"
+  },
+  {
+    "pl": "zrobić się słonecznie",
+    "jp": "はれる",
+    "romaji": "hareru"
+  },
+  {
+    "pl": "niebezpieczny",
+    "jp": "あぶない",
+    "romaji": "abunai"
+  },
+  {
+    "pl": "miejsce siedzące",
+    "jp": "せき",
+    "romaji": "seki"
+  },
+  {
+    "pl": "inne miejsce",
+    "jp": "ちがうところ",
+    "romaji": "chigau tokoro"
+  },
+  {
+    "pl": "robić pranie",
+    "jp": "せんたくする",
+    "romaji": "sentaku suru"
+  },
+  {
+    "pl": "naczynia / talerze",
+    "jp": "おさら",
+    "romaji": "osara"
+  },
+  {
+    "pl": "pamiątki",
+    "jp": "おみやげ",
+    "romaji": "omiyage"
+  },
+  {
+    "pl": "to wszystko (zakończenie rozmowy)",
+    "jp": "いじょうです",
+    "romaji": "ijou desu"
+  },
+  {
+    "pl": "chory",
+    "jp": "びょうき",
+    "romaji": "byouki"
+  },
+  {
+    "pl": "spotkanie / zebranie",
+    "jp": "かいぎ",
+    "romaji": "kaigi"
+  },
+  {
+    "pl": "krajobraz",
+    "jp": "けしき",
+    "romaji": "keshiki"
+  },
+  {
+    "pl": "gorączka",
+    "jp": "ねつ",
+    "romaji": "netsu"
+  },
+  {
+    "pl": "od teraz",
+    "jp": "これから",
+    "romaji": "kore kara"
+  },
+  {
+    "pl": "miejsce",
+    "jp": "ところ",
+    "romaji": "tokoro"
+  },
+  {
+    "pl": "zadanie domowe",
+    "jp": "しゅくだい",
+    "romaji": "shukudai"
+  },
+  {
+    "pl": "robić zadanie domowe",
+    "jp": "しゅくだいする",
+    "romaji": "shukudai suru"
+  },
+  {
+    "pl": "jednakże",
+    "jp": "しかし",
+    "romaji": "shikashi"
+  },
+  {
+    "pl": "ale",
+    "jp": "でも",
+    "romaji": "demo"
+  },
+  {
+    "pl": "wtedy / potem",
+    "jp": "それから",
+    "romaji": "sore kara"
+  },
+  {
+    "pl": "na przykład",
+    "jp": "たとえば",
+    "romaji": "tatoeba"
+  },
+  {
+    "pl": "w związku z tym",
+    "jp": "そのため",
+    "romaji": "sono tame"
+  },
+  {
+    "pl": "wojna",
+    "jp": "せんそう",
+    "romaji": "sensou"
+  },
+  {
+    "pl": "mało",
+    "jp": "すくない",
+    "romaji": "sukunai"
+  },
+  {
+    "pl": "król",
+    "jp": "おうさま",
+    "romaji": "ousama"
+  },
+  {
+    "pl": "owoc",
+    "jp": "くだもの",
+    "romaji": "kudamono"
+  },
+  {
+    "pl": "mandarynka",
+    "jp": "みかん",
+    "romaji": "mikan"
+  },
+  {
+    "pl": "brzuch / żołądek",
+    "jp": "おなか",
+    "romaji": "onaka"
+  },
+  {
+    "pl": "głowa",
+    "jp": "あたま",
+    "romaji": "atama"
+  },
+  {
+    "pl": "adres",
+    "jp": "じゅうしょ",
+    "romaji": "juusho"
+  },
+  {
+    "pl": "nadal",
+    "jp": "まだ",
+    "romaji": "mada"
+  },
+  {
+    "pl": "broń",
+    "jp": "ぶき",
+    "romaji": "buki"
+  },
+  {
+    "pl": "obcokrajowiec",
+    "jp": "がいこくじん",
+    "romaji": "gaikokujin"
+  },
+  {
+    "pl": "zagranica / obcy kraj",
+    "jp": "がいこく",
+    "romaji": "gaikoku"
+  },
+  {
+    "pl": "gdzieś",
+    "jp": "どこか",
+    "romaji": "doko ka"
+  },
+  {
+    "pl": "coś",
+    "jp": "なにか",
+    "romaji": "nani ka"
+  },
+  {
+    "pl": "ktoś",
+    "jp": "だれか",
+    "romaji": "dare ka"
+  },
+  {
+    "pl": "kiedyś",
+    "jp": "いつか",
+    "romaji": "itsu ka"
+  },
+  {
+    "pl": "nigdzie",
+    "jp": "どこも",
+    "romaji": "doko mo"
+  },
+  {
+    "pl": "nic",
+    "jp": "なにも",
+    "romaji": "nani mo"
+  },
+  {
+    "pl": "nikt",
+    "jp": "だれも",
+    "romaji": "dare mo"
+  },
+  {
+    "pl": "odpowiedź",
+    "jp": "こたえ",
+    "romaji": "kotae"
+  },
+  {
+    "pl": "córka",
+    "jp": "むすめ",
+    "romaji": "musume"
+  },
+  {
+    "pl": "syn",
+    "jp": "むすこ",
+    "romaji": "musuko"
+  },
+  {
+    "pl": "zmartwienie",
+    "jp": "しんぱい",
+    "romaji": "shinpai"
+  },
+  {
+    "pl": "klient",
+    "jp": "おきゃくさん",
+    "romaji": "okyakusan"
+  },
+  {
+    "pl": "kalkulator",
+    "jp": "でんたく",
+    "romaji": "dentaku"
+  },
+  {
+    "pl": "twarz",
+    "jp": "かお",
+    "romaji": "kao"
+  },
+  {
+    "pl": "włosy",
+    "jp": "かみ",
+    "romaji": "kami"
+  },
+  {
+    "pl": "oko / oczy",
+    "jp": "め",
+    "romaji": "me"
+  },
+  {
+    "pl": "uszy",
+    "jp": "みみ",
+    "romaji": "mimi"
+  },
+  {
+    "pl": "nos",
+    "jp": "はな",
+    "romaji": "hana"
+  },
+  {
+    "pl": "usta",
+    "jp": "くち",
+    "romaji": "kuchi"
+  },
+  {
+    "pl": "zęby",
+    "jp": "は",
+    "romaji": "ha"
+  },
+  {
+    "pl": "szyja",
+    "jp": "くび",
+    "romaji": "kubi"
+  },
+  {
+    "pl": "ręka / ramię",
+    "jp": "うで",
+    "romaji": "ude"
+  },
+  {
+    "pl": "dłoń",
+    "jp": "て",
+    "romaji": "te"
+  },
+  {
+    "pl": "palec",
+    "jp": "ゆび",
+    "romaji": "yubi"
+  },
+  {
+    "pl": "klatka piersiowa",
+    "jp": "むね",
+    "romaji": "mune"
+  },
+  {
+    "pl": "plecy",
+    "jp": "せなか",
+    "romaji": "senaka"
+  },
+  {
+    "pl": "noga / stopa",
+    "jp": "あし",
+    "romaji": "ashi"
+  },
+  {
+    "pl": "powoli",
+    "jp": "ゆっくり",
+    "romaji": "yukkuri"
+  },
+  {
+    "pl": "egzamin",
+    "jp": "しけん",
+    "romaji": "shiken"
+  },
+  {
+    "pl": "jeszcze jedno / jeszcze jeden",
+    "jp": "もう",
+    "romaji": "mou"
+  },
+  {
+    "pl": "wystarczać / wystarczyć",
+    "jp": "たりる",
+    "romaji": "tariru"
+  },
+  {
+    "pl": "pudełko",
+    "jp": "はこ",
+    "romaji": "hako"
+  },
+  {
+    "pl": "bateria",
+    "jp": "でんち",
+    "romaji": "denchi"
+  },
+  {
+    "pl": "obecnie / aktualnie",
+    "jp": "げんざい",
+    "romaji": "genzai"
+  },
+  {
+    "pl": "piękny / czysty",
+    "jp": "きれい",
+    "romaji": "kirei"
+  },
+  {
+    "pl": "zatłoczony / gwarny",
+    "jp": "にぎやか",
+    "romaji": "nigiyaka"
+  },
+  {
+    "pl": "cichy / spokojny",
+    "jp": "しずか",
+    "romaji": "shizuka"
+  },
+  {
+    "pl": "popularny / sławny",
+    "jp": "ゆうめい",
+    "romaji": "yuumei"
+  },
+  {
+    "pl": "miły / życzliwy",
+    "jp": "しんせつ",
+    "romaji": "shinsetsu"
+  },
+  {
+    "pl": "zdrowy / energiczny",
+    "jp": "げんき",
+    "romaji": "genki"
+  },
+  {
+    "pl": "wolny / niezajęty",
+    "jp": "ひま",
+    "romaji": "hima"
+  },
+  {
+    "pl": "przydatny / wygodny",
+    "jp": "べんり",
+    "romaji": "benri"
+  },
+  {
+    "pl": "cudowny / wspaniały",
+    "jp": "すてき",
+    "romaji": "suteki"
+  },
+  {
+    "pl": "duży / wielki",
+    "jp": "おおきい",
+    "romaji": "ookii"
+  },
+  {
+    "pl": "mały",
+    "jp": "ちいさい",
+    "romaji": "chiisai"
+  },
+  {
+    "pl": "nowy",
+    "jp": "あたらしい",
+    "romaji": "atarashii"
+  },
+  {
+    "pl": "stary",
+    "jp": "ふるい",
+    "romaji": "furui"
+  },
+  {
+    "pl": "dobry",
+    "jp": "いい",
+    "romaji": "ii"
+  },
+  {
+    "pl": "zły",
+    "jp": "わるい",
+    "romaji": "warui"
+  },
+  {
+    "pl": "gorący (pogoda)",
+    "jp": "あつい",
+    "romaji": "atsui"
+  },
+  {
+    "pl": "zimny (pogoda)",
+    "jp": "さむい",
+    "romaji": "samui"
+  },
+  {
+    "pl": "zimny (przedmiot / jedzenie)",
+    "jp": "つめたい",
+    "romaji": "tsumetai"
+  },
+  {
+    "pl": "trudny (intelektualnie)",
+    "jp": "むずかしい",
+    "romaji": "muzukashii"
+  },
+  {
+    "pl": "miły / uprzejmy z natury",
+    "jp": "やさしい",
+    "romaji": "yasashii"
+  },
+  {
+    "pl": "łatwy / nieskomplikowany",
+    "jp": "やさしい",
+    "romaji": "yasashii"
+  },
+  {
+    "pl": "tani",
+    "jp": "やすい",
+    "romaji": "yasui"
+  },
+  {
+    "pl": "drogi / wysoki",
+    "jp": "たかい",
+    "romaji": "takai"
+  },
+  {
+    "pl": "niski",
+    "jp": "ひくい",
+    "romaji": "hikui"
+  },
+  {
+    "pl": "ciekawy / zabawny",
+    "jp": "おもしろい",
+    "romaji": "omoshiroi"
+  },
+  {
+    "pl": "pyszny / smaczny",
+    "jp": "おいしい",
+    "romaji": "oishii"
+  },
+  {
+    "pl": "zapracowany / zajęty",
+    "jp": "いそがしい",
+    "romaji": "isogashii"
+  },
+  {
+    "pl": "przyjemny / dobra zabawa",
+    "jp": "たのしい",
+    "romaji": "tanoshii"
+  },
+  {
+    "pl": "biały",
+    "jp": "しろい",
+    "romaji": "shiroi"
+  },
+  {
+    "pl": "czarny",
+    "jp": "くろい",
+    "romaji": "kuroi"
+  },
+  {
+    "pl": "czerwony",
+    "jp": "あかい",
+    "romaji": "akai"
+  },
+  {
+    "pl": "niebieski",
+    "jp": "あおい",
+    "romaji": "aoi"
+  },
+  {
+    "pl": "szczęśliwy",
+    "jp": "しあわせ",
+    "romaji": "shiawase"
+  },
+  {
+    "pl": "dobrze / umiejętnie",
+    "jp": "よく",
+    "romaji": "yoku"
+  },
+  {
+    "pl": "smutny",
+    "jp": "かなしい",
+    "romaji": "kanashii"
+  },
+  {
+    "pl": "szczęśliwy / uradowany",
+    "jp": "うれしい",
+    "romaji": "ureshii"
+  },
+  {
+    "pl": "chłodny / rześki",
+    "jp": "すずしい",
+    "romaji": "suzushii"
+  },
+  {
+    "pl": "łatwy / prosty",
+    "jp": "かんたん",
+    "romaji": "kantan"
+  },
+  {
+    "pl": "wiele / dużo",
+    "jp": "おおい",
+    "romaji": "ooi"
+  },
+  {
+    "pl": "ciepły",
+    "jp": "あたたかい",
+    "romaji": "atatakai"
+  },
+  {
+    "pl": "nudny",
+    "jp": "つまらない",
+    "romaji": "tsumaranai"
+  },
+  {
+    "pl": "krótki",
+    "jp": "みじかい",
+    "romaji": "mijikai"
+  },
+  {
+    "pl": "długi",
+    "jp": "ながい",
+    "romaji": "nagai"
+  },
+  {
+    "pl": "nie wolno / niedobrze",
+    "jp": "だめ",
+    "romaji": "dame"
+  },
+  {
+    "pl": "ważny / istotny",
+    "jp": "だいじ",
+    "romaji": "daiji"
+  },
+  {
+    "pl": "głośny / hałaśliwy",
+    "jp": "うるさい",
+    "romaji": "urusai"
+  },
+  {
+    "pl": "waleczny / odważny",
+    "jp": "ゆうかん",
+    "romaji": "yuukan"
+  },
+  {
+    "pl": "bogaty",
+    "jp": "おかねもち",
+    "romaji": "okanemochi"
+  },
+  {
+    "pl": "biedny",
+    "jp": "びんぼう",
+    "romaji": "binbou"
+  },
+  {
+    "pl": "lekki",
+    "jp": "かるい",
+    "romaji": "karui"
+  },
+  {
+    "pl": "niedobre / niesmaczne",
+    "jp": "まずい",
+    "romaji": "mazui"
+  },
+  {
+    "pl": "przyjemny (odczucie)",
+    "jp": "きもちがいい",
+    "romaji": "kimochi ga ii"
+  },
+  {
+    "pl": "ważny / cenny / bliski sercu",
+    "jp": "たいせつ",
+    "romaji": "taisetsu"
+  },
+  {
+    "pl": "różny / różnorodny",
+    "jp": "いろいろ",
+    "romaji": "iroiro"
+  }
 ]

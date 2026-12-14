@@ -2492,6 +2492,13 @@ void main() {
     final fromLines = parseKanaWords('ねこ ネコ neko kot');
     expect(fromLines.single.polish, 'kot');
     expect(fromLines.single.hiragana, 'ねこ');
+
+    final fromObjects = parseKanaWords(
+      '[{"pl":"pić","jp":"のむ","romaji":"nomu"}]',
+    );
+    expect(fromObjects.single.hiragana, 'のむ');
+    expect(fromObjects.single.katakana, 'ノム');
+    expect(fromObjects.single.polish, 'pić');
   });
 
   test('SM2 schedules increasing intervals', () {
@@ -3993,12 +4000,13 @@ void main() {
     expect(
       remoteListPresets.map((preset) => preset.id),
       containsAll([
+        'conversation_questions',
+        'no_sentences',
         'hiragana_words',
         'katakana_words',
-        'hiragana_bin',
-        'katakana_bin',
       ]),
     );
+    expect(remoteListPresets.length, 4);
     expect(
       remoteListPresets
           .firstWhere((preset) => preset.id == 'hiragana_words')

@@ -1,14 +1,672 @@
 [
-  ["クルマ", "kuruma", "samochód"],
-  ["ネコ", "neko", "kot"],
-  ["ホン", "hon", "książka"],
-  ["イヌ", "inu", "pies"],
-  ["サカナ", "sakana", "ryba"],
-  ["ミズ", "mizu", "woda"],
-  ["ヤマ", "yama", "góra"],
-  ["ソラ", "sora", "niebo"],
-  ["トケイ", "tokei", "zegar"],
-  ["ガッコウ", "gakkou", "szkoła"],
-  ["コーヒー", "koohii", "kawa"],
-  ["テレビ", "terebi", "telewizor"]
+  {
+    "pl": "Ameryka",
+    "jp": "アメリカ",
+    "romaji": "Amerika"
+  },
+  {
+    "pl": "Anglia",
+    "jp": "イギリス",
+    "romaji": "Igirisu"
+  },
+  {
+    "pl": "Indie",
+    "jp": "インド",
+    "romaji": "Indo"
+  },
+  {
+    "pl": "Indonezja",
+    "jp": "インドネシア",
+    "romaji": "Indoneshia"
+  },
+  {
+    "pl": "Korea Południowa",
+    "jp": "カンコク",
+    "romaji": "Kankoku"
+  },
+  {
+    "pl": "Chiny",
+    "jp": "チュウゴク",
+    "romaji": "Chuugoku"
+  },
+  {
+    "pl": "Niemcy",
+    "jp": "ドイツ",
+    "romaji": "Doitsu"
+  },
+  {
+    "pl": "Japonia",
+    "jp": "ニホン",
+    "romaji": "Nihon"
+  },
+  {
+    "pl": "Francja",
+    "jp": "フランス",
+    "romaji": "Furansu"
+  },
+  {
+    "pl": "Brazylia",
+    "jp": "ブラジル",
+    "romaji": "Burajiru"
+  },
+  {
+    "pl": "Polska",
+    "jp": "ポーランド",
+    "romaji": "Poorando"
+  },
+  {
+    "pl": "Tajlandia",
+    "jp": "タイ",
+    "romaji": "Tai"
+  },
+  {
+    "pl": "lobby",
+    "jp": "ロビー",
+    "romaji": "Robii"
+  },
+  {
+    "pl": "winda",
+    "jp": "エレベーター",
+    "romaji": "Erebeetaa"
+  },
+  {
+    "pl": "schody ruchome",
+    "jp": "エスカレーター",
+    "romaji": "Esukareetaa"
+  },
+  {
+    "pl": "wino",
+    "jp": "ワイン",
+    "romaji": "Wain"
+  },
+  {
+    "pl": "kaseta / taśma",
+    "jp": "テープ",
+    "romaji": "Tee pu"
+  },
+  {
+    "pl": "komputer",
+    "jp": "コンピューター",
+    "romaji": "Konpyuutaa"
+  },
+  {
+    "pl": "kamera / aparat",
+    "jp": "カメラ",
+    "romaji": "Kamera"
+  },
+  {
+    "pl": "mały notes / zeszyt",
+    "jp": "ノート",
+    "romaji": "Noot o"
+  },
+  {
+    "pl": "czekolada",
+    "jp": "チョコレート",
+    "romaji": "Chokoreeto"
+  },
+  {
+    "pl": "długopis kulkowy",
+    "jp": "ボールペン",
+    "romaji": "Boorupen"
+  },
+  {
+    "pl": "karta telefoniczna",
+    "jp": "テレホンカード",
+    "romaji": "Terehon kaado"
+  },
+  {
+    "pl": "kawa",
+    "jp": "コーヒー",
+    "romaji": "Koohii"
+  },
+  {
+    "pl": "radio",
+    "jp": "ラジオ",
+    "romaji": "Rajio"
+  },
+  {
+    "pl": "centrum handlowe / dom towarowy",
+    "jp": "デパート",
+    "romaji": "Depaato"
+  },
+  {
+    "pl": "wrona",
+    "jp": "カラス",
+    "romaji": "Karasu"
+  },
+  {
+    "pl": "autobus",
+    "jp": "バス",
+    "romaji": "Basu"
+  },
+  {
+    "pl": "taksówka",
+    "jp": "タクシー",
+    "romaji": "Takushii"
+  },
+  {
+    "pl": "motor / motocykl",
+    "jp": "バイク",
+    "romaji": "Baiku"
+  },
+  {
+    "pl": "panda",
+    "jp": "パンダ",
+    "romaji": "Panda"
+  },
+  {
+    "pl": "przewodnik / guide",
+    "jp": "ガイド",
+    "romaji": "Gaido"
+  },
+  {
+    "pl": "przystojny",
+    "jp": "ハンサム",
+    "romaji": "hansamu"
+  },
+  {
+    "pl": "przystojny",
+    "jp": "ハンサム",
+    "romaji": "hansamu"
+  },
+  {
+    "pl": "komputer",
+    "jp": "コンピューター",
+    "romaji": "konpyuutaa"
+  },
+  {
+    "pl": "telewizor",
+    "jp": "テレビ",
+    "romaji": "terebi"
+  },
+  {
+    "pl": "radio",
+    "jp": "ラジオ",
+    "romaji": "rajio"
+  },
+  {
+    "pl": "aparat",
+    "jp": "カメラ",
+    "romaji": "kamera"
+  },
+  {
+    "pl": "smartfon",
+    "jp": "スマートフォン",
+    "romaji": "sumaatofon"
+  },
+  {
+    "pl": "internet",
+    "jp": "インターネット",
+    "romaji": "intaanetto"
+  },
+  {
+    "pl": "e-mail",
+    "jp": "メール",
+    "romaji": "meeru"
+  },
+  {
+    "pl": "hotel",
+    "jp": "ホテル",
+    "romaji": "hoteru"
+  },
+  {
+    "pl": "restauracja",
+    "jp": "レストラン",
+    "romaji": "resutoran"
+  },
+  {
+    "pl": "kawiarnia",
+    "jp": "カフェ",
+    "romaji": "kafe"
+  },
+  {
+    "pl": "supermarket",
+    "jp": "スーパー",
+    "romaji": "suupaa"
+  },
+  {
+    "pl": "sklep",
+    "jp": "ストア",
+    "romaji": "stoa"
+  },
+  {
+    "pl": "konbini",
+    "jp": "コンビニ",
+    "romaji": "konbini"
+  },
+  {
+    "pl": "taksówka",
+    "jp": "タクシー",
+    "romaji": "takushii"
+  },
+  {
+    "pl": "autobus",
+    "jp": "バス",
+    "romaji": "basu"
+  },
+  {
+    "pl": "motocykl",
+    "jp": "バイク",
+    "romaji": "baiku"
+  },
+  {
+    "pl": "winda",
+    "jp": "エレベーター",
+    "romaji": "erebeetaa"
+  },
+  {
+    "pl": "eskalator",
+    "jp": "エスカレーター",
+    "romaji": "esukareetaa"
+  },
+  {
+    "pl": "bilet",
+    "jp": "チケット",
+    "romaji": "chiketto"
+  },
+  {
+    "pl": "karta",
+    "jp": "カード",
+    "romaji": "kaado"
+  },
+  {
+    "pl": "mapa",
+    "jp": "マップ",
+    "romaji": "mappu"
+  },
+  {
+    "pl": "torba",
+    "jp": "バッグ",
+    "romaji": "baggu"
+  },
+  {
+    "pl": "portfel",
+    "jp": "ウォレット",
+    "romaji": "woretto"
+  },
+  {
+    "pl": "zegarek",
+    "jp": "ウォッチ",
+    "romaji": "udedokei"
+  },
+  {
+    "pl": "koszula",
+    "jp": "シャツ",
+    "romaji": "shatsu"
+  },
+  {
+    "pl": "T-shirt",
+    "jp": "Ｔシャツ",
+    "romaji": "tiishatsu"
+  },
+  {
+    "pl": "spódnica",
+    "jp": "スカート",
+    "romaji": "sukaato"
+  },
+  {
+    "pl": "sukienka",
+    "jp": "ドレス",
+    "romaji": "doresu"
+  },
+  {
+    "pl": "buty",
+    "jp": "シューズ",
+    "romaji": "shuuzu"
+  },
+  {
+    "pl": "kapelusz",
+    "jp": "キャップ",
+    "romaji": "kyappu"
+  },
+  {
+    "pl": "okulary",
+    "jp": "メガネ",
+    "romaji": "megane"
+  },
+  {
+    "pl": "długopis",
+    "jp": "ペン",
+    "romaji": "pen"
+  },
+  {
+    "pl": "ołówek",
+    "jp": "ペンシル",
+    "romaji": "penishiru"
+  },
+  {
+    "pl": "papier",
+    "jp": "ペーパー",
+    "romaji": "peepaa"
+  },
+  {
+    "pl": "muzyka",
+    "jp": "ミュージック",
+    "romaji": "myuujikku"
+  },
+  {
+    "pl": "film",
+    "jp": "ムービー",
+    "romaji": "muubii"
+  },
+  {
+    "pl": "sport",
+    "jp": "スポーツ",
+    "romaji": "supootsu"
+  },
+  {
+    "pl": "tenis",
+    "jp": "テニス",
+    "romaji": "tenisu"
+  },
+  {
+    "pl": "piłka",
+    "jp": "ボール",
+    "romaji": "bōru"
+  },
+  {
+    "pl": "piłka nożna",
+    "jp": "サッカー",
+    "romaji": "sakkaa"
+  },
+  {
+    "pl": "baseball",
+    "jp": "ベースボール",
+    "romaji": "yakyuu"
+  },
+  {
+    "pl": "kawa",
+    "jp": "コーヒー",
+    "romaji": "koohii"
+  },
+  {
+    "pl": "herbata",
+    "jp": "ティー",
+    "romaji": "tii"
+  },
+  {
+    "pl": "mleko",
+    "jp": "ミルク",
+    "romaji": "miruku"
+  },
+  {
+    "pl": "sok",
+    "jp": "ジュース",
+    "romaji": "juusu"
+  },
+  {
+    "pl": "chleb",
+    "jp": "パン",
+    "romaji": "pan"
+  },
+  {
+    "pl": "ser",
+    "jp": "チーズ",
+    "romaji": "chiizu"
+  },
+  {
+    "pl": "masło",
+    "jp": "バター",
+    "romaji": "bataa"
+  },
+  {
+    "pl": "ciasto",
+    "jp": "ケーキ",
+    "romaji": "keeki"
+  },
+  {
+    "pl": "czekolada",
+    "jp": "チョコレート",
+    "romaji": "chokoreeto"
+  },
+  {
+    "pl": "lody",
+    "jp": "アイスクリーム",
+    "romaji": "aisu kuriimu"
+  },
+  {
+    "pl": "hamburger",
+    "jp": "ハンバーガー",
+    "romaji": "hanbaagaa"
+  },
+  {
+    "pl": "kanapka",
+    "jp": "サンドイッチ",
+    "romaji": "sandoitchi"
+  },
+  {
+    "pl": "pizza",
+    "jp": "ピザ",
+    "romaji": "piza"
+  },
+  {
+    "pl": "sałatka",
+    "jp": "サラダ",
+    "romaji": "sarada"
+  },
+  {
+    "pl": "makaron",
+    "jp": "パスタ",
+    "romaji": "pasuta"
+  },
+  {
+    "pl": "zupa",
+    "jp": "スープ",
+    "romaji": "suupu"
+  },
+  {
+    "pl": "menu",
+    "jp": "メニュー",
+    "romaji": "menyuu"
+  },
+  {
+    "pl": "restauracja fast food",
+    "jp": "ファーストフード",
+    "romaji": "faasuto fuudo"
+  },
+  {
+    "pl": "wina",
+    "jp": "ワイン",
+    "romaji": "wain"
+  },
+  {
+    "pl": "piwo",
+    "jp": "ビール",
+    "romaji": "biiru"
+  },
+  {
+    "pl": "muzyk",
+    "jp": "ミュージシャン",
+    "romaji": "myuujishan"
+  },
+  {
+    "pl": "aktor",
+    "jp": "アクター",
+    "romaji": "akutaa"
+  },
+  {
+    "pl": "artysta",
+    "jp": "アーティスト",
+    "romaji": "aatisuto"
+  },
+  {
+    "pl": "projektant",
+    "jp": "デザイナー",
+    "romaji": "dezainaa"
+  },
+  {
+    "pl": "programista",
+    "jp": "プログラマー",
+    "romaji": "puroguramaa"
+  },
+  {
+    "pl": "inżynier",
+    "jp": "エンジニア",
+    "romaji": "enjinia"
+  },
+  {
+    "pl": "menedżer",
+    "jp": "マネージャー",
+    "romaji": "maneejaa"
+  },
+  {
+    "pl": "pilot",
+    "jp": "パイロット",
+    "romaji": "pairo tto"
+  },
+  {
+    "pl": "sportowiec",
+    "jp": "スポーツマン",
+    "romaji": "supootsuman"
+  },
+  {
+    "pl": "model",
+    "jp": "モデル",
+    "romaji": "modelu"
+  },
+  {
+    "pl": "dziennikarz",
+    "jp": "ジャーナリスト",
+    "romaji": "jyaanarisuto"
+  },
+  {
+    "pl": "fotograf",
+    "jp": "フォトグラファー",
+    "romaji": "fotogurafaa"
+  },
+  {
+    "pl": "polityk",
+    "jp": "ポリティシャン",
+    "romaji": "poritishan"
+  },
+  {
+    "pl": "biznes",
+    "jp": "ビジネス",
+    "romaji": "bijinesu"
+  },
+  {
+    "pl": "firma",
+    "jp": "カンパニー",
+    "romaji": "kaisha"
+  },
+  {
+    "pl": "szef",
+    "jp": "ボス",
+    "romaji": "bosu"
+  },
+  {
+    "pl": "pracownik",
+    "jp": "スタッフ",
+    "romaji": "sutaffu"
+  },
+  {
+    "pl": "student",
+    "jp": "スチューデント",
+    "romaji": "sutyuudento"
+  },
+  {
+    "pl": "partia",
+    "jp": "パーティー",
+    "romaji": "paatii"
+  },
+  {
+    "pl": "prezent",
+    "jp": "プレゼント",
+    "romaji": "purezento"
+  },
+  {
+    "pl": "gra",
+    "jp": "ゲーム",
+    "romaji": "geemu"
+  },
+  {
+    "pl": "komedia",
+    "jp": "コメディー",
+    "romaji": "komedii"
+  },
+  {
+    "pl": "dramat",
+    "jp": "ドラマ",
+    "romaji": "dorama"
+  },
+  {
+    "pl": "anime",
+    "jp": "アニメーション",
+    "romaji": "animeshon"
+  },
+  {
+    "pl": "hobby",
+    "jp": "ホビー",
+    "romaji": "hobii"
+  },
+  {
+    "pl": "kemping",
+    "jp": "キャンピング",
+    "romaji": "kyanpingu"
+  },
+  {
+    "pl": "basen",
+    "jp": "プール",
+    "romaji": "puru"
+  },
+  {
+    "pl": "plaża",
+    "jp": "ビーチ",
+    "romaji": "biichi"
+  },
+  {
+    "pl": "hotel kurort",
+    "jp": "リゾート",
+    "romaji": "risōto"
+  },
+  {
+    "pl": "skateboard",
+    "jp": "スケートボード",
+    "romaji": "sukeetoboodo"
+  },
+  {
+    "pl": "gitara",
+    "jp": "ギター",
+    "romaji": "gitaa"
+  },
+  {
+    "pl": "fortepian",
+    "jp": "ピアノ",
+    "romaji": "piano"
+  },
+  {
+    "pl": "perkusja",
+    "jp": "ドラム",
+    "romaji": "doramu"
+  },
+  {
+    "pl": "klub",
+    "jp": "クラブ",
+    "romaji": "kura bu"
+  },
+  {
+    "pl": "koncert",
+    "jp": "コンサート",
+    "romaji": "kon saato"
+  },
+  {
+    "pl": "festiwal",
+    "jp": "フェスティバル",
+    "romaji": "fesutibaru"
+  },
+  {
+    "pl": "futbol amerykański",
+    "jp": "アメリカンフットボール",
+    "romaji": "afutobooru"
+  },
+  {
+    "pl": "koszykówka",
+    "jp": "バスケットボール",
+    "romaji": "basuketto booru"
+  },
+  {
+    "pl": "siatkówka",
+    "jp": "バレーボール",
+    "romaji": "boreebooru"
+  }
 ]

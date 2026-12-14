@@ -35,7 +35,6 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   final TextEditingController _polishController = TextEditingController();
   final TextEditingController _bulkController = TextEditingController();
   final TextEditingController _urlController = TextEditingController();
-  final TextEditingController _keyController = TextEditingController();
   final ScrollController _tileScrollController = ScrollController();
   late final List<GlobalKey> _sectionKeys = List<GlobalKey>.generate(
     hiraganaGroups.length,
@@ -88,7 +87,6 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     _polishController.dispose();
     _bulkController.dispose();
     _urlController.dispose();
-    _keyController.dispose();
     _tileScrollController.dispose();
     super.dispose();
   }
@@ -240,17 +238,8 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
       _urlController.text = url;
     });
     try {
-      final response = await http
-          .get(
-            uri,
-            headers: _keyController.text.trim().isEmpty
-                ? const <String, String>{}
-                : <String, String>{'X-Access-Key': _keyController.text.trim()},
-          )
-          .timeout(const Duration(seconds: 15));
-      if (response.statusCode == 401) {
-        throw Exception('Bina jest prywatny – wpisz klucz X-Access-Key');
-      }
+      final response = await http.get(uri).timeout(const Duration(seconds: 15));
+
       if (response.statusCode != 200) {
         throw Exception('Błąd HTTP ${response.statusCode}');
       }
@@ -426,12 +415,8 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
             spacing: 8,
             children: [
               for (final preset in remoteListPresets.where(
-                (item) => const <String>{
-                  'hiragana_words',
-                  'katakana_words',
-                  'hiragana_bin',
-                  'katakana_bin',
-                }.contains(item.id),
+                (item) =>
+                    item.id == 'hiragana_words' || item.id == 'katakana_words',
               ))
                 OutlinedButton.icon(
                   onPressed: _busy ? null : () => _fetchRemote(preset),
@@ -450,16 +435,6 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
             controller: _urlController,
             decoration: const InputDecoration(
               hintText: 'https://…/lista.json',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 8),
-          TextField(
-            controller: _keyController,
-            obscureText: true,
-            decoration: const InputDecoration(
-              labelText: 'Klucz JSONBin (jeśli bina jest prywatny)',
-              hintText: 'X-Access-Key',
               border: OutlineInputBorder(),
             ),
           ),
