@@ -2340,11 +2340,16 @@ void main() {
     await tester.tap(find.byTooltip('Tryb łatwy'));
     await tester.pumpAndSettle();
 
-    expect(find.text('くるま'), findsOneWidget);
+    expect(find.text('くるま'), findsNothing);
     expect(find.text('く'), findsOneWidget);
     expect(find.text('る'), findsOneWidget);
     expect(find.text('ま'), findsOneWidget);
     expect(find.text('あ'), findsNothing);
+
+    await tester.tap(find.byTooltip('Pokaż słowo'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('くるま'), findsOneWidget);
   });
 
   testWidgets('Kana words keep separate lists per script', (

@@ -100,7 +100,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     _misplacedTiles.clear();
     _solved = false;
     _showRomaji = false;
-    _showJapanese = _easyMode;
+    _showJapanese = false;
 
     final base = _easyMode ? _expected : _allKana;
     _tiles = List<String>.from(base)..shuffle(_random);
@@ -574,6 +574,27 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     );
   }
 
+  Widget _toolButton({
+    required IconData icon,
+    required String tooltip,
+    required bool active,
+    required VoidCallback onPressed,
+  }) {
+    return IconButton(
+      onPressed: onPressed,
+      icon: Icon(icon),
+      tooltip: tooltip,
+      color: active ? Colors.white : _accent,
+      style: IconButton.styleFrom(
+        backgroundColor: active ? _accent : Colors.white.withValues(alpha: 0.7),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: active ? _accent : _border),
+        ),
+      ),
+    );
+  }
+
   Widget _buildGame() {
     final target = _target;
     if (target == null) {
@@ -595,31 +616,31 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
             children: [
-              IconButton(
-                onPressed: _toggleScript,
-                icon: const Icon(Icons.swap_horiz_rounded),
-                color: _accent,
+              _toolButton(
+                icon: Icons.swap_horiz_rounded,
                 tooltip: _useKatakana ? 'Hiragana' : 'Katakana',
+                active: _useKatakana,
+                onPressed: _toggleScript,
               ),
-              IconButton(
-                onPressed: _toggleEasy,
-                icon: Icon(
-                  _easyMode ? Icons.stars_rounded : Icons.star_border_rounded,
-                ),
-                color: _accent,
+              _toolButton(
+                icon: _easyMode
+                    ? Icons.stars_rounded
+                    : Icons.star_border_rounded,
                 tooltip: _easyMode ? 'Tryb trudny' : 'Tryb łatwy',
+                active: _easyMode,
+                onPressed: _toggleEasy,
               ),
-              IconButton(
-                onPressed: () => setState(() => _showRomaji = !_showRomaji),
-                icon: const Icon(Icons.lightbulb_outline_rounded),
-                color: _accent,
+              _toolButton(
+                icon: Icons.lightbulb_outline_rounded,
                 tooltip: 'Romaji',
+                active: _showRomaji,
+                onPressed: () => setState(() => _showRomaji = !_showRomaji),
               ),
-              IconButton(
-                onPressed: () => setState(() => _showJapanese = !_showJapanese),
-                icon: const Icon(Icons.visibility_outlined),
-                color: _accent,
+              _toolButton(
+                icon: Icons.visibility_outlined,
                 tooltip: 'Pokaż słowo',
+                active: _showJapanese,
+                onPressed: () => setState(() => _showJapanese = !_showJapanese),
               ),
               const Spacer(),
               Text(
