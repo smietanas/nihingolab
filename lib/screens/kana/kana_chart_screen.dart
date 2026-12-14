@@ -5,11 +5,7 @@ import '../../components/kana_scroll_rail.dart';
 import '../../data/kana.dart';
 
 class KanaChartScreen extends StatefulWidget {
-  const KanaChartScreen({
-    super.key,
-    required this.title,
-    required this.groups,
-  });
+  const KanaChartScreen({super.key, required this.title, required this.groups});
 
   final String title;
   final List<KanaGroup> groups;
@@ -148,7 +144,8 @@ class _KanaChartScreenState extends State<KanaChartScreen> {
                       right: 8,
                       top: 0,
                       bottom: 0,
-                      child: Center(
+                      child: Align(
+                        alignment: const Alignment(0, -0.8),
                         child: KanaScrollRail(
                           onBasic: () => _scrollToSection(0),
                           onVoiced: () => _scrollToSection(1),
@@ -157,12 +154,12 @@ class _KanaChartScreenState extends State<KanaChartScreen> {
                         ),
                       ),
                     ),
-                   ],
-                 ),
-               ),
-               const BottomMenu(),
-             ],
-           ),
+                  ],
+                ),
+              ),
+              const BottomMenu(),
+            ],
+          ),
         ),
       ),
     );

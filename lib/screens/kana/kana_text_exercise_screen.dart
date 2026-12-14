@@ -191,9 +191,7 @@ class _KanaTextExerciseScreenState extends State<KanaTextExerciseScreen> {
                 ),
               ),
               Expanded(
-                child: _mode == null
-                    ? _buildModeSelection()
-                    : _buildExercise(),
+                child: _mode == null ? _buildModeSelection() : _buildExercise(),
               ),
               const BottomMenu(),
             ],
@@ -328,7 +326,8 @@ class _KanaTextExerciseScreenState extends State<KanaTextExerciseScreen> {
                 right: 8,
                 top: 0,
                 bottom: 0,
-                child: Center(
+                child: Align(
+                  alignment: const Alignment(0, -0.8),
                   child: KanaScrollRail(
                     onBasic: () => _scrollToSection(0),
                     onVoiced: () => _scrollToSection(1),

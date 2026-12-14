@@ -59,126 +59,127 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
-  List<({String label, IconData icon, Widget Function() screen})> get _tiles => [
-    (
-      label: 'Ogólne',
-      icon: Icons.menu_book_rounded,
-      screen: () => const GeneralScreen(),
-    ),
-    (
-      label: 'Liczbowe',
-      icon: Icons.numbers_rounded,
-      screen: () => const NumbersScreen(),
-    ),
-    (
-      label: 'Gramatyki',
-      icon: Icons.text_fields_rounded,
-      screen: () => const GrammarScreen(),
-    ),
-    (
-      label: 'Zdania',
-      icon: Icons.brush_rounded,
-      screen: () => const SentencesScreen(),
-    ),
-    (
-      label: 'Pytania',
-      icon: Icons.translate_rounded,
-      screen: () => const QuestionsScreen(),
-    ),
-    (
-      label: 'Odgadnij ze słuchu',
-      icon: Icons.hearing_rounded,
-      screen: () => const ListeningScreen(),
-    ),
-    (
-      label: 'Odgadnij gramatyki',
-      icon: Icons.psychology_rounded,
-      screen: () => const GrammarGuessScreen(),
-    ),
-    (
-      label: 'Zgadnij formę czasownika',
-      icon: Icons.edit_note_rounded,
-      screen: () => const VerbFormGuessScreen(),
-    ),
-    (
-      label: 'Fiszki',
-      icon: Icons.auto_stories_rounded,
-      screen: () => const FlashcardsScreen(),
-    ),
-    (
-      label: 'Hiragana Katakana',
-      icon: Icons.brush_rounded,
-      screen: () => const KanaMenuScreen(),
-    ),
-    (
-      label: 'Kanji',
-      icon: Icons.font_download_rounded,
-      screen: () => const KanjiScreen(),
-    ),
-    (
-      label: 'Szybka powtórka',
-      icon: Icons.bolt_rounded,
-      screen: () => const QuickReviewScreen(),
-    ),
-  ];
+  List<({String label, IconData icon, Widget Function() screen})> get _tiles =>
+      [
+        (
+          label: 'Ogólne',
+          icon: Icons.menu_book_rounded,
+          screen: () => const GeneralScreen(),
+        ),
+        (
+          label: 'Liczbowe',
+          icon: Icons.numbers_rounded,
+          screen: () => const NumbersScreen(),
+        ),
+        (
+          label: 'Gramatyki',
+          icon: Icons.text_fields_rounded,
+          screen: () => const GrammarScreen(),
+        ),
+        (
+          label: 'Zdania',
+          icon: Icons.brush_rounded,
+          screen: () => const SentencesScreen(),
+        ),
+        (
+          label: 'Pytania',
+          icon: Icons.translate_rounded,
+          screen: () => const QuestionsScreen(),
+        ),
+        (
+          label: 'Odgadnij ze słuchu',
+          icon: Icons.hearing_rounded,
+          screen: () => const ListeningScreen(),
+        ),
+        (
+          label: 'Odgadnij gramatyki',
+          icon: Icons.psychology_rounded,
+          screen: () => const GrammarGuessMenuScreen(),
+        ),
+        (
+          label: 'Zgadnij formę czasownika',
+          icon: Icons.edit_note_rounded,
+          screen: () => const VerbFormGuessScreen(),
+        ),
+        (
+          label: 'Fiszki',
+          icon: Icons.auto_stories_rounded,
+          screen: () => const FlashcardsScreen(),
+        ),
+        (
+          label: 'Hiragana Katakana',
+          icon: Icons.brush_rounded,
+          screen: () => const KanaMenuScreen(),
+        ),
+        (
+          label: 'Kanji',
+          icon: Icons.font_download_rounded,
+          screen: () => const KanjiScreen(),
+        ),
+        (
+          label: 'Szybka powtórka',
+          icon: Icons.bolt_rounded,
+          screen: () => const QuickReviewScreen(),
+        ),
+      ];
 
   Widget _tileWidget(
     ({String label, IconData icon, Widget Function() screen}) tile,
   ) {
     void onPressed() {
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => tile.screen()),
-      );
+      Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => tile.screen()));
     }
+
     final back = switch (tile.label) {
       'Hiragana Katakana' => const Text(
-          'あ い う え お\nア イ ウ エ オ',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Color(0xFF7B1FA2),
-            fontSize: 12.5,
-            fontWeight: FontWeight.w800,
-            height: 1.5,
-          ),
+        'あ い う え お\nア イ ウ エ オ',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Color(0xFF7B1FA2),
+          fontSize: 12.5,
+          fontWeight: FontWeight.w800,
+          height: 1.5,
         ),
+      ),
       'Kanji' => const Text(
-          '日本語　漢字\n学生　先生',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Color(0xFF7B1FA2),
-            fontSize: 12.5,
-            fontWeight: FontWeight.w800,
-            height: 1.5,
-          ),
+        '日本語　漢字\n学生　先生',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: Color(0xFF7B1FA2),
+          fontSize: 12.5,
+          fontWeight: FontWeight.w800,
+          height: 1.5,
         ),
+      ),
       'Szybka powtórka' => AnimatedBuilder(
-          animation: PinLibrary.instance,
-          builder: (context, _) {
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text(
-                  'Podpiętych kategorii\ndo powtórki:',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Color(0xFF5C4632),
-                    fontSize: 11,
-                    height: 1.3,
-                  ),
+        animation: PinLibrary.instance,
+        builder: (context, _) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Podpiętych kategorii\ndo powtórki:',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Color(0xFF5C4632),
+                  fontSize: 11,
+                  height: 1.3,
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  '${PinLibrary.instance.items.length}',
-                  style: const TextStyle(
-                    color: Color(0xFF7B1FA2),
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                  ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '${PinLibrary.instance.items.length}',
+                style: const TextStyle(
+                  color: Color(0xFF7B1FA2),
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
                 ),
-              ],
-            );
-          },
-        ),
+              ),
+            ],
+          );
+        },
+      ),
       _ => null,
     };
 
@@ -314,9 +315,7 @@ class _MainScreenState extends State<MainScreen> {
                             : Icons.search_rounded,
                       ),
                       color: _accent,
-                      tooltip: _searchVisible
-                          ? 'Ukryj wyszukiwanie'
-                          : 'Szukaj',
+                      tooltip: _searchVisible ? 'Ukryj wyszukiwanie' : 'Szukaj',
                     ),
                   ],
                 ),

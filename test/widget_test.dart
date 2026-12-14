@@ -33,6 +33,7 @@ import 'package:nihingolab/data/listening_library.dart';
 import 'package:nihingolab/data/pin_library.dart';
 import 'package:nihingolab/data/questions_library.dart';
 import 'package:nihingolab/data/remote_list.dart';
+import 'package:nihingolab/data/remote_list_catalog.dart';
 import 'package:nihingolab/data/sentences_library.dart';
 import 'package:nihingolab/data/verb_forms_library.dart';
 import 'package:nihingolab/main.dart';
@@ -53,6 +54,7 @@ import 'package:nihingolab/screens/kana/kana_menu_screen.dart';
 import 'package:nihingolab/screens/kana/kana_mic_exercise_screen.dart';
 import 'package:nihingolab/screens/kana/kana_script_screen.dart';
 import 'package:nihingolab/screens/kana/kana_text_exercise_screen.dart';
+import 'package:nihingolab/screens/kana/kana_words_exercise_screen.dart';
 import 'package:nihingolab/screens/kanji/kanji_deck_screen.dart';
 import 'package:nihingolab/screens/kanji/kanji_decks_screen.dart';
 import 'package:nihingolab/screens/kanji/kanji_detail_screen.dart';
@@ -72,6 +74,7 @@ import 'package:nihingolab/utils/answer_matcher.dart';
 import 'package:nihingolab/utils/grammar_guess_import.dart';
 import 'package:nihingolab/utils/json_import.dart';
 import 'package:nihingolab/utils/kana_romaji.dart';
+import 'package:nihingolab/utils/kana_word_import.dart';
 import 'package:nihingolab/utils/kanji_examples.dart';
 import 'package:nihingolab/utils/kanji_import.dart';
 import 'package:nihingolab/utils/state_backup.dart';
@@ -608,6 +611,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Odgadnij gramatyki'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('JP → POL'));
+    await tester.pumpAndSettle();
 
     expect(find.byType(GrammarGuessScreen), findsOneWidget);
     expect(find.text('これは わたしの ほん です。'), findsOneWidget);
@@ -638,6 +643,35 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Użyta gramatyka'), findsNothing);
+  });
+
+  testWidgets('Grammar guess offers reversed POL to JP direction', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.ensureVisible(find.text('Odgadnij gramatyki'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Odgadnij gramatyki'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('POL → JP'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('POL → JP'), findsOneWidget);
+    expect(find.text('To jest moja książka.'), findsOneWidget);
+    expect(find.text('これは わたしの ほん です。'), findsNothing);
+
+    await tester.tap(find.text('Pokaż zdanie po japońsku'));
+    await tester.pumpAndSettle();
+    expect(find.text('これは わたしの ほん です。'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'の');
+    await tester.ensureVisible(find.text('Sprawdź'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sprawdź'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Użyta gramatyka: の'), findsOneWidget);
   });
 
   testWidgets('Ogólne opens general screen with topics', (
@@ -2148,7 +2182,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(KanaMenuScreen), findsOneWidget);
-    expect(find.byType(SquareCategoryTile), findsNWidgets(2));
+    expect(find.byType(SquareCategoryTile), findsNWidgets(3));
 
     await tester.tap(find.text('Hiragana'));
     await tester.pumpAndSettle();
@@ -2239,6 +2273,97 @@ void main() {
     expect(find.text('Naciśnij mikrofon i wypowiedz znak'), findsOneWidget);
     expect(find.text('Powiedz znak'), findsOneWidget);
     expect(find.text('Rozpoznany tekst'), findsOneWidget);
+  });
+
+  testWidgets('Kana words exercise builds word from clicked signs', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ćwiczenia'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(KanaWordsExerciseScreen), findsOneWidget);
+    expect(find.text('Dodaj słowka'), findsOneWidget);
+    expect(find.text('くるま  kuruma'), findsOneWidget);
+
+    await tester.tap(find.text('Ćwiczenia').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('samochód'), findsOneWidget);
+    expect(find.text('Dobrze!'), findsNothing);
+
+    await tester.ensureVisible(find.text('ま').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ま').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Dobrze!'), findsNothing);
+
+    for (var index = 0; index < 3; index++) {
+      final kana = ['く', 'る', 'ま'][index];
+      await tester.ensureVisible(find.text(kana).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(kana).first);
+      if (index < 2) {
+        await tester.pumpAndSettle();
+      } else {
+        await tester.pump();
+      }
+    }
+
+    expect(find.text('Dobrze!'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Kana words easy mode shows only word signs', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ćwiczenia'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ćwiczenia').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Tryb łatwy'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('くるま'), findsOneWidget);
+    expect(find.text('く'), findsOneWidget);
+    expect(find.text('る'), findsOneWidget);
+    expect(find.text('ま'), findsOneWidget);
+    expect(find.text('あ'), findsNothing);
+  });
+
+  testWidgets('Kana words hard mode shows grouped signs', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ćwiczenia'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ćwiczenia').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Podstawowe'), findsOneWidget);
+    expect(find.text('Z dakuten i handakuten'), findsOneWidget);
+    expect(find.text('Połączone'), findsOneWidget);
+    expect(find.byTooltip('Dakuten i handakuten'), findsOneWidget);
+    expect(find.byTooltip('Na górę'), findsOneWidget);
   });
 
   testWidgets('Sentences library stores and removes items', (
@@ -2353,6 +2478,20 @@ void main() {
     expect(morning.translation, contains('Każdego ranka wstaję o siódmej.'));
     expect(morning.grammar, contains('～てから'));
     expect(items.where((item) => item.sentence.contains('\n')).length, 5);
+  });
+
+  test('Kana word import accepts four-field lists and lines', () {
+    final words = parseKanaWords(
+      '[["くるま", "クルマ", "kuruma", "samochód"]]',
+    );
+    expect(words.single.hiragana, 'くるま');
+    expect(words.single.katakana, 'クルマ');
+    expect(words.single.romaji, 'kuruma');
+    expect(words.single.polish, 'samochód');
+
+    final fromLines = parseKanaWords('ねこ ネコ neko kot');
+    expect(fromLines.single.polish, 'kot');
+    expect(fromLines.single.hiragana, 'ねこ');
   });
 
   test('SM2 schedules increasing intervals', () {
@@ -3843,5 +3982,29 @@ void main() {
     expect(wrappedPairs.first.japanese, 'なにをしましたか');
 
     expect(() => parseRemoteList('{"other":[]}'), throwsA(isA<FormatException>()));
+
+    final arrayPairs = parseRemoteList(
+      '[["くるま","kuruma","samochód"],["クルマ","kuruma","samochód"]]',
+    );
+    expect(arrayPairs.length, 2);
+    expect(arrayPairs.first.japanese, 'くるま');
+    expect(arrayPairs.first.polish, 'samochód');
+
+    expect(
+      remoteListPresets.map((preset) => preset.id),
+      containsAll(['hiragana_words', 'katakana_words']),
+    );
+    expect(
+      remoteListPresets
+          .firstWhere((preset) => preset.id == 'hiragana_words')
+          .url,
+      contains('lists/hiragana.json'),
+    );
+    expect(
+      remoteListPresets
+          .firstWhere((preset) => preset.id == 'katakana_words')
+          .url,
+      contains('lists/katakana.json'),
+    );
   });
 }

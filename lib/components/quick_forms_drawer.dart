@@ -61,13 +61,16 @@ class _QuickFormsDrawerState extends State<QuickFormsDrawer> {
               top: 0,
               bottom: 0,
               width: _handleWidth,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _handle(_QuickForm.te),
-                  const SizedBox(height: 8),
-                  _handle(_QuickForm.ta),
-                ],
+              child: Align(
+                alignment: const Alignment(0, 0.6),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _handle(_QuickForm.te),
+                    const SizedBox(height: 8),
+                    _handle(_QuickForm.ta),
+                  ],
+                ),
               ),
             ),
           ],
@@ -87,9 +90,7 @@ class _QuickFormsDrawerState extends State<QuickFormsDrawer> {
       elevation: 4,
       shadowColor: Colors.brown.withValues(alpha: 0.3),
       child: InkWell(
-        borderRadius: const BorderRadius.horizontal(
-          left: Radius.circular(14),
-        ),
+        borderRadius: const BorderRadius.horizontal(left: Radius.circular(14)),
         onTap: () => _toggle(form),
         child: Container(
           width: _handleWidth,
@@ -186,30 +187,15 @@ class _QuickFormsDrawerState extends State<QuickFormsDrawer> {
           'つくる → つくって, まつ → まって, つかう → つかって',
           _purple,
         ),
-        _rule(
-          '– KU',
-          'ITE (いて)',
-          'かく → かいて, さく → さいて',
-          _green,
-        ),
+        _rule('– KU', 'ITE (いて)', 'かく → かいて, さく → さいて', _green),
         _rule(
           '– BU / – MU / – NU',
           'NDE (んで)',
           'よぶ → よんで, よむ → よんで, しぬ → しんで',
           _orange,
         ),
-        _rule(
-          '– GU',
-          'IDE (いで)',
-          'およぐ → およいで, いそぐ → いそいで',
-          _blue,
-        ),
-        _rule(
-          '– SU',
-          'SHITE (して)',
-          'はなす → はなして, さす → さして',
-          _red,
-        ),
+        _rule('– GU', 'IDE (いで)', 'およぐ → およいで, いそぐ → いそいで', _blue),
+        _rule('– SU', 'SHITE (して)', 'はなす → はなして, さす → さして', _red),
         const SizedBox(height: 8),
         _sectionTitle('Nieregularne', _red),
         _example('する → して', 'Robić', _red),
@@ -230,30 +216,15 @@ class _QuickFormsDrawerState extends State<QuickFormsDrawer> {
           'つくる → つくった, かえる → かえった, まつ → まった',
           _purple,
         ),
-        _rule(
-          '– KU',
-          'ITA (いた)',
-          'かく → かいた, さく → さいた',
-          _green,
-        ),
+        _rule('– KU', 'ITA (いた)', 'かく → かいた, さく → さいた', _green),
         _rule(
           '– BU / – MU / – NU',
           'NDA (んだ)',
           'まなぶ → まなんだ, よむ → よんだ, しぬ → しんだ',
           _orange,
         ),
-        _rule(
-          '– GU',
-          'IDA (いだ)',
-          'かせぐ → かせいだ, さわぐ → さわいだ, いそぐ → いそいだ',
-          _blue,
-        ),
-        _rule(
-          '– SU',
-          'SHITA (した)',
-          'はなす → はなした, さす → さした',
-          _red,
-        ),
+        _rule('– GU', 'IDA (いだ)', 'かせぐ → かせいだ, さわぐ → さわいだ, いそぐ → いそいだ', _blue),
+        _rule('– SU', 'SHITA (した)', 'はなす → はなした, さす → さした', _red),
         const SizedBox(height: 8),
         _sectionTitle('Nieregularne', _red),
         _example('する → した', 'Robić', _red),

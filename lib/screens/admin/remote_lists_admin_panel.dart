@@ -24,13 +24,13 @@ class RemoteListsAdminPanel extends StatefulWidget {
   const RemoteListsAdminPanel({super.key});
 
   @override
-  State<RemoteListsAdminPanel> createState() =>
-      _RemoteListsAdminPanelState();
+  State<RemoteListsAdminPanel> createState() => _RemoteListsAdminPanelState();
 }
 
 class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
   final _nameController = TextEditingController();
   final _urlController = TextEditingController();
+  final _keyController = TextEditingController();
 
   List<RemotePair>? _preview;
   String? _previewName;
@@ -51,6 +51,7 @@ class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
   void dispose() {
     _nameController.dispose();
     _urlController.dispose();
+    _keyController.dispose();
     super.dispose();
   }
 
@@ -114,11 +115,17 @@ class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
     });
 
     try {
-      final response = await http.get(uri);
+      final response = await http.get(
+        uri,
+        headers: _keyController.text.trim().isEmpty
+            ? const <String, String>{}
+            : <String, String>{'X-Access-Key': _keyController.text.trim()},
+      );
       if (response.statusCode != 200) {
         throw Exception(
           response.statusCode == 401
-              ? 'Bina jest prywatny – ustaw publiczny odczyt w JSONBin'
+              ? 'Bina jest prywatny – wpisz klucz X-Access-Key poniżej '
+                    'albo ustaw publiczny odczyt w JSONBin'
               : 'Błąd HTTP ${response.statusCode}',
         );
       }
@@ -264,6 +271,15 @@ class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
             ),
           ),
           const SizedBox(height: 12),
+          TextField(
+            controller: _keyController,
+            obscureText: true,
+            decoration: const InputDecoration(
+              labelText: 'Klucz JSONBin (X-Access-Key, opcjonalnie)',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: _busy ? null : () => _fetch(),
             icon: const Icon(Icons.download_rounded),
@@ -300,24 +316,24 @@ class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(16),
         child: ListTile(
-        leading: const CircleAvatar(
-          backgroundColor: Color(0xFFF3E2C6),
-          child: Icon(Icons.cloud_download_rounded, color: _accent),
-        ),
-        title: Text(
-          preset.name,
-          style: const TextStyle(
-            color: _accent,
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
+          leading: const CircleAvatar(
+            backgroundColor: Color(0xFFF3E2C6),
+            child: Icon(Icons.cloud_download_rounded, color: _accent),
           ),
-        ),
-        subtitle: Text(
-          preset.description,
-          style: const TextStyle(color: _text, fontSize: 12),
-        ),
-        trailing: const Icon(Icons.download_rounded, color: _accent),
-        onTap: _busy ? null : () => _fetch(preset),
+          title: Text(
+            preset.name,
+            style: const TextStyle(
+              color: _accent,
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          subtitle: Text(
+            preset.description,
+            style: const TextStyle(color: _text, fontSize: 12),
+          ),
+          trailing: const Icon(Icons.download_rounded, color: _accent),
+          onTap: _busy ? null : () => _fetch(preset),
         ),
       ),
     );
@@ -374,10 +390,7 @@ class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
               decoration: const InputDecoration(labelText: 'Lekcja docelowa'),
               items: [
                 for (final lesson in lessons)
-                  DropdownMenuItem(
-                    value: lesson.id,
-                    child: Text(lesson.title),
-                  ),
+                  DropdownMenuItem(value: lesson.id, child: Text(lesson.title)),
               ],
               onChanged: (value) => setState(() => _lessonId = value),
             ),

@@ -25,4 +25,16 @@ const List<RemoteListPreset> remoteListPresets = [
     url: 'https://smietanas.github.io/nihingolab/lists/zdania.json',
     description: '260 zdań z partykułą の i polskim tłumaczeniem',
   ),
+  RemoteListPreset(
+    id: 'hiragana_words',
+    name: 'Hiragana',
+    url: 'https://smietanas.github.io/nihingolab/lists/hiragana.json',
+    description: 'Słowka: hiragana, romaji, polskie tłumaczenie',
+  ),
+  RemoteListPreset(
+    id: 'katakana_words',
+    name: 'Katakana',
+    url: 'https://smietanas.github.io/nihingolab/lists/katakana.json',
+    description: 'Słowka: katakana, romaji, polskie tłumaczenie',
+  ),
 ];

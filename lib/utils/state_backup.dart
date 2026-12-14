@@ -22,6 +22,7 @@ const List<String> _stringKeys = <String>[
   'sentences_v1',
   'grammar_guess_v1',
   'listening_v1',
+  'kana_words_v1',
   'flashcards_v1',
   'flashcard_decks_v1',
   'verb_forms_v1',

@@ -5,6 +5,7 @@ import '../../components/responsive_grid.dart';
 import '../../components/square_category_tile.dart';
 import '../../data/kana.dart';
 import 'kana_script_screen.dart';
+import 'kana_words_exercise_screen.dart';
 
 class KanaMenuScreen extends StatelessWidget {
   const KanaMenuScreen({super.key});
@@ -86,6 +87,15 @@ class KanaMenuScreen extends StatelessWidget {
                               title: 'Katakana',
                               groups: katakanaGroups,
                             ),
+                          ),
+                        ),
+                      ),
+                      SquareCategoryTile(
+                        label: 'Ćwiczenia',
+                        icon: Icons.games_rounded,
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const KanaWordsExerciseScreen(),
                           ),
                         ),
                       ),

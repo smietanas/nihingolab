@@ -9,6 +9,7 @@ import 'data/app_settings.dart';
 import 'data/examples_library.dart';
 import 'data/flashcard_library.dart';
 import 'data/kanji_library.dart';
+import 'data/kana_word_library.dart';
 import 'data/grammar_guess_library.dart';
 import 'data/listening_library.dart';
 import 'data/pin_library.dart';
@@ -33,6 +34,7 @@ Future<void> main() async {
   await FlashcardLibrary.instance.load();
   await VerbFormsLibrary.instance.load();
   await KanjiLibrary.instance.load();
+  await KanaWordLibrary.instance.load();
 
   runApp(const MyApp());
 }
@@ -51,9 +53,7 @@ class MyApp extends StatelessWidget {
           theme: AppTheme.light(),
           initialRoute: '/welcome',
           builder: (context, child) => QuickFormsDrawer(
-            child: UpdateGate(
-              child: child ?? const SizedBox.shrink(),
-            ),
+            child: UpdateGate(child: child ?? const SizedBox.shrink()),
           ),
           routes: {
             '/welcome': (_) => const WelcomeScreen(),
@@ -109,4 +109,3 @@ class _PersistenceFlushState extends State<_PersistenceFlush>
   @override
   Widget build(BuildContext context) => widget.child;
 }
-
