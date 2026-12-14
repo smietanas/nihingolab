@@ -1,3 +1,5 @@
+enum KanaScript { hiragana, katakana }
+
 class KanaWord {
   const KanaWord({
     required this.hiragana,

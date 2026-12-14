@@ -58,7 +58,10 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   bool _showRomaji = false;
   bool _showJapanese = false;
 
-  List<KanaWord> get _words => _library.items;
+  KanaScript get _script =>
+      _useKatakana ? KanaScript.katakana : KanaScript.hiragana;
+
+  List<KanaWord> get _words => _library.itemsFor(_script);
 
   KanaWord? get _target =>
       _words.isEmpty ? null : _words[_targetIndex % _words.length];
@@ -184,7 +187,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     ].join('\t');
     try {
       final words = parseKanaWords(source);
-      final added = _library.addAll(words);
+      final added = _library.addAll(words, _script);
       setState(() {
         _message = added > 0
             ? 'Dodano słowo: ${words.first.polish}'
@@ -208,7 +211,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   void _addBulk() {
     try {
       final words = parseKanaWords(_bulkController.text);
-      final added = _library.addAll(words);
+      final added = _library.addAll(words, _script);
       setState(() {
         _message = 'Dodano słów: $added';
         _error = null;
@@ -223,6 +226,12 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   }
 
   Future<void> _fetchRemote([RemoteListPreset? preset]) async {
+    if (preset != null) {
+      setState(() {
+        _useKatakana = preset.id.startsWith('katakana');
+        _prepareRound();
+      });
+    }
     final url = (preset?.url ?? _urlController.text).trim();
     final uri = Uri.tryParse(url);
     if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
@@ -259,7 +268,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   void _addRemote() {
     final words = _remoteWords;
     if (words == null) return;
-    final added = _library.addAll(words);
+    final added = _library.addAll(words, _script);
     setState(() {
       _message = 'Dodano słów: $added';
       _remoteWords = null;
@@ -475,9 +484,11 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
               margin: const EdgeInsets.only(bottom: 6),
               child: ListTile(
                 title: Text('${word.hiragana}  ${word.romaji}'),
-                subtitle: Text('${word.katakana} · ${word.polish}'),
+                subtitle: Text(
+                  '${word.scriptText(_useKatakana)} · ${word.polish}',
+                ),
                 trailing: IconButton(
-                  onPressed: () => _library.remove(word),
+                  onPressed: () => _library.remove(word, _script),
                   icon: const Icon(Icons.delete_outline_rounded),
                   color: _red,
                   tooltip: 'Usuń',

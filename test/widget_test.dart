@@ -2345,6 +2345,36 @@ void main() {
     expect(find.text('あ'), findsNothing);
   });
 
+  testWidgets('Kana words keep separate lists per script', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ćwiczenia'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ćwiczenia').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('samochód'), findsOneWidget);
+    expect(find.text('kawa'), findsNothing);
+
+    await tester.tap(find.byTooltip('Katakana'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('samochód'), findsNothing);
+    expect(find.text('kawa'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Hiragana'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('samochód'), findsOneWidget);
+    expect(find.text('kawa'), findsNothing);
+  });
+
   testWidgets('Kana words hard mode shows grouped signs', (
     WidgetTester tester,
   ) async {

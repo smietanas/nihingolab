@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/kana_word.dart';
 
-const List<KanaWord> defaultKanaWords = [
+const List<KanaWord> defaultHiraganaWords = [
   KanaWord(
     hiragana: 'くるま',
     katakana: 'クルマ',
@@ -20,93 +20,125 @@ const List<KanaWord> defaultKanaWords = [
   KanaWord(hiragana: 'みず', katakana: 'ミズ', romaji: 'mizu', polish: 'woda'),
 ];
 
+const List<KanaWord> defaultKatakanaWords = [
+  KanaWord(
+    hiragana: 'コーヒー',
+    katakana: 'コーヒー',
+    romaji: 'koohii',
+    polish: 'kawa',
+  ),
+  KanaWord(
+    hiragana: 'テレビ',
+    katakana: 'テレビ',
+    romaji: 'terebi',
+    polish: 'telewizor',
+  ),
+  KanaWord(
+    hiragana: 'ガッコウ',
+    katakana: 'ガッコウ',
+    romaji: 'gakkou',
+    polish: 'szkoła',
+  ),
+];
+
 class KanaWordLibrary extends ChangeNotifier {
   KanaWordLibrary._();
 
   static final KanaWordLibrary instance = KanaWordLibrary._();
-  static const String _storageKey = 'kana_words_v1';
+  static const String _hiraganaKey = 'kana_words_hiragana_v1';
+  static const String _katakanaKey = 'kana_words_katakana_v1';
 
-  final List<KanaWord> _items = List<KanaWord>.from(defaultKanaWords);
+  final Map<KanaScript, List<KanaWord>> _items = {
+    KanaScript.hiragana: List<KanaWord>.from(defaultHiraganaWords),
+    KanaScript.katakana: List<KanaWord>.from(defaultKatakanaWords),
+  };
 
-  List<KanaWord> get items => List.unmodifiable(_items);
+  List<KanaWord> itemsFor(KanaScript script) =>
+      List<KanaWord>.unmodifiable(_items[script]!);
 
   Future<void> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_storageKey);
-      if (raw == null) {
-        await _persist();
-        return;
-      }
-
-      final decoded = jsonDecode(raw);
-      if (decoded is! List) return;
-
-      final loaded = <KanaWord>[];
-      for (final entry in decoded) {
-        if (entry is! Map) continue;
-        final hiragana = entry['hiragana'];
-        final katakana = entry['katakana'];
-        final romaji = entry['romaji'];
-        final polish = entry['polish'];
-        if (hiragana is String &&
-            katakana is String &&
-            romaji is String &&
-            polish is String &&
-            hiragana.trim().isNotEmpty &&
-            polish.trim().isNotEmpty) {
-          loaded.add(
-            KanaWord(
-              hiragana: hiragana.trim(),
-              katakana: katakana.trim(),
-              romaji: romaji.trim(),
-              polish: polish.trim(),
-            ),
-          );
+      for (final script in KanaScript.values) {
+        final raw = prefs.getString(_keyFor(script));
+        if (raw == null) {
+          await _persist(script);
+          continue;
         }
-      }
 
-      _items
-        ..clear()
-        ..addAll(loaded);
+        final decoded = jsonDecode(raw);
+        if (decoded is! List) continue;
+
+        final loaded = <KanaWord>[];
+        for (final entry in decoded) {
+          if (entry is! Map) continue;
+          final hiragana = entry['hiragana'];
+          final katakana = entry['katakana'];
+          final romaji = entry['romaji'];
+          final polish = entry['polish'];
+          if (hiragana is String &&
+              katakana is String &&
+              romaji is String &&
+              polish is String &&
+              hiragana.trim().isNotEmpty &&
+              polish.trim().isNotEmpty) {
+            loaded.add(
+              KanaWord(
+                hiragana: hiragana.trim(),
+                katakana: katakana.trim(),
+                romaji: romaji.trim(),
+                polish: polish.trim(),
+              ),
+            );
+          }
+        }
+
+        _items[script]!
+          ..clear()
+          ..addAll(loaded);
+      }
       notifyListeners();
     } catch (_) {
       // Ignore load errors.
     }
   }
 
-  bool add(KanaWord word) {
-    if (_items.any((item) => item.id == word.id)) {
+  bool add(KanaWord word, KanaScript script) {
+    final list = _items[script]!;
+    if (list.any((item) => item.id == word.id)) {
       return false;
     }
-    _items.add(word);
+    list.add(word);
     notifyListeners();
-    unawaited(_persist());
+    unawaited(_persist(script));
     return true;
   }
 
-  int addAll(Iterable<KanaWord> words) {
+  int addAll(Iterable<KanaWord> words, KanaScript script) {
     var added = 0;
     for (final word in words) {
-      if (add(word)) added++;
+      if (add(word, script)) added++;
     }
     return added;
   }
 
-  void remove(KanaWord word) {
-    if (_items.remove(word)) {
+  void remove(KanaWord word, KanaScript script) {
+    if (_items[script]!.remove(word)) {
       notifyListeners();
-      unawaited(_persist());
+      unawaited(_persist(script));
     }
   }
 
-  Future<void> _persist() async {
+  String _keyFor(KanaScript script) =>
+      script == KanaScript.hiragana ? _hiraganaKey : _katakanaKey;
+
+  Future<void> _persist(KanaScript script) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(
-        _storageKey,
+        _keyFor(script),
         jsonEncode([
-          for (final item in _items)
+          for (final item in _items[script]!)
             {
               'hiragana': item.hiragana,
               'katakana': item.katakana,

@@ -22,7 +22,8 @@ const List<String> _stringKeys = <String>[
   'sentences_v1',
   'grammar_guess_v1',
   'listening_v1',
-  'kana_words_v1',
+  'kana_words_hiragana_v1',
+  'kana_words_katakana_v1',
   'flashcards_v1',
   'flashcard_decks_v1',
   'verb_forms_v1',
@@ -122,7 +123,9 @@ Future<List<StateSnapshot>> listSnapshots() async {
       StateSnapshot(
         id: id,
         name: name,
-        createdAt: DateTime.tryParse(createdAt) ?? DateTime.fromMillisecondsSinceEpoch(0),
+        createdAt:
+            DateTime.tryParse(createdAt) ??
+            DateTime.fromMillisecondsSinceEpoch(0),
       ),
     );
   }
