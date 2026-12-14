@@ -2396,6 +2396,37 @@ void main() {
     expect(find.text('Połączone'), findsOneWidget);
     expect(find.byTooltip('Dakuten i handakuten'), findsOneWidget);
     expect(find.byTooltip('Na górę'), findsOneWidget);
+    expect(find.text('っ'), findsWidgets);
+
+    await tester.tap(find.byTooltip('Katakana'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ッ'), findsWidgets);
+    expect(find.text('ー'), findsWidgets);
+  });
+
+  testWidgets('Kana add form shows only the selected script field', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ćwiczenia'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hiragana (np. くるま)'), findsOneWidget);
+    expect(find.text('Katakana (np. クルマ)'), findsNothing);
+
+    await tester.ensureVisible(find.text('Katakana').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Katakana').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Katakana (np. クルマ)'), findsOneWidget);
+    expect(find.text('Hiragana (np. くるま)'), findsNothing);
   });
 
   testWidgets('Sentences library stores and removes items', (

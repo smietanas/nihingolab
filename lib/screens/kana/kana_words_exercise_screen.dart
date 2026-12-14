@@ -179,9 +179,12 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   }
 
   void _addSingle() {
+    final kana = _script == KanaScript.hiragana
+        ? _hiraController.text.trim()
+        : _kataController.text.trim();
     final source = [
-      _hiraController.text.trim(),
-      _kataController.text.trim(),
+      kana,
+      '',
       _romajiController.text.trim(),
       _polishController.text.trim(),
     ].join('\t');
@@ -410,9 +413,10 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
         _scriptToggle(),
         const SizedBox(height: 14),
         _section('Dodaj pojedynczo'),
-        _field(_hiraController, 'Hiragana (np. くるま)'),
-        const SizedBox(height: 8),
-        _field(_kataController, 'Katakana (np. クルマ)'),
+        if (_script == KanaScript.hiragana)
+          _field(_hiraController, 'Hiragana (np. くるま)')
+        else
+          _field(_kataController, 'Katakana (np. クルマ)'),
         const SizedBox(height: 8),
         _field(_romajiController, 'Romaji (np. kuruma)'),
         const SizedBox(height: 8),
@@ -767,6 +771,19 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
                                         ? _toKatakana(entry.character)
                                         : entry.character,
                                   ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            _section('Dodatkowe'),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                for (final character
+                                    in _useKatakana
+                                        ? const <String>['ッ', 'ー']
+                                        : const <String>['っ'])
+                                  _tile(character),
                               ],
                             ),
                             const SizedBox(height: 12),
