@@ -3992,7 +3992,12 @@ void main() {
 
     expect(
       remoteListPresets.map((preset) => preset.id),
-      containsAll(['hiragana_words', 'katakana_words']),
+      containsAll([
+        'hiragana_words',
+        'katakana_words',
+        'hiragana_bin',
+        'katakana_bin',
+      ]),
     );
     expect(
       remoteListPresets

@@ -37,4 +37,16 @@ const List<RemoteListPreset> remoteListPresets = [
     url: 'https://smietanas.github.io/nihingolab/lists/katakana.json',
     description: 'Słowka: katakana, romaji, polskie tłumaczenie',
   ),
+  RemoteListPreset(
+    id: 'hiragana_bin',
+    name: 'Hiragana (bin)',
+    url: 'https://api.jsonbin.io/v3/b/6b20340e9ae09061bbaf1691/latest',
+    description: 'Pełna lista hiragany z JSONBin (wymaga klucza)',
+  ),
+  RemoteListPreset(
+    id: 'katakana_bin',
+    name: 'Katakana (bin)',
+    url: 'https://api.jsonbin.io/v3/b/6b20345175de94618d5ac52f/latest',
+    description: 'Pełna lista katakany z JSONBin (wymaga klucza)',
+  ),
 ];

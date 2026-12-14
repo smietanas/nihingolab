@@ -248,6 +248,9 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
                 : <String, String>{'X-Access-Key': _keyController.text.trim()},
           )
           .timeout(const Duration(seconds: 15));
+      if (response.statusCode == 401) {
+        throw Exception('Bina jest prywatny – wpisz klucz X-Access-Key');
+      }
       if (response.statusCode != 200) {
         throw Exception('Błąd HTTP ${response.statusCode}');
       }
@@ -423,13 +426,17 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
             spacing: 8,
             children: [
               for (final preset in remoteListPresets.where(
-                (item) =>
-                    item.id == 'hiragana_words' || item.id == 'katakana_words',
+                (item) => const <String>{
+                  'hiragana_words',
+                  'katakana_words',
+                  'hiragana_bin',
+                  'katakana_bin',
+                }.contains(item.id),
               ))
                 OutlinedButton.icon(
                   onPressed: _busy ? null : () => _fetchRemote(preset),
                   icon: Icon(
-                    preset.id == 'hiragana_words'
+                    preset.id.startsWith('hiragana')
                         ? Icons.text_fields_rounded
                         : Icons.abc_rounded,
                     size: 16,
