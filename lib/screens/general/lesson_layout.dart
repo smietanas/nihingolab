@@ -100,8 +100,7 @@ class _LessonLayoutState extends State<LessonLayout> {
                     Expanded(
                       child: _SegmentedTabBar(
                         index: _tabIndex,
-                        onChanged: (index) =>
-                            setState(() => _tabIndex = index),
+                        onChanged: (index) => setState(() => _tabIndex = index),
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -137,9 +136,7 @@ class _LessonLayoutState extends State<LessonLayout> {
                             ),
                           ),
                           icon: Icon(
-                            pinned
-                                ? Icons.push_pin
-                                : Icons.push_pin_outlined,
+                            pinned ? Icons.push_pin : Icons.push_pin_outlined,
                           ),
                           color: _accent,
                           tooltip: pinned
@@ -182,8 +179,8 @@ class _LessonLayoutState extends State<LessonLayout> {
                   onGoHome: () =>
                       Navigator.of(context).popUntil((route) => route.isFirst),
                 ),
-               const BottomMenu(),
-             ],
+              const BottomMenu(),
+            ],
           ),
         ),
       ),
@@ -300,38 +297,38 @@ class _SegmentedTabBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          for (var itemIndex = 0;
-              itemIndex < _defaultTabLabels.length;
-              itemIndex++)
+          for (
+            var itemIndex = 0;
+            itemIndex < _defaultTabLabels.length;
+            itemIndex++
+          )
             Expanded(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => onChanged(itemIndex),
-              child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: itemIndex == index ? _accent : Colors.transparent,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Text(
-                          _defaultTabLabels[itemIndex],
-                          maxLines: 1,
-                          style: TextStyle(
-                            color: itemIndex == index
-                                ? Colors.white
-                                : _accent,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: itemIndex == index ? _accent : Colors.transparent,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Text(
+                        _defaultTabLabels[itemIndex],
+                        maxLines: 1,
+                        style: TextStyle(
+                          color: itemIndex == index ? Colors.white : _accent,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
                   ),
+                ),
               ),
             ),
         ],
@@ -387,10 +384,14 @@ class _LessonView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                for (var index = 0;
-                    index < descriptionParts.length;
-                    index++) ...[
-                  if (descriptionParts[index].startsWith('Podstawowe partykuły:'))
+                for (
+                  var index = 0;
+                  index < descriptionParts.length;
+                  index++
+                ) ...[
+                  if (descriptionParts[index].startsWith(
+                    'Podstawowe partykuły:',
+                  ))
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
@@ -427,11 +428,11 @@ class _LessonView extends StatelessWidget {
                 subtitle: lesson.sections[index].shortDescription,
                 details: lesson.sections[index].longDescription,
                 expanded: expandedSections.contains(index),
-                  onTap: () => onToggleSection(index),
-                  connectionsTitle: lesson.sections[index].connectionsTitle,
-                  connectionGroups: lesson.sections[index].connectionGroups,
-                  particleDetails: lesson.sections[index].particleDetails,
-                ),
+                onTap: () => onToggleSection(index),
+                connectionsTitle: lesson.sections[index].connectionsTitle,
+                connectionGroups: lesson.sections[index].connectionGroups,
+                particleDetails: lesson.sections[index].particleDetails,
+              ),
               if (index != lesson.sections.length - 1)
                 const SizedBox(height: 12),
             ],
@@ -475,14 +476,9 @@ class _ExamplesView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (
-                var index = 0;
-                index < examples.length;
-                index++
-              ) ...[
+              for (var index = 0; index < examples.length; index++) ...[
                 _ExampleCard(example: examples[index], number: index + 1),
-                if (index != examples.length - 1)
-                  const SizedBox(height: 12),
+                if (index != examples.length - 1) const SizedBox(height: 12),
               ],
             ],
           ),
@@ -764,9 +760,7 @@ class _ReviewViewState extends State<_ReviewView> {
           ),
           if (_isCorrect != null) ...[
             const SizedBox(height: 16),
-            _AnswerFeedback(
-              correctAnswer: _question.answer,
-            ),
+            _AnswerFeedback(correctAnswer: _question.answer),
           ],
           const SizedBox(height: 16),
           ValueListenableBuilder<TextEditingValue>(
@@ -840,14 +834,11 @@ class _AnswerFeedback extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.lightbulb_outline_rounded,
-            color: AppColors.accent,
-          ),
+          const Icon(Icons.lightbulb_outline_rounded, color: AppColors.accent),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Poprawna odpowiedź: $correctAnswer',
+              'Proponowana odpowiedź: $correctAnswer',
               style: TextStyle(
                 color: foreground,
                 fontSize: 15,

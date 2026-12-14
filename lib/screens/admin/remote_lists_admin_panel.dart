@@ -5,19 +5,28 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data/examples_library.dart';
+import '../../data/kana_word_library.dart';
 import '../../data/lesson_catalog.dart';
 import '../../data/questions_library.dart';
 import '../../data/remote_list.dart';
 import '../../data/remote_list_catalog.dart';
 import '../../data/sentences_library.dart';
+import '../../models/kana_word.dart';
 import '../../models/lesson.dart';
 import '../../models/translation_pair.dart';
+import '../../utils/kana_word_import.dart';
 
 const Color _accent = Color(0xFF8C5A2B);
 const Color _text = Color(0xFF5C4632);
 const Color _border = Color(0xFFE6D5BC);
 
-const List<String> _targets = ['Przykłady', 'Pytania', 'Zdania'];
+const List<String> _targets = [
+  'Przykłady',
+  'Pytania',
+  'Zdania',
+  'Hiragana',
+  'Katakana',
+];
 const String _savedKey = 'remote_lists_v1';
 
 class RemoteListsAdminPanel extends StatefulWidget {
@@ -168,6 +177,24 @@ class _RemoteListsAdminPanelState extends State<RemoteListsAdminPanel> {
           for (final pair in pairs)
             TranslationPair(japanese: pair.japanese, polish: pair.polish),
         ]);
+      case 'Hiragana':
+      case 'Katakana':
+        {
+          final words = <KanaWord>[];
+          for (final pair in pairs) {
+            try {
+              words.add(
+                parseKanaWords('${pair.japanese}\t${pair.polish}').first,
+              );
+            } catch (_) {
+              continue;
+            }
+          }
+          added = KanaWordLibrary.instance.addAll(
+            words,
+            _target == 'Hiragana' ? KanaScript.hiragana : KanaScript.katakana,
+          );
+        }
     }
 
     setState(() {

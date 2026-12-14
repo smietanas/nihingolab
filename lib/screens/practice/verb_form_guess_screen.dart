@@ -32,9 +32,7 @@ class VerbFormGuessScreen extends StatefulWidget {
 class _VerbFormGuessScreenState extends State<VerbFormGuessScreen> {
   final VerbFormsLibrary _library = VerbFormsLibrary.instance;
   final TextEditingController _controller = TextEditingController();
-  final Set<_GuessOption> _selected = <_GuessOption>{
-    ..._GuessOption.values,
-  };
+  final Set<_GuessOption> _selected = <_GuessOption>{..._GuessOption.values};
 
   int _questionIndex = 0;
   bool? _isCorrect;
@@ -166,9 +164,7 @@ class _VerbFormGuessScreenState extends State<VerbFormGuessScreen> {
     FocusScope.of(context).unfocus();
     final expected = _answerFor(question.entry, question.option).trim();
     final answer = _controller.text.trim();
-    setState(
-      () => _isCorrect = AnswerMatcher.matches(answer, expected),
-    );
+    setState(() => _isCorrect = AnswerMatcher.matches(answer, expected));
   }
 
   void _next() {
@@ -346,11 +342,7 @@ class _VerbFormGuessScreenState extends State<VerbFormGuessScreen> {
             'Dodaj słowa w panelu administratora '
             'lub zaznacz inne opcje.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppColors.text,
-              fontSize: 15,
-              height: 1.5,
-            ),
+            style: TextStyle(color: AppColors.text, fontSize: 15, height: 1.5),
           ),
         ),
       );
@@ -413,19 +405,13 @@ class _VerbFormGuessScreenState extends State<VerbFormGuessScreen> {
                   const SizedBox(height: 4),
                   Text(
                     'Grupa: ${question.entry.group!.label}',
-                    style: const TextStyle(
-                      color: AppColors.text,
-                      fontSize: 13,
-                    ),
+                    style: const TextStyle(color: AppColors.text, fontSize: 13),
                   ),
                 ],
                 const SizedBox(height: 4),
                 Text(
                   question.entry.polish,
-                  style: const TextStyle(
-                    color: AppColors.text,
-                    fontSize: 14,
-                  ),
+                  style: const TextStyle(color: AppColors.text, fontSize: 14),
                 ),
               ],
             ),
@@ -538,9 +524,7 @@ class _Feedback extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isCorrect
-        ? const Color(0xFF2E7D32)
-        : const Color(0xFFC62828);
+    final color = isCorrect ? const Color(0xFF2E7D32) : const Color(0xFFC62828);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
@@ -554,9 +538,7 @@ class _Feedback extends StatelessWidget {
           Row(
             children: [
               Icon(
-                isCorrect
-                    ? Icons.check_circle_rounded
-                    : Icons.cancel_rounded,
+                isCorrect ? Icons.check_circle_rounded : Icons.cancel_rounded,
                 color: color,
               ),
               const SizedBox(width: 10),
@@ -573,7 +555,7 @@ class _Feedback extends StatelessWidget {
           if (!isCorrect) ...[
             const SizedBox(height: 8),
             Text(
-              'Poprawna odpowiedź: $answer',
+              'Proponowana odpowiedź: $answer',
               style: const TextStyle(
                 color: AppColors.text,
                 fontSize: 15,

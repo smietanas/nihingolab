@@ -1,13 +1,11 @@
-import 'dart:math';
+﻿import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 
 import '../../components/bottom_menu.dart';
 import '../../components/kana_scroll_rail.dart';
 import '../../data/kana.dart';
 import '../../data/kana_word_library.dart';
-import '../../data/remote_list_catalog.dart';
 import '../../models/kana_word.dart';
 import '../../utils/kana_word_import.dart';
 
@@ -33,8 +31,6 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   final TextEditingController _kataController = TextEditingController();
   final TextEditingController _romajiController = TextEditingController();
   final TextEditingController _polishController = TextEditingController();
-  final TextEditingController _bulkController = TextEditingController();
-  final TextEditingController _urlController = TextEditingController();
   final ScrollController _tileScrollController = ScrollController();
   late final List<GlobalKey> _sectionKeys = List<GlobalKey>.generate(
     hiraganaGroups.length,
@@ -44,8 +40,6 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   int _tab = 0;
   String? _message;
   String? _error;
-  List<KanaWord>? _remoteWords;
-  bool _busy = false;
 
   int _targetIndex = 0;
   List<String?> _entered = <String?>[];
@@ -88,8 +82,6 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     _kataController.dispose();
     _romajiController.dispose();
     _polishController.dispose();
-    _bulkController.dispose();
-    _urlController.dispose();
     _tileScrollController.dispose();
     super.dispose();
   }
@@ -209,73 +201,6 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
         _message = null;
       });
     }
-  }
-
-  void _addBulk() {
-    try {
-      final words = parseKanaWords(_bulkController.text);
-      final added = _library.addAll(words, _script);
-      setState(() {
-        _message = 'Dodano słów: $added';
-        _error = null;
-      });
-      if (added > 0) _bulkController.clear();
-    } catch (error) {
-      setState(() {
-        _error = error.toString();
-        _message = null;
-      });
-    }
-  }
-
-  Future<void> _fetchRemote([RemoteListPreset? preset]) async {
-    if (preset != null) {
-      setState(() {
-        _useKatakana = preset.id.startsWith('katakana');
-        _prepareRound();
-      });
-    }
-    final url = (preset?.url ?? _urlController.text).trim();
-    final uri = Uri.tryParse(url);
-    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
-      setState(() => _error = 'Nieprawidłowy adres URL listy');
-      return;
-    }
-
-    setState(() {
-      _busy = true;
-      _error = null;
-      _message = null;
-      _remoteWords = null;
-      _urlController.text = url;
-    });
-    try {
-      final response = await http.get(uri).timeout(const Duration(seconds: 15));
-
-      if (response.statusCode != 200) {
-        throw Exception('Błąd HTTP ${response.statusCode}');
-      }
-      final words = parseKanaWords(response.body);
-      if (!mounted) return;
-      setState(() {
-        _remoteWords = words;
-        _message = 'Pobrano słów: ${words.length}';
-      });
-    } catch (error) {
-      if (mounted) setState(() => _error = 'Nie udało się pobrać: $error');
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  void _addRemote() {
-    final words = _remoteWords;
-    if (words == null) return;
-    final added = _library.addAll(words, _script);
-    setState(() {
-      _message = 'Dodano słów: $added';
-      _remoteWords = null;
-    });
   }
 
   @override
@@ -428,70 +353,6 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
           label: const Text('Dodaj słowo'),
         ),
         const SizedBox(height: 18),
-        _section('Dodaj z listy'),
-        TextField(
-          controller: _bulkController,
-          maxLines: 5,
-          style: const TextStyle(fontSize: 13),
-          decoration: const InputDecoration(
-            hintText: 'くるま kuruma samochód\nねこ neko kot',
-            border: OutlineInputBorder(),
-          ),
-        ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: _addBulk,
-          icon: const Icon(Icons.playlist_add_rounded),
-          label: const Text('Dodaj z listy'),
-        ),
-        const SizedBox(height: 18),
-        _section('Import z internetu'),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final preset in remoteListPresets.where(
-              (item) =>
-                  item.id == 'hiragana_words' || item.id == 'katakana_words',
-            ))
-              OutlinedButton.icon(
-                onPressed: _busy ? null : () => _fetchRemote(preset),
-                icon: Icon(
-                  preset.id.startsWith('hiragana')
-                      ? Icons.text_fields_rounded
-                      : Icons.abc_rounded,
-                  size: 16,
-                ),
-                label: Text(preset.name),
-              ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        TextField(
-          controller: _urlController,
-          decoration: const InputDecoration(
-            hintText: 'https://…/lista.json',
-            border: OutlineInputBorder(),
-          ),
-        ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: _busy ? null : _fetchRemote,
-          icon: const Icon(Icons.cloud_download_rounded),
-          label: Text(_busy ? 'Pobieranie…' : 'Pobierz listę'),
-        ),
-        if (_remoteWords != null) ...[
-          const SizedBox(height: 8),
-          Text(
-            'Podgląd: ${_remoteWords!.take(4).map((word) => word.hiragana).join(', ')}',
-            style: const TextStyle(color: _text, fontSize: 12.5),
-          ),
-          const SizedBox(height: 8),
-          FilledButton.icon(
-            onPressed: _addRemote,
-            icon: const Icon(Icons.check_rounded),
-            label: Text('Dodaj ${_remoteWords!.length} słówek'),
-          ),
-        ],
         if (_message != null) ...[
           const SizedBox(height: 12),
           Text(_message!, style: const TextStyle(color: _green, fontSize: 13)),

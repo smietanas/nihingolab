@@ -404,9 +404,7 @@ class _KanaMicExerciseScreenState extends State<KanaMicExerciseScreen> {
                           ),
                         ),
                         icon: const Icon(Icons.mic_rounded),
-                        label: Text(
-                          _listening ? 'Słucham...' : 'Powiedz znak',
-                        ),
+                        label: Text(_listening ? 'Słucham...' : 'Powiedz znak'),
                       ),
                       const SizedBox(height: 16),
                       TextField(
@@ -505,14 +503,11 @@ class _KanaMicExerciseScreenState extends State<KanaMicExerciseScreen> {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.lightbulb_outline_rounded,
-            color: _accent,
-          ),
+          const Icon(Icons.lightbulb_outline_rounded, color: _accent),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Poprawna odpowiedź: ${_target.character}',
+              'Proponowana odpowiedź: ${_target.character}',
               style: const TextStyle(
                 color: _text,
                 fontSize: 15,

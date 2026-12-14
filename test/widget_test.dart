@@ -2954,7 +2954,7 @@ void main() {
       await tester.tap(find.text('Sprawdź'));
       await tester.pumpAndSettle();
       expect(find.text('Dobrze!'), findsOneWidget);
-      expect(find.textContaining('Poprawna odpowiedź:'), findsNothing);
+      expect(find.textContaining('Proponowana odpowiedź:'), findsNothing);
 
       expect(find.text('～ない'), findsOneWidget);
       expect(find.text('Tłumaczenie'), findsNothing);
@@ -3055,7 +3055,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Dobrze!'), findsOneWidget);
-      expect(find.textContaining('Poprawna odpowiedź:'), findsNothing);
+      expect(find.textContaining('Proponowana odpowiedź:'), findsNothing);
     } finally {
       _resetVerbForms();
     }
@@ -3758,7 +3758,7 @@ void main() {
     await tester.tap(find.text('Sprawdź'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Poprawna odpowiedź: は'), findsOneWidget);
+    expect(find.textContaining('Proponowana odpowiedź: は'), findsOneWidget);
   });
 
   testWidgets('Review rejects wrong answer and shows the key', (
@@ -3779,7 +3779,7 @@ void main() {
     await tester.tap(find.text('Sprawdź'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Poprawna odpowiedź: は'), findsOneWidget);
+    expect(find.textContaining('Proponowana odpowiedź: は'), findsOneWidget);
     expect(find.text('Dobrze!'), findsNothing);
   });
 
@@ -3852,7 +3852,7 @@ void main() {
 
       expect(find.text('Źle'), findsOneWidget);
       expect(
-        find.textContaining('Poprawna odpowiedź: たべて'),
+        find.textContaining('Proponowana odpowiedź: たべて'),
         findsOneWidget,
       );
     } finally {

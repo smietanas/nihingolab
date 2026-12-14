@@ -241,10 +241,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
           if (_isCorrect != null) ...[
             const SizedBox(height: 16),
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 14,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.94),
                 borderRadius: BorderRadius.circular(18),
@@ -252,14 +249,11 @@ class _ListeningScreenState extends State<ListeningScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.lightbulb_outline_rounded,
-                    color: _accent,
-                  ),
+                  const Icon(Icons.lightbulb_outline_rounded, color: _accent),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Poprawna odpowiedź: ${item.word} (${item.meaning})',
+                      'Proponowana odpowiedź: ${item.word} (${item.meaning})',
                       style: const TextStyle(
                         color: _text,
                         fontSize: 15,
