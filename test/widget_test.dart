@@ -2289,6 +2289,8 @@ void main() {
 
     expect(find.byType(KanaWordsExerciseScreen), findsOneWidget);
     expect(find.text('Dodaj słowka'), findsOneWidget);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+    await tester.pumpAndSettle();
     expect(find.text('くるま  kuruma'), findsOneWidget);
 
     await tester.tap(find.text('Ćwiczenia').last);

@@ -380,122 +380,168 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   }
 
   Widget _buildAddTab() {
-    return SingleChildScrollView(
+    return ListView.builder(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _section('Dodaj pojedynczo'),
-          _field(_hiraController, 'Hiragana (np. くるま)'),
-          const SizedBox(height: 8),
-          _field(_kataController, 'Katakana (np. クルマ)'),
-          const SizedBox(height: 8),
-          _field(_romajiController, 'Romaji (np. kuruma)'),
-          const SizedBox(height: 8),
-          _field(_polishController, 'Polskie tłumaczenie (np. samochód)'),
-          const SizedBox(height: 10),
-          FilledButton.icon(
-            onPressed: _addSingle,
-            icon: const Icon(Icons.add_rounded),
-            label: const Text('Dodaj słowo'),
-          ),
-          const SizedBox(height: 18),
-          _section('Dodaj z listy'),
-          TextField(
-            controller: _bulkController,
-            maxLines: 5,
-            style: const TextStyle(fontSize: 13),
-            decoration: const InputDecoration(
-              hintText:
-                  'くるま\tクルマ\tkuruma\tsamochód\n'
-                  'ねこ\tネコ\tneko\tkot',
-              border: OutlineInputBorder(),
+      itemCount: 1 + _words.length,
+      itemBuilder: (context, index) {
+        if (index == 0) return _addForm();
+        final word = _words[index - 1];
+        return Card(
+          margin: const EdgeInsets.only(bottom: 6),
+          child: ListTile(
+            title: Text('${word.hiragana}  ${word.romaji}'),
+            subtitle: Text('${word.scriptText(_useKatakana)} · ${word.polish}'),
+            trailing: IconButton(
+              onPressed: () => _library.remove(word, _script),
+              icon: const Icon(Icons.delete_outline_rounded),
+              color: _red,
+              tooltip: 'Usuń',
             ),
           ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _addBulk,
-            icon: const Icon(Icons.playlist_add_rounded),
-            label: const Text('Dodaj z listy'),
+        );
+      },
+    );
+  }
+
+  Widget _addForm() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _scriptToggle(),
+        const SizedBox(height: 14),
+        _section('Dodaj pojedynczo'),
+        _field(_hiraController, 'Hiragana (np. くるま)'),
+        const SizedBox(height: 8),
+        _field(_kataController, 'Katakana (np. クルマ)'),
+        const SizedBox(height: 8),
+        _field(_romajiController, 'Romaji (np. kuruma)'),
+        const SizedBox(height: 8),
+        _field(_polishController, 'Polskie tłumaczenie (np. samochód)'),
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          onPressed: _addSingle,
+          icon: const Icon(Icons.add_rounded),
+          label: const Text('Dodaj słowo'),
+        ),
+        const SizedBox(height: 18),
+        _section('Dodaj z listy'),
+        TextField(
+          controller: _bulkController,
+          maxLines: 5,
+          style: const TextStyle(fontSize: 13),
+          decoration: const InputDecoration(
+            hintText: 'くるま kuruma samochód\nねこ neko kot',
+            border: OutlineInputBorder(),
           ),
-          const SizedBox(height: 18),
-          _section('Import z internetu'),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final preset in remoteListPresets.where(
-                (item) =>
-                    item.id == 'hiragana_words' || item.id == 'katakana_words',
-              ))
-                OutlinedButton.icon(
-                  onPressed: _busy ? null : () => _fetchRemote(preset),
-                  icon: Icon(
-                    preset.id.startsWith('hiragana')
-                        ? Icons.text_fields_rounded
-                        : Icons.abc_rounded,
-                    size: 16,
-                  ),
-                  label: Text(preset.name),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: _addBulk,
+          icon: const Icon(Icons.playlist_add_rounded),
+          label: const Text('Dodaj z listy'),
+        ),
+        const SizedBox(height: 18),
+        _section('Import z internetu'),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final preset in remoteListPresets.where(
+              (item) =>
+                  item.id == 'hiragana_words' || item.id == 'katakana_words',
+            ))
+              OutlinedButton.icon(
+                onPressed: _busy ? null : () => _fetchRemote(preset),
+                icon: Icon(
+                  preset.id.startsWith('hiragana')
+                      ? Icons.text_fields_rounded
+                      : Icons.abc_rounded,
+                  size: 16,
                 ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          TextField(
-            controller: _urlController,
-            decoration: const InputDecoration(
-              hintText: 'https://…/lista.json',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _busy ? null : _fetchRemote,
-            icon: const Icon(Icons.cloud_download_rounded),
-            label: Text(_busy ? 'Pobieranie…' : 'Pobierz listę'),
-          ),
-          if (_remoteWords != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              'Podgląd: ${_remoteWords!.take(4).map((word) => word.hiragana).join(', ')}',
-              style: const TextStyle(color: _text, fontSize: 12.5),
-            ),
-            const SizedBox(height: 8),
-            FilledButton.icon(
-              onPressed: _addRemote,
-              icon: const Icon(Icons.check_rounded),
-              label: Text('Dodaj ${_remoteWords!.length} słówek'),
-            ),
-          ],
-          if (_message != null) ...[
-            const SizedBox(height: 12),
-            Text(
-              _message!,
-              style: const TextStyle(color: _green, fontSize: 13),
-            ),
-          ],
-          if (_error != null) ...[
-            const SizedBox(height: 8),
-            Text(_error!, style: const TextStyle(color: _red, fontSize: 13)),
-          ],
-          const SizedBox(height: 18),
-          _section('Lista słówek (${_words.length})'),
-          for (final word in _words)
-            Card(
-              margin: const EdgeInsets.only(bottom: 6),
-              child: ListTile(
-                title: Text('${word.hiragana}  ${word.romaji}'),
-                subtitle: Text(
-                  '${word.scriptText(_useKatakana)} · ${word.polish}',
-                ),
-                trailing: IconButton(
-                  onPressed: () => _library.remove(word, _script),
-                  icon: const Icon(Icons.delete_outline_rounded),
-                  color: _red,
-                  tooltip: 'Usuń',
-                ),
+                label: Text(preset.name),
               ),
-            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _urlController,
+          decoration: const InputDecoration(
+            hintText: 'https://…/lista.json',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: _busy ? null : _fetchRemote,
+          icon: const Icon(Icons.cloud_download_rounded),
+          label: Text(_busy ? 'Pobieranie…' : 'Pobierz listę'),
+        ),
+        if (_remoteWords != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            'Podgląd: ${_remoteWords!.take(4).map((word) => word.hiragana).join(', ')}',
+            style: const TextStyle(color: _text, fontSize: 12.5),
+          ),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            onPressed: _addRemote,
+            icon: const Icon(Icons.check_rounded),
+            label: Text('Dodaj ${_remoteWords!.length} słówek'),
+          ),
         ],
+        if (_message != null) ...[
+          const SizedBox(height: 12),
+          Text(_message!, style: const TextStyle(color: _green, fontSize: 13)),
+        ],
+        if (_error != null) ...[
+          const SizedBox(height: 8),
+          Text(_error!, style: const TextStyle(color: _red, fontSize: 13)),
+        ],
+        const SizedBox(height: 18),
+        _section('Lista słówek (${_words.length})'),
+      ],
+    );
+  }
+
+  Widget _scriptToggle() {
+    return Row(
+      children: [
+        Expanded(child: _scriptButton('Hiragana', KanaScript.hiragana)),
+        const SizedBox(width: 10),
+        Expanded(child: _scriptButton('Katakana', KanaScript.katakana)),
+      ],
+    );
+  }
+
+  Widget _scriptButton(String label, KanaScript script) {
+    final selected = _script == script;
+    return Material(
+      color: selected ? _accent : Colors.white,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: () {
+          if (selected) return;
+          setState(() {
+            _useKatakana = script == KanaScript.katakana;
+            _prepareRound();
+          });
+        },
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 11),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: selected ? _accent : _border),
+          ),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: selected ? Colors.white : _accent,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
       ),
     );
   }
