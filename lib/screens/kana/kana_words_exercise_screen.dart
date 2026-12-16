@@ -435,20 +435,41 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   Widget _toolButton({
     required IconData icon,
     required String tooltip,
+    required String label,
     required bool active,
     required VoidCallback onPressed,
   }) {
-    return IconButton(
-      onPressed: onPressed,
-      icon: Icon(icon),
-      tooltip: tooltip,
-      color: active ? Colors.white : _accent,
-      style: IconButton.styleFrom(
-        backgroundColor: active ? _accent : Colors.white.withValues(alpha: 0.7),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: active ? _accent : _border),
-        ),
+    return SizedBox(
+      width: 68,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            onPressed: onPressed,
+            icon: Icon(icon, size: 22),
+            tooltip: tooltip,
+            color: active ? Colors.white : _accent,
+            style: IconButton.styleFrom(
+              backgroundColor: active
+                  ? _accent
+                  : Colors.white.withValues(alpha: 0.7),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: BorderSide(color: active ? _accent : _border),
+              ),
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: active ? _accent : _text.withValues(alpha: 0.7),
+              fontSize: 11,
+              fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -471,12 +492,14 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _toolButton(
                 icon: Icons.swap_horiz_rounded,
                 tooltip: _useKatakana ? 'Hiragana' : 'Katakana',
+                label: _useKatakana ? 'Katakana' : 'Hiragana',
                 active: _useKatakana,
                 onPressed: _toggleScript,
               ),
@@ -485,29 +508,23 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
                     ? Icons.stars_rounded
                     : Icons.star_border_rounded,
                 tooltip: _easyMode ? 'Tryb trudny' : 'Tryb łatwy',
+                label: _easyMode ? 'Easy' : 'Hard',
                 active: _easyMode,
                 onPressed: _toggleEasy,
               ),
               _toolButton(
                 icon: Icons.lightbulb_outline_rounded,
                 tooltip: 'Romaji',
+                label: 'Romaji',
                 active: _showRomaji,
                 onPressed: () => setState(() => _showRomaji = !_showRomaji),
               ),
               _toolButton(
                 icon: Icons.visibility_outlined,
                 tooltip: 'Pokaż słowo',
+                label: 'Słowo',
                 active: _showJapanese,
                 onPressed: () => setState(() => _showJapanese = !_showJapanese),
-              ),
-              const Spacer(),
-              Text(
-                _easyMode ? 'easy' : 'hard',
-                style: const TextStyle(
-                  color: _accent,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                ),
               ),
             ],
           ),
@@ -676,11 +693,14 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
                       bottom: 0,
                       child: Align(
                         alignment: const Alignment(0, -0.6),
-                        child: KanaScrollRail(
-                          onBasic: () => _scrollToSection(0),
-                          onVoiced: () => _scrollToSection(1),
-                          onCombined: () => _scrollToSection(2),
-                          onTop: _scrollToTop,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: KanaScrollRail(
+                            onBasic: () => _scrollToSection(0),
+                            onVoiced: () => _scrollToSection(1),
+                            onCombined: () => _scrollToSection(2),
+                            onTop: _scrollToTop,
+                          ),
                         ),
                       ),
                     ),
