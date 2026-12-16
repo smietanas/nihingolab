@@ -47,7 +47,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   final Set<String> _misplacedTiles = <String>{};
   final Set<int> _usedTileIndices = <int>{};
   bool _solved = false;
-  bool _easyMode = false;
+  bool _easyMode = true;
   bool _useKatakana = false;
   bool _showRomaji = false;
   bool _showJapanese = false;
@@ -486,7 +486,15 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     required String label,
     required bool active,
     required VoidCallback onPressed,
+    bool inverted = false,
   }) {
+    final background = inverted
+        ? Colors.white
+        : active
+        ? _accent
+        : Colors.white.withValues(alpha: 0.7);
+    final foreground = inverted || !active ? _accent : Colors.white;
+
     return SizedBox(
       width: 68,
       child: Column(
@@ -496,14 +504,19 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
             onPressed: onPressed,
             icon: Icon(icon, size: 22),
             tooltip: tooltip,
-            color: active ? Colors.white : _accent,
+            color: foreground,
             style: IconButton.styleFrom(
-              backgroundColor: active
-                  ? _accent
-                  : Colors.white.withValues(alpha: 0.7),
+              backgroundColor: background,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: active ? _accent : _border),
+                side: BorderSide(
+                  color: inverted
+                      ? _accent
+                      : active
+                      ? _accent
+                      : _border,
+                  width: inverted ? 2 : 1,
+                ),
               ),
             ),
           ),
@@ -512,9 +525,13 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
             label,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: active ? _accent : _text.withValues(alpha: 0.7),
+              color: inverted || active
+                  ? _accent
+                  : _text.withValues(alpha: 0.7),
               fontSize: 11,
-              fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+              fontWeight: inverted || active
+                  ? FontWeight.w700
+                  : FontWeight.w500,
             ),
           ),
         ],
@@ -557,7 +574,8 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
                     : Icons.star_border_rounded,
                 tooltip: _easyMode ? 'Tryb trudny' : 'Tryb łatwy',
                 label: _easyMode ? 'Easy' : 'Hard',
-                active: _easyMode,
+                active: true,
+                inverted: !_easyMode,
                 onPressed: _toggleEasy,
               ),
               _toolButton(

@@ -2339,9 +2339,6 @@ void main() {
     await tester.tap(find.text('Ćwiczenia').last);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Tryb łatwy'));
-    await tester.pumpAndSettle();
-
     expect(find.text('くるま'), findsNothing);
     expect(find.text('く'), findsOneWidget);
     expect(find.text('る'), findsOneWidget);
@@ -2364,9 +2361,6 @@ void main() {
     await tester.tap(find.text('Hiragana Katakana'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ćwiczenia').first);
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byTooltip('Tryb łatwy'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('く').first);
@@ -2420,6 +2414,9 @@ void main() {
     await tester.tap(find.text('Ćwiczenia'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ćwiczenia').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Tryb trudny'));
     await tester.pumpAndSettle();
 
     expect(find.text('Podstawowe'), findsNWidgets(2));
