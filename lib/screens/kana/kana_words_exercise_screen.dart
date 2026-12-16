@@ -1,4 +1,4 @@
-﻿import 'dart:math';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 
@@ -37,7 +37,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     (_) => GlobalKey(),
   );
 
-  int _tab = 1;
+  int _tab = 0;
   String? _message;
   String? _error;
 
@@ -367,45 +367,43 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   }
 
   Widget _scriptToggle() {
-    return Row(
-      children: [
-        Expanded(child: _scriptButton('Hiragana', KanaScript.hiragana)),
-        const SizedBox(width: 10),
-        Expanded(child: _scriptButton('Katakana', KanaScript.katakana)),
-      ],
-    );
-  }
-
-  Widget _scriptButton(String label, KanaScript script) {
-    final selected = _script == script;
-    return Material(
-      color: selected ? _accent : Colors.white,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: () {
-          if (selected) return;
-          setState(() {
-            _useKatakana = script == KanaScript.katakana;
-            _prepareRound();
-          });
-        },
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 11),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: selected ? _accent : _border),
-          ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _border),
+      ),
+      child: Row(
+        children: [
+          Text(
+            'Hiragana',
             style: TextStyle(
-              color: selected ? Colors.white : _accent,
+              color: _useKatakana ? _text.withValues(alpha: 0.6) : _accent,
               fontSize: 14,
-              fontWeight: FontWeight.w700,
+              fontWeight: _useKatakana ? FontWeight.w500 : FontWeight.w700,
             ),
           ),
-        ),
+          Switch(
+            value: _useKatakana,
+            onChanged: (value) {
+              setState(() {
+                _useKatakana = value;
+                _prepareRound();
+              });
+            },
+            activeThumbColor: _accent,
+            activeTrackColor: _accent.withValues(alpha: 0.4),
+          ),
+          Text(
+            'Katakana',
+            style: TextStyle(
+              color: _useKatakana ? _accent : _text.withValues(alpha: 0.6),
+              fontSize: 14,
+              fontWeight: _useKatakana ? FontWeight.w700 : FontWeight.w500,
+            ),
+          ),
+        ],
       ),
     );
   }

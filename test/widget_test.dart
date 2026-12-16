@@ -2289,6 +2289,8 @@ void main() {
 
     expect(find.byType(KanaWordsExerciseScreen), findsOneWidget);
     expect(find.text('Dodaj słowka'), findsOneWidget);
+    await tester.tap(find.text('Dodaj słowka'));
+    await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView).first, const Offset(0, -500));
     await tester.pumpAndSettle();
     expect(find.text('くるま  kuruma'), findsOneWidget);
@@ -2421,13 +2423,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ćwiczenia'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Dodaj słowka'));
+    await tester.pumpAndSettle();
 
     expect(find.text('Hiragana (np. くるま)'), findsOneWidget);
     expect(find.text('Katakana (np. クルマ)'), findsNothing);
 
-    await tester.ensureVisible(find.text('Katakana').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Katakana').first);
+    await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
 
     expect(find.text('Katakana (np. クルマ)'), findsOneWidget);
