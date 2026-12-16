@@ -37,7 +37,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     (_) => GlobalKey(),
   );
 
-  int _tab = 0;
+  int _tab = 1;
   String? _message;
   String? _error;
 
@@ -247,11 +247,11 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
                 child: Row(
                   children: [
                     Expanded(
-                      child: _tabButton(0, 'Dodaj słowka', Icons.add_rounded),
+                      child: _tabButton(0, 'Ćwiczenia', Icons.games_rounded),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: _tabButton(1, 'Ćwiczenia', Icons.games_rounded),
+                      child: _tabButton(1, 'Dodaj słowka', Icons.add_rounded),
                     ),
                   ],
                 ),
@@ -261,7 +261,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
                 child: AnimatedBuilder(
                   animation: _library,
                   builder: (context, _) =>
-                      _tab == 0 ? _buildAddTab() : _buildGame(),
+                      _tab == 0 ? _buildGame() : _buildAddTab(),
                 ),
               ),
               const BottomMenu(),
@@ -337,7 +337,6 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
       children: [
         _scriptToggle(),
         const SizedBox(height: 14),
-        _section('Dodaj pojedynczo'),
         if (_script == KanaScript.hiragana)
           _field(_hiraController, 'Hiragana (np. くるま)')
         else
