@@ -2354,6 +2354,30 @@ void main() {
     expect(find.text('くるま'), findsOneWidget);
   });
 
+  testWidgets('Easy mode disables used kana tiles', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+
+    await tester.ensureVisible(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hiragana Katakana'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ćwiczenia').first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Tryb łatwy'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('く').first);
+    await tester.pumpAndSettle();
+
+    final tile = tester.widget<InkWell>(
+      find.widgetWithText(InkWell, 'く'),
+    );
+    expect(tile.onTap, isNull);
+  });
+
   testWidgets('Kana words keep separate lists per script', (
     WidgetTester tester,
   ) async {

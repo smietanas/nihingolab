@@ -45,6 +45,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
   List<String> _tiles = <String>[];
   final Set<String> _wrongTiles = <String>{};
   final Set<String> _misplacedTiles = <String>{};
+  final Set<int> _usedTileIndices = <int>{};
   bool _solved = false;
   bool _easyMode = false;
   bool _useKatakana = false;
@@ -89,6 +90,7 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     _entered = List<String?>.filled(_expected.length, null);
     _wrongTiles.clear();
     _misplacedTiles.clear();
+    _usedTileIndices.clear();
     _solved = false;
     _showRomaji = false;
     _showJapanese = false;
@@ -142,14 +144,19 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     );
   }
 
-  void _onTileTap(String character) {
+  void _onTileTap(String character, {int? tileIndex}) {
     if (_solved || _words.isEmpty) return;
 
     final next = _entered.indexWhere((slot) => slot == null);
     if (next < 0) return;
 
     if (_expected[next] == character) {
-      setState(() => _entered[next] = character);
+      setState(() {
+        _entered[next] = character;
+        if (_easyMode && tileIndex != null) {
+          _usedTileIndices.add(tileIndex);
+        }
+      });
       if (_entered.every((slot) => slot != null)) {
         setState(() => _solved = true);
         Future<void>.delayed(const Duration(milliseconds: 900), () {
@@ -698,8 +705,14 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
                     runSpacing: 12,
                     alignment: WrapAlignment.center,
                     children: [
-                      for (final character in _tiles)
-                        _tile(character, width: 58, height: 58),
+                      for (var index = 0; index < _tiles.length; index++)
+                        _tile(
+                          _tiles[index],
+                          width: 58,
+                          height: 58,
+                          tileIndex: index,
+                          disabled: _usedTileIndices.contains(index),
+                        ),
                     ],
                   ),
                 )
@@ -787,15 +800,25 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     return buffer.toString();
   }
 
-  Widget _tile(String character, {double? width, double? height}) {
-    final misplaced = _misplacedTiles.contains(character);
-    final wrong = _wrongTiles.contains(character);
-    final background = misplaced
+  Widget _tile(
+    String character, {
+    double? width,
+    double? height,
+    int? tileIndex,
+    bool disabled = false,
+  }) {
+    final misplaced = !disabled && _misplacedTiles.contains(character);
+    final wrong = !disabled && _wrongTiles.contains(character);
+    final background = disabled
+        ? const Color(0xFFD7D7D7)
+        : misplaced
         ? const Color(0xFFFFF3CD)
         : wrong
         ? const Color(0xFFFDECEA)
         : Colors.white.withValues(alpha: 0.94);
-    final border = misplaced
+    final border = disabled
+        ? const Color(0xFFBDBDBD)
+        : misplaced
         ? _yellow
         : wrong
         ? _red
@@ -805,7 +828,9 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
       color: background,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
-        onTap: () => _onTileTap(character),
+        onTap: disabled
+            ? null
+            : () => _onTileTap(character, tileIndex: tileIndex),
         borderRadius: BorderRadius.circular(14),
         child: Container(
           width: width,
@@ -818,7 +843,9 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
           child: Text(
             character,
             style: TextStyle(
-              color: misplaced
+              color: disabled
+                  ? const Color(0xFF9E9E9E)
+                  : misplaced
                   ? _yellow
                   : wrong
                   ? _red
