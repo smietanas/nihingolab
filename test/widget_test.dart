@@ -2398,9 +2398,9 @@ void main() {
     await tester.tap(find.text('Ćwiczenia').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Podstawowe'), findsOneWidget);
+    expect(find.text('Podstawowe'), findsNWidgets(2));
     expect(find.text('Z dakuten i handakuten'), findsOneWidget);
-    expect(find.text('Połączone'), findsOneWidget);
+    expect(find.text('Połączone'), findsNWidgets(2));
     expect(find.byTooltip('Dakuten i handakuten'), findsOneWidget);
     expect(find.byTooltip('Na górę'), findsOneWidget);
     expect(find.text('っ'), findsWidgets);

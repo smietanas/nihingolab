@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../components/bottom_menu.dart';
-import '../../components/kana_scroll_rail.dart';
 import '../../data/kana.dart';
 import '../../data/kana_word_library.dart';
 import '../../models/kana_word.dart';
@@ -432,6 +431,48 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     );
   }
 
+  Widget _navButton({
+    required IconData icon,
+    required String tooltip,
+    required String label,
+    required VoidCallback onPressed,
+  }) {
+    return SizedBox(
+      width: 68,
+      child: Tooltip(
+        message: tooltip,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(14),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.85),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: _border),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, color: _accent, size: 20),
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: _accent,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _toolButton({
     required IconData icon,
     required String tooltip,
@@ -612,6 +653,41 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
             ),
           ),
         ),
+        if (!_easyMode) ...[
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _navButton(
+                  icon: Icons.text_fields_rounded,
+                  tooltip: 'Podstawowe',
+                  label: 'Podstawowe',
+                  onPressed: () => _scrollToSection(0),
+                ),
+                _navButton(
+                  icon: Icons.volume_up_rounded,
+                  tooltip: 'Dakuten i handakuten',
+                  label: 'Dakuten',
+                  onPressed: () => _scrollToSection(1),
+                ),
+                _navButton(
+                  icon: Icons.auto_awesome_rounded,
+                  tooltip: 'Połączone',
+                  label: 'Połączone',
+                  onPressed: () => _scrollToSection(2),
+                ),
+                _navButton(
+                  icon: Icons.arrow_upward_rounded,
+                  tooltip: 'Na górę',
+                  label: 'Góra',
+                  onPressed: _scrollToTop,
+                ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         Expanded(
           child: _easyMode
@@ -627,84 +703,63 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
                     ],
                   ),
                 )
-              : Stack(
-                  children: [
-                    SingleChildScrollView(
-                      controller: _tileScrollController,
-                      padding: const EdgeInsets.fromLTRB(20, 4, 56, 24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (
-                            var groupIndex = 0;
-                            groupIndex < hiraganaGroups.length;
-                            groupIndex++
-                          ) ...[
-                            Padding(
-                              key: _sectionKeys[groupIndex],
-                              padding: const EdgeInsets.only(top: 4, bottom: 8),
-                              child: Text(
-                                hiraganaGroups[groupIndex].title,
-                                style: const TextStyle(
-                                  color: _accent,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
+              : SingleChildScrollView(
+                  controller: _tileScrollController,
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (
+                        var groupIndex = 0;
+                        groupIndex < hiraganaGroups.length;
+                        groupIndex++
+                      ) ...[
+                        Padding(
+                          key: _sectionKeys[groupIndex],
+                          padding: const EdgeInsets.only(top: 4, bottom: 8),
+                          child: Text(
+                            hiraganaGroups[groupIndex].title,
+                            style: const TextStyle(
+                              color: _accent,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
                             ),
-                            GridView.count(
-                              crossAxisCount: 6,
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              mainAxisSpacing: 8,
-                              crossAxisSpacing: 8,
-                              childAspectRatio: 1,
-                              children: [
-                                for (final entry
-                                    in hiraganaGroups[groupIndex].entries)
-                                  _tile(
-                                    _useKatakana
-                                        ? _toKatakana(entry.character)
-                                        : entry.character,
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            _section('Dodatkowe'),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                for (final character
-                                    in _useKatakana
-                                        ? const <String>['ッ', 'ー']
-                                        : const <String>['っ'])
-                                  _tile(character),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                          ],
-                        ],
-                      ),
-                    ),
-                    Positioned(
-                      right: 8,
-                      top: 0,
-                      bottom: 0,
-                      child: Align(
-                        alignment: const Alignment(0, -0.6),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: KanaScrollRail(
-                            onBasic: () => _scrollToSection(0),
-                            onVoiced: () => _scrollToSection(1),
-                            onCombined: () => _scrollToSection(2),
-                            onTop: _scrollToTop,
                           ),
                         ),
-                      ),
-                    ),
-                  ],
+                        GridView.count(
+                          crossAxisCount: 6,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          mainAxisSpacing: 8,
+                          crossAxisSpacing: 8,
+                          childAspectRatio: 1,
+                          children: [
+                            for (final entry
+                                in hiraganaGroups[groupIndex].entries)
+                              _tile(
+                                _useKatakana
+                                    ? _toKatakana(entry.character)
+                                    : entry.character,
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        _section('Dodatkowe'),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final character
+                                in _useKatakana
+                                    ? const <String>['ッ', 'ー']
+                                    : const <String>['っ'])
+                              _tile(character),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                    ],
+                  ),
                 ),
         ),
         Padding(
