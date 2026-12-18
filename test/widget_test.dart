@@ -1825,7 +1825,7 @@ void main() {
     await tester.tap(find.text('Zdania'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Import listy'));
+    await tester.tap(find.byTooltip('Wklej listę'));
     await tester.pumpAndSettle();
 
     expect(find.text('Import zdań'), findsOneWidget);
@@ -1845,7 +1845,7 @@ void main() {
     await tester.tap(find.text('Pytania'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Import listy'));
+    await tester.tap(find.byTooltip('Wklej listę'));
     await tester.pumpAndSettle();
 
     expect(find.text('Import pytań'), findsOneWidget);
@@ -4063,6 +4063,10 @@ void main() {
 
     expect(find.text('Pytania'), findsOneWidget);
     expect(find.text('Zdania'), findsOneWidget);
+    expect(find.text('143 elementów'), findsOneWidget);
+    expect(find.text('260 elementów'), findsOneWidget);
+    expect(find.text('413 elementów'), findsOneWidget);
+    expect(find.text('134 elementów'), findsOneWidget);
   });
 
   test('Remote list parser accepts raw and JSONBin envelopes', () {

@@ -1,10 +1,12 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 import '../../components/bottom_menu.dart';
 import '../../data/kana.dart';
 import '../../data/kana_word_library.dart';
+import '../../data/remote_list_catalog.dart';
 import '../../models/kana_word.dart';
 import '../../utils/kana_word_import.dart';
 
@@ -209,6 +211,38 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     }
   }
 
+  Future<void> _downloadWordList() async {
+    final preset = remoteListPresets.firstWhere(
+      (item) =>
+          item.id ==
+          (_script == KanaScript.hiragana
+              ? 'hiragana_words'
+              : 'katakana_words'),
+    );
+    try {
+      final response = await http
+          .get(Uri.parse(preset.url))
+          .timeout(const Duration(seconds: 20));
+      if (response.statusCode != 200) {
+        throw Exception('Błąd HTTP ${response.statusCode}');
+      }
+      final words = parseKanaWords(response.body);
+      if (!mounted) return;
+      final added = _library.addAll(words, _script);
+      setState(() {
+        _message = 'Dodano słów: $added z listy „${preset.name}”';
+        _error = null;
+      });
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _error = 'Nie udało się pobrać listy: $error';
+          _message = null;
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -341,7 +375,25 @@ class _KanaWordsExerciseScreenState extends State<KanaWordsExerciseScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _scriptToggle(),
+        Row(
+          children: [
+            Expanded(child: _scriptToggle()),
+            const SizedBox(width: 8),
+            IconButton(
+              onPressed: _downloadWordList,
+              icon: const Icon(Icons.cloud_download_rounded),
+              color: _accent,
+              tooltip: 'Pobierz listę słówek',
+              style: IconButton.styleFrom(
+                backgroundColor: const Color(0xFFF3E2C6),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: _border),
+                ),
+              ),
+            ),
+          ],
+        ),
         const SizedBox(height: 14),
         if (_script == KanaScript.hiragana)
           _field(_hiraController, 'Hiragana (np. くるま)')

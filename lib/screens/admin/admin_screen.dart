@@ -5,6 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -23,6 +24,8 @@ import '../../data/grammar_sections.dart';
 import '../../data/lesson_catalog.dart';
 import '../../data/listening_library.dart';
 import '../../data/questions_library.dart';
+import '../../data/remote_list.dart';
+import '../../data/remote_list_catalog.dart';
 import '../../data/sentences_library.dart';
 import '../../models/flashcard.dart';
 import '../../models/listening_item.dart';
@@ -46,7 +49,6 @@ class _AdminScreenState extends State<AdminScreen> {
   static const Color _accent = Color(0xFF8C5A2B);
   static const Color _border = Color(0xFFE6CFA8);
   static const Color _text = Color(0xFF5C4632);
-
 
   final ListeningLibrary _library = ListeningLibrary.instance;
   final SentencesLibrary _sentences = SentencesLibrary.instance;
@@ -244,7 +246,8 @@ class _AdminScreenState extends State<AdminScreen> {
                 child: const Text('Anuluj'),
               ),
               FilledButton(
-                onPressed: wordController.text.trim().isEmpty ||
+                onPressed:
+                    wordController.text.trim().isEmpty ||
                         meaningController.text.trim().isEmpty ||
                         audioPath == null
                     ? null
@@ -278,24 +281,25 @@ class _AdminScreenState extends State<AdminScreen> {
 
   Future<void> _showStateBackup() async {
     final nameController = TextEditingController();
-    Future<List<StateSnapshot>> snapshotsFuture =
-        listSnapshots().catchError((Object _) => <StateSnapshot>[]);
+    Future<List<StateSnapshot>> snapshotsFuture = listSnapshots().catchError(
+      (Object _) => <StateSnapshot>[],
+    );
 
     await showDialog<void>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) {
           Future<void> reloadSnapshots() async {
-            snapshotsFuture =
-                listSnapshots().catchError((Object _) => <StateSnapshot>[]);
+            snapshotsFuture = listSnapshots().catchError(
+              (Object _) => <StateSnapshot>[],
+            );
             setDialogState(() {});
           }
 
           void showMessage(String message) {
             if (mounted) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(message)));
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(message)));
             }
           }
 
@@ -363,82 +367,88 @@ class _AdminScreenState extends State<AdminScreen> {
                           else
                             for (final snapshot in snapshots)
                               Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: _border),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      snapshot.name,
-                                      style: const TextStyle(
-                                        color: _text,
-                                        fontSize: 13.5,
-                                        fontWeight: FontWeight.w600,
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: _border),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              snapshot.name,
+                                              style: const TextStyle(
+                                                color: _text,
+                                                fontSize: 13.5,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                            Text(
+                                              '${_two(snapshot.createdAt.day)}.'
+                                              '${_two(snapshot.createdAt.month)}.'
+                                              '${snapshot.createdAt.year} '
+                                              '${_two(snapshot.createdAt.hour)}:'
+                                              '${_two(snapshot.createdAt.minute)}',
+                                              style: TextStyle(
+                                                color: _text.withValues(
+                                                  alpha: 0.6,
+                                                ),
+                                                fontSize: 11.5,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    Text(
-                                      '${_two(snapshot.createdAt.day)}.'
-                                      '${_two(snapshot.createdAt.month)}.'
-                                      '${snapshot.createdAt.year} '
-                                      '${_two(snapshot.createdAt.hour)}:'
-                                      '${_two(snapshot.createdAt.minute)}',
-                                      style: TextStyle(
-                                        color: _text.withValues(alpha: 0.6),
-                                        fontSize: 11.5,
+                                      IconButton(
+                                        onPressed: () async {
+                                          try {
+                                            await restoreSnapshot(snapshot.id);
+                                            showMessage(
+                                              'Przywrócono stan: ${snapshot.name}',
+                                            );
+                                          } catch (error) {
+                                            showMessage(
+                                              'Nie udało się przywrócić: $error',
+                                            );
+                                          }
+                                        },
+                                        icon: const Icon(Icons.restore_rounded),
+                                        color: _accent,
+                                        tooltip: 'Przywróć ten stan',
                                       ),
-                                    ),
-                                  ],
+                                      IconButton(
+                                        onPressed: () async {
+                                          try {
+                                            await deleteSnapshot(snapshot.id);
+                                            await reloadSnapshots();
+                                            showMessage(
+                                              'Usunięto zapisany stan.',
+                                            );
+                                          } catch (error) {
+                                            showMessage(
+                                              'Nie udało się usunąć: $error',
+                                            );
+                                          }
+                                        },
+                                        icon: const Icon(
+                                          Icons.delete_outline_rounded,
+                                        ),
+                                        color: const Color(0xFFC62828),
+                                        tooltip: 'Usuń zapisany stan',
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                              IconButton(
-                                onPressed: () async {
-                                  try {
-                                    await restoreSnapshot(snapshot.id);
-                                    showMessage(
-                                      'Przywrócono stan: ${snapshot.name}',
-                                    );
-                                  } catch (error) {
-                                    showMessage(
-                                      'Nie udało się przywrócić: $error',
-                                    );
-                                  }
-                                },
-                                icon: const Icon(Icons.restore_rounded),
-                                color: _accent,
-                                tooltip: 'Przywróć ten stan',
-                              ),
-                              IconButton(
-                                onPressed: () async {
-                                  try {
-                                    await deleteSnapshot(snapshot.id);
-                                    await reloadSnapshots();
-                                    showMessage('Usunięto zapisany stan.');
-                                  } catch (error) {
-                                    showMessage(
-                                      'Nie udało się usunąć: $error',
-                                    );
-                                  }
-                                },
-                                icon: const Icon(Icons.delete_outline_rounded),
-                                color: const Color(0xFFC62828),
-                                tooltip: 'Usuń zapisany stan',
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                         ],
                       );
                     },
@@ -463,7 +473,7 @@ class _AdminScreenState extends State<AdminScreen> {
                           exported == null
                               ? 'Nie udało się zapisać pliku: $error'
                               : 'Plik zapisany: ${exported.path}. '
-                                  'Udostępnianie niedostępne: $error',
+                                    'Udostępnianie niedostępne: $error',
                         );
                       }
                     },
@@ -525,8 +535,7 @@ class _AdminScreenState extends State<AdminScreen> {
               'dla początkującego.',
             ),
             value: AppSettings.instance.showRomaji,
-            onChanged: (value) =>
-                AppSettings.instance.setShowRomaji(value),
+            onChanged: (value) => AppSettings.instance.setShowRomaji(value),
             contentPadding: EdgeInsets.zero,
           ),
         ),
@@ -555,12 +564,12 @@ class _AdminScreenState extends State<AdminScreen> {
             0 => 'Zdania',
             1 => 'Pytania',
             2 => 'Odgadnij ze słuchu',
-             3 => 'Odgadnij gramatyki',
-              4 => 'Fiszki',
-              5 => 'Zgadnij formę czasownika',
-              6 => 'Kanji',
-              7 => 'Listy z internetu',
-              _ => 'Panel administratora',
+            3 => 'Odgadnij gramatyki',
+            4 => 'Fiszki',
+            5 => 'Zgadnij formę czasownika',
+            6 => 'Kanji',
+            7 => 'Listy z internetu',
+            _ => 'Panel administratora',
           };
 
     return Scaffold(
@@ -670,9 +679,7 @@ class _AdminScreenState extends State<AdminScreen> {
 
   Widget _buildAdminMenu() {
     if (_menuLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: _accent),
-      );
+      return const Center(child: CircularProgressIndicator(color: _accent));
     }
 
     final query = _query.toLowerCase();
@@ -721,9 +728,8 @@ class _AdminScreenState extends State<AdminScreen> {
         label: 'Wyślij feedback',
         icon: Icons.feedback_rounded,
         onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const FeedbackScreen()),
-          );
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const FeedbackScreen()));
         },
       ),
       (
@@ -741,11 +747,7 @@ class _AdminScreenState extends State<AdminScreen> {
         icon: Icons.backup_rounded,
         onTap: _showStateBackup,
       ),
-      (
-        label: 'Ustawienia',
-        icon: Icons.settings_rounded,
-        onTap: _showSettings,
-      ),
+      (label: 'Ustawienia', icon: Icons.settings_rounded, onTap: _showSettings),
     ].where((section) => section.label.toLowerCase().contains(query)).toList();
 
     if (sections.isEmpty) {
@@ -779,11 +781,7 @@ class _AdminScreenState extends State<AdminScreen> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => LessonAdminScreen(
-          lesson: LessonInfo(
-            id: id,
-            title: topic.label,
-            icon: topic.icon,
-          ),
+          lesson: LessonInfo(id: id, title: topic.label, icon: topic.icon),
         ),
       ),
     );
@@ -807,84 +805,85 @@ class _AdminScreenState extends State<AdminScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                const Text(
-                  'Fragment po japońsku',
-                  style: TextStyle(
-                    color: _text,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Container(
-                  height: 150,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: _border),
-                  ),
-                  child: TextField(
-                    controller: sentenceController,
-                    onChanged: (_) => setDialogState(() {}),
-                    maxLines: null,
-                    expands: true,
-                    textAlignVertical: TextAlignVertical.top,
-                    decoration: const InputDecoration(
-                      hintText: '例：これは わたしの ほん です。',
-                      border: InputBorder.none,
+                  const Text(
+                    'Fragment po japońsku',
+                    style: TextStyle(
+                      color: _text,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                ),
-                const SizedBox(height: 14),
-                TextField(
-                  controller: translationController,
-                  onChanged: (_) => setDialogState(() {}),
-                  decoration: const InputDecoration(
-                    labelText: 'Tłumaczenie (opcjonalnie)',
-                  ),
-                ),
-                const SizedBox(height: 14),
-                const Text(
-                  'Użyta gramatyka (klucz)',
-                  style: TextStyle(
-                    color: _text,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Container(
-                  height: 150,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: _border),
-                  ),
-                  child: TextField(
-                    controller: grammarController,
-                    onChanged: (_) => setDialogState(() {}),
-                    maxLines: null,
-                    expands: true,
-                    textAlignVertical: TextAlignVertical.top,
-                    decoration: const InputDecoration(
-                      hintText: '例：の, に, ～てください',
-                      border: InputBorder.none,
+                  const SizedBox(height: 8),
+                  Container(
+                    height: 150,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: _border),
+                    ),
+                    child: TextField(
+                      controller: sentenceController,
+                      onChanged: (_) => setDialogState(() {}),
+                      maxLines: null,
+                      expands: true,
+                      textAlignVertical: TextAlignVertical.top,
+                      decoration: const InputDecoration(
+                        hintText: '例：これは わたしの ほん です。',
+                        border: InputBorder.none,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 14),
+                  TextField(
+                    controller: translationController,
+                    onChanged: (_) => setDialogState(() {}),
+                    decoration: const InputDecoration(
+                      labelText: 'Tłumaczenie (opcjonalnie)',
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  const Text(
+                    'Użyta gramatyka (klucz)',
+                    style: TextStyle(
+                      color: _text,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    height: 150,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: _border),
+                    ),
+                    child: TextField(
+                      controller: grammarController,
+                      onChanged: (_) => setDialogState(() {}),
+                      maxLines: null,
+                      expands: true,
+                      textAlignVertical: TextAlignVertical.top,
+                      decoration: const InputDecoration(
+                        hintText: '例：の, に, ～てください',
+                        border: InputBorder.none,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
               child: const Text('Anuluj'),
             ),
             FilledButton(
-              onPressed: sentenceController.text.trim().isEmpty ||
+              onPressed:
+                  sentenceController.text.trim().isEmpty ||
                       grammarController.text.trim().isEmpty
                   ? null
                   : () => Navigator.of(dialogContext).pop(true),
@@ -982,7 +981,8 @@ class _AdminScreenState extends State<AdminScreen> {
                     maxLines: 8,
                     style: const TextStyle(fontSize: 13),
                     decoration: const InputDecoration(
-                      hintText: '[\n  ["tekst", "tłumaczenie", "の, に"],\n'
+                      hintText:
+                          '[\n  ["tekst", "tłumaczenie", "の, に"],\n'
                           '  ["...", "...", "..."]\n]',
                       border: OutlineInputBorder(),
                     ),
@@ -1006,20 +1006,14 @@ class _AdminScreenState extends State<AdminScreen> {
                 onPressed: () => Navigator.of(dialogContext).pop(),
                 child: const Text('Anuluj'),
               ),
-              FilledButton(
-                onPressed: submit,
-                child: const Text('Importuj'),
-              ),
+              FilledButton(onPressed: submit, child: const Text('Importuj')),
             ],
           );
         },
       ),
     );
 
-    Future<void>.delayed(
-      const Duration(milliseconds: 300),
-      controller.dispose,
-    );
+    Future<void>.delayed(const Duration(milliseconds: 300), controller.dispose);
 
     if (imported == null || imported.isEmpty) {
       return;
@@ -1076,9 +1070,7 @@ class _AdminScreenState extends State<AdminScreen> {
                 TextField(
                   controller: translationController,
                   onChanged: (_) => setDialogState(() {}),
-                  decoration: const InputDecoration(
-                    labelText: 'Tłumaczenie',
-                  ),
+                  decoration: const InputDecoration(labelText: 'Tłumaczenie'),
                 ),
               ],
             ),
@@ -1089,7 +1081,8 @@ class _AdminScreenState extends State<AdminScreen> {
               child: const Text('Anuluj'),
             ),
             FilledButton(
-              onPressed: wordController.text.trim().isEmpty ||
+              onPressed:
+                  wordController.text.trim().isEmpty ||
                       translationController.text.trim().isEmpty
                   ? null
                   : () => Navigator.of(dialogContext).pop(true),
@@ -1152,9 +1145,7 @@ class _AdminScreenState extends State<AdminScreen> {
       final updated = _flashcards.renameDeck(deckId, controller.text.trim());
       if (!updated && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Talia o takiej nazwie już istnieje.'),
-          ),
+          const SnackBar(content: Text('Talia o takiej nazwie już istnieje.')),
         );
       }
     }
@@ -1203,10 +1194,7 @@ class _AdminScreenState extends State<AdminScreen> {
       }
     }
 
-    Future<void>.delayed(
-      const Duration(milliseconds: 300),
-      controller.dispose,
-    );
+    Future<void>.delayed(const Duration(milliseconds: 300), controller.dispose);
   }
 
   Future<void> _deleteDeck() async {
@@ -1219,9 +1207,7 @@ class _AdminScreenState extends State<AdminScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Usuń talię'),
-        content: Text(
-          'Czy usunąć talię "${deck.name}" wraz z jej fiszkami?',
-        ),
+        content: Text('Czy usunąć talię "${deck.name}" wraz z jej fiszkami?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -1263,9 +1249,10 @@ class _AdminScreenState extends State<AdminScreen> {
               Navigator.of(dialogContext).pop(items);
             } catch (exception) {
               setDialogState(
-                () => error = exception
-                    .toString()
-                    .replaceFirst('FormatException: ', ''),
+                () => error = exception.toString().replaceFirst(
+                  'FormatException: ',
+                  '',
+                ),
               );
             }
           }
@@ -1367,29 +1354,20 @@ class _AdminScreenState extends State<AdminScreen> {
                 onPressed: () => Navigator.of(dialogContext).pop(),
                 child: const Text('Anuluj'),
               ),
-              FilledButton(
-                onPressed: submit,
-                child: const Text('Importuj'),
-              ),
+              FilledButton(onPressed: submit, child: const Text('Importuj')),
             ],
           );
         },
       ),
     );
 
-    Future<void>.delayed(
-      const Duration(milliseconds: 300),
-      controller.dispose,
-    );
+    Future<void>.delayed(const Duration(milliseconds: 300), controller.dispose);
 
     if (imported == null || imported.isEmpty) {
       return;
     }
 
-    final added = _flashcards.addMany(
-      imported,
-      deckId: _selectedDeckId,
-    );
+    final added = _flashcards.addMany(imported, deckId: _selectedDeckId);
     final skipped = imported.length - added;
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -1430,9 +1408,7 @@ class _AdminScreenState extends State<AdminScreen> {
                 TextField(
                   controller: translationController,
                   onChanged: (_) => setDialogState(() {}),
-                  decoration: const InputDecoration(
-                    labelText: 'Tłumaczenie',
-                  ),
+                  decoration: const InputDecoration(labelText: 'Tłumaczenie'),
                 ),
                 const SizedBox(height: 16),
                 DeckPicker(
@@ -1453,7 +1429,8 @@ class _AdminScreenState extends State<AdminScreen> {
               child: const Text('Anuluj'),
             ),
             FilledButton(
-              onPressed: wordController.text.trim().isEmpty ||
+              onPressed:
+                  wordController.text.trim().isEmpty ||
                       translationController.text.trim().isEmpty
                   ? null
                   : () => Navigator.of(dialogContext).pop(true),
@@ -1473,9 +1450,7 @@ class _AdminScreenState extends State<AdminScreen> {
       );
       if (!updated && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Fiszka o takich danych już istnieje.'),
-          ),
+          const SnackBar(content: Text('Fiszka o takich danych już istnieje.')),
         );
       } else if (deckId != card.deckId && mounted) {
         setState(() => _selectedDeckId = deckId);
@@ -1498,12 +1473,12 @@ class _AdminScreenState extends State<AdminScreen> {
     final visibleCards = query.isEmpty
         ? cards
         : cards
-            .where(
-              (card) =>
-                  card.word.toLowerCase().contains(query) ||
-                  card.translation.toLowerCase().contains(query),
-            )
-            .toList();
+              .where(
+                (card) =>
+                    card.word.toLowerCase().contains(query) ||
+                    card.translation.toLowerCase().contains(query),
+              )
+              .toList();
     final deckName =
         decks
             .where((deck) => deck.id == selectedDeckId)
@@ -1623,25 +1598,25 @@ class _AdminScreenState extends State<AdminScreen> {
                       style: const TextStyle(color: _text, fontSize: 15),
                     ),
                   ),
-                  )
-                : visibleCards.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
-                      child: Text(
-                        'Brak kart pasujących do "$_cardQuery".',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: _text, fontSize: 15),
-                      ),
+                )
+              : visibleCards.isEmpty
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
+                    child: Text(
+                      'Brak kart pasujących do "$_cardQuery".',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: _text, fontSize: 15),
                     ),
-                  )
-                : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
-                    itemCount: visibleCards.length,
+                  ),
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
+                  itemCount: visibleCards.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 10),
-                    itemBuilder: (context, index) {
-                      final card = visibleCards[index];
-                      final date = card.nextReview.toLocal();
+                  itemBuilder: (context, index) {
+                    final card = visibleCards[index];
+                    final date = card.nextReview.toLocal();
                     final dateText = '${date.day}.${date.month}.${date.year}';
                     return Container(
                       padding: const EdgeInsets.all(14),
@@ -1705,6 +1680,7 @@ class _AdminScreenState extends State<AdminScreen> {
       ],
     );
   }
+
   Widget _buildGrammarGuessAdmin() {
     final items = _grammarGuesses.items;
 
@@ -1825,6 +1801,7 @@ class _AdminScreenState extends State<AdminScreen> {
       ],
     );
   }
+
   Widget _buildGrammarSections() {
     final query = _query.toLowerCase();
     final sections = grammarSections
@@ -1893,6 +1870,7 @@ class _AdminScreenState extends State<AdminScreen> {
       ]),
     );
   }
+
   Widget _buildCategoryLessons() {
     final category = _category!;
     final query = _query.toLowerCase();
@@ -1929,6 +1907,7 @@ class _AdminScreenState extends State<AdminScreen> {
       ]),
     );
   }
+
   static String _groupFor(String id) {
     const generalIds = {
       'particles',
@@ -1999,6 +1978,7 @@ class _AdminScreenState extends State<AdminScreen> {
       children: tiles,
     );
   }
+
   Future<void> _addSentence() async {
     final polishController = TextEditingController();
     final japaneseController = TextEditingController();
@@ -2033,7 +2013,8 @@ class _AdminScreenState extends State<AdminScreen> {
               child: const Text('Anuluj'),
             ),
             FilledButton(
-              onPressed: polishController.text.trim().isEmpty ||
+              onPressed:
+                  polishController.text.trim().isEmpty ||
                       japaneseController.text.trim().isEmpty
                   ? null
                   : () => Navigator.of(dialogContext).pop(true),
@@ -2057,6 +2038,39 @@ class _AdminScreenState extends State<AdminScreen> {
       polishController.dispose();
       japaneseController.dispose();
     });
+  }
+
+  Future<void> _downloadRemotePairs({required bool forQuestions}) async {
+    final preset = remoteListPresets.firstWhere(
+      (item) =>
+          item.id == (forQuestions ? 'conversation_questions' : 'no_sentences'),
+    );
+    try {
+      final response = await http
+          .get(Uri.parse(preset.url))
+          .timeout(const Duration(seconds: 20));
+      if (response.statusCode != 200) {
+        throw Exception('Błąd HTTP ${response.statusCode}');
+      }
+      final pairs = [
+        for (final pair in parseRemoteList(response.body))
+          TranslationPair(japanese: pair.japanese, polish: pair.polish),
+      ];
+      if (!mounted) return;
+      final added = forQuestions
+          ? _questions.addAll(pairs)
+          : _sentences.addAll(pairs);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Dodano $added pozycji z listy „${preset.name}”'),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Nie udało się pobrać listy: $error')),
+      );
+    }
   }
 
   Future<void> _importPairs({required bool forQuestions}) async {
@@ -2105,9 +2119,7 @@ class _AdminScreenState extends State<AdminScreen> {
           }
 
           return AlertDialog(
-            title: Text(
-              forQuestions ? 'Import pytań' : 'Import zdań',
-            ),
+            title: Text(forQuestions ? 'Import pytań' : 'Import zdań'),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -2153,20 +2165,14 @@ class _AdminScreenState extends State<AdminScreen> {
                 onPressed: () => Navigator.of(dialogContext).pop(),
                 child: const Text('Anuluj'),
               ),
-              FilledButton(
-                onPressed: submit,
-                child: const Text('Importuj'),
-              ),
+              FilledButton(onPressed: submit, child: const Text('Importuj')),
             ],
           );
         },
       ),
     );
 
-    Future<void>.delayed(
-      const Duration(milliseconds: 300),
-      controller.dispose,
-    );
+    Future<void>.delayed(const Duration(milliseconds: 300), controller.dispose);
 
     if (imported == null || imported.isEmpty) {
       return;
@@ -2282,7 +2288,8 @@ class _AdminScreenState extends State<AdminScreen> {
               child: const Text('Anuluj'),
             ),
             FilledButton(
-              onPressed: polishController.text.trim().isEmpty ||
+              onPressed:
+                  polishController.text.trim().isEmpty ||
                       japaneseController.text.trim().isEmpty
                   ? null
                   : () => Navigator.of(dialogContext).pop(true),
@@ -2330,10 +2337,16 @@ class _AdminScreenState extends State<AdminScreen> {
                 ),
               ),
               IconButton(
-                onPressed: () => _importPairs(forQuestions: true),
-                icon: const Icon(Icons.file_upload_rounded),
+                onPressed: () => _downloadRemotePairs(forQuestions: true),
+                icon: const Icon(Icons.cloud_download_rounded),
                 color: _accent,
-                    tooltip: 'Import listy',
+                tooltip: 'Pobierz listę pytań',
+              ),
+              IconButton(
+                onPressed: () => _importPairs(forQuestions: true),
+                icon: const Icon(Icons.paste_rounded),
+                color: _accent,
+                tooltip: 'Wklej listę',
               ),
               FilledButton.icon(
                 onPressed: _addQuestion,
@@ -2459,10 +2472,16 @@ class _AdminScreenState extends State<AdminScreen> {
                 ),
               ),
               IconButton(
-                onPressed: () => _importPairs(forQuestions: false),
-                icon: const Icon(Icons.file_upload_rounded),
+                onPressed: () => _downloadRemotePairs(forQuestions: false),
+                icon: const Icon(Icons.cloud_download_rounded),
                 color: _accent,
-                    tooltip: 'Import listy',
+                tooltip: 'Pobierz listę zdań',
+              ),
+              IconButton(
+                onPressed: () => _importPairs(forQuestions: false),
+                icon: const Icon(Icons.paste_rounded),
+                color: _accent,
+                tooltip: 'Wklej listę',
               ),
               FilledButton.icon(
                 onPressed: _addSentence,
@@ -2621,11 +2640,7 @@ class _AdminScreenState extends State<AdminScreen> {
                     child: Text(
                       'Brak utworów. Dodaj pierwszy materiał dźwiękowy.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: _text,
-                        fontSize: 15,
-                        height: 1.5,
-                      ),
+                      style: TextStyle(color: _text, fontSize: 15, height: 1.5),
                     ),
                   ),
                 )
