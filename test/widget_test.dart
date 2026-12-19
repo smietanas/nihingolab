@@ -27,6 +27,8 @@ import 'package:nihingolab/data/sm2.dart';
 import 'package:nihingolab/data/grammar_guess_library.dart';
 import 'package:nihingolab/data/kanji_library.dart';
 import 'package:nihingolab/data/kanji_n4.dart';
+import 'package:nihingolab/data/kanji_basic300.dart';
+import 'package:nihingolab/data/kanji_catalog.dart';
 import 'package:nihingolab/data/kanji_n5.dart';
 import 'package:nihingolab/data/lesson_catalog.dart';
 import 'package:nihingolab/data/listening_library.dart';
@@ -352,6 +354,14 @@ void main() {
     expect(kanjiN4Entries.first.examples.first.reading, 'かいしゃ');
   });
 
+  test('Basic 300 catalog contains the imported kanji list', () {
+    expect(kanjiBasic300Entries.length, 300);
+    expect(kanjiBasic300Entries.first.character, '人');
+    expect(kanjiBasic300Entries.first.examples.first.reading, 'にほんじん');
+    expect(kanjiCatalog.length, 3);
+    expect(kanjiCatalog.last.title, 'Podstawowe 300');
+  });
+
   test('Kana readings are romanized', () {
     expect(toRomaji('ひとり'), 'hitori');
     expect(toRomaji('かいしゃ'), 'kaisha');
@@ -391,6 +401,7 @@ void main() {
 
     expect(find.byType(KanjiLevelsScreen), findsOneWidget);
     expect(find.text('Kanji N4'), findsOneWidget);
+    expect(find.text('Podstawowe 300'), findsOneWidget);
     await tester.tap(find.text('Kanji N5'));
     await tester.pumpAndSettle();
     expect(find.byType(KanjiDeckScreen), findsOneWidget);

@@ -23,8 +23,9 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
   String? _selected;
 
   List<KanjiEntry> get _pool {
-    if (_source == 'n5') return kanjiCatalog.first.entries;
-    if (_source == 'n4') return kanjiCatalog.last.entries;
+    if (_source == 'n5') return kanjiCatalog[0].entries;
+    if (_source == 'n4') return kanjiCatalog[1].entries;
+    if (_source == 'basic300') return kanjiCatalog[2].entries;
     final listId = _source.substring(5);
     return KanjiLibrary.instance.entriesIn(listId);
   }
@@ -55,7 +56,8 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
     final distractors = <String>[];
     final candidates = _allEntries
         .where(
-          (item) => item.meaning.trim().toLowerCase() !=
+          (item) =>
+              item.meaning.trim().toLowerCase() !=
               entry.meaning.trim().toLowerCase(),
         )
         .toList();
@@ -130,7 +132,8 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
                           padding: EdgeInsets.symmetric(horizontal: 32),
                           child: Text(
                             'Brak kanji w wybranym zestawie.\n'
-                            'Dodaj znaki do własnej talii lub wybierz N5/N4.',
+                            'Dodaj znaki do własnej talii '
+                            'lub wybierz N5/N4/Podstawowe 300.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: AppColors.text,
@@ -212,6 +215,10 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
       items: [
         const DropdownMenuItem(value: 'n5', child: Text('Kanji N5')),
         const DropdownMenuItem(value: 'n4', child: Text('Kanji N4')),
+        const DropdownMenuItem(
+          value: 'basic300',
+          child: Text('Podstawowe 300'),
+        ),
         for (final list in lists)
           DropdownMenuItem(
             value: 'list:${list.id}',
@@ -265,8 +272,8 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
     final color = revealed && correct
         ? Colors.green
         : revealed && picked
-            ? Colors.redAccent
-            : AppColors.accent;
+        ? Colors.redAccent
+        : AppColors.accent;
 
     return OutlinedButton(
       onPressed: revealed ? null : () => setState(() => _selected = option),
@@ -278,10 +285,7 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
             : Colors.white.withValues(alpha: 0.9),
         padding: const EdgeInsets.symmetric(vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        textStyle: const TextStyle(
-          fontSize: 14.5,
-          fontWeight: FontWeight.w600,
-        ),
+        textStyle: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600),
       ),
       child: Text(option),
     );
@@ -335,11 +339,7 @@ class _KanjiQuizScreenState extends State<KanjiQuizScreen> {
           ),
         ),
       );
-      spans.add(
-        TextSpan(
-          text: reading.substring(start + segment.length),
-        ),
-      );
+      spans.add(TextSpan(text: reading.substring(start + segment.length)));
     } else if (word.length == 1) {
       spans.add(
         TextSpan(
