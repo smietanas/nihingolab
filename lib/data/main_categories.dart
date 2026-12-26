@@ -14,6 +14,7 @@ import '../screens/kanji/kanji_screen.dart';
 import '../screens/listening/listening_screen.dart';
 import '../screens/numbers/numbers_screen.dart';
 import '../screens/practice/grammar_guess_screen.dart';
+import '../screens/practice/burza_quiz_screen.dart';
 import '../screens/practice/questions_screen.dart';
 import '../screens/practice/sentences_screen.dart';
 import '../screens/practice/verb_form_guess_screen.dart';
@@ -78,6 +79,12 @@ final List<MainCategory> learningCategories = <MainCategory>[
 ];
 
 final List<MainCategory> practiceCategories = <MainCategory>[
+  (
+    label: 'Burza',
+    icon: Icons.flash_on_rounded,
+    screen: () => const BurzaQuizScreen(),
+    back: null,
+  ),
   (
     label: 'Zdania',
     icon: Icons.brush_rounded,

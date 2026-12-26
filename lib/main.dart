@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
+import 'components/kana_input_accessory.dart';
 import 'components/quick_forms_drawer.dart';
 import 'components/update_gate.dart';
 import 'navigation.dart';
@@ -52,9 +54,39 @@ class MyApp extends StatelessWidget {
           navigatorKey: appNavigatorKey,
           theme: AppTheme.light(),
           initialRoute: '/welcome',
-          builder: (context, child) => QuickFormsDrawer(
-            child: UpdateGate(child: child ?? const SizedBox.shrink()),
-          ),
+          builder: (context, child) {
+            Widget content = KanaInputAccessory(
+              child: QuickFormsDrawer(
+                child: UpdateGate(child: child ?? const SizedBox.shrink()),
+              ),
+            );
+
+            if (!kIsWeb) return content;
+
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                final wide = constraints.maxWidth >= 900;
+                final scale = constraints.maxWidth >= 1400 ? 1.45 : 1.3;
+                return MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    textScaler: wide
+                        ? TextScaler.linear(scale)
+                        : TextScaler.noScaling,
+                  ),
+                  child: Container(
+                    color: const Color(0xFFF3E2C6),
+                    alignment: Alignment.topCenter,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: wide ? 1200.0 : constraints.maxWidth,
+                      ),
+                      child: content,
+                    ),
+                  ),
+                );
+              },
+            );
+          },
           routes: {
             '/welcome': (_) => const WelcomeScreen(),
             '/main': (_) => const MainScreen(),

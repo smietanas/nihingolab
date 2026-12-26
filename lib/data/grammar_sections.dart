@@ -160,15 +160,7 @@ const List<GrammarSection> grammarSections = [
         label: 'Forma て – łączenie czynności',
         icon: Icons.link_rounded,
       ),
-      GrammarTopic(
-        label: 'Czynność ciągła – ～ています',
-        icon: Icons.autorenew_rounded,
-      ),
       GrammarTopic(label: 'Opisywanie stanu', icon: Icons.visibility_rounded),
-      GrammarTopic(
-        label: 'Mieć coś – をもっています',
-        icon: Icons.inventory_2_rounded,
-      ),
       GrammarTopic(
         label: 'Można – ～てもいいです',
         icon: Icons.check_circle_outline_rounded,

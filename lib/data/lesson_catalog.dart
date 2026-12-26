@@ -205,7 +205,6 @@ const Set<String> _dedicatedGrammarTitles = {
   'Nie trzeba – ～なくてもいいです',
   'Zaraz po – ～てから',
   'Forma て – łączenie czynności',
-  'Czynność ciągła – ～ています',
   'Można – ～てもいいです',
   'Nie można – ～てはいけません',
   'Prośba „nie rób” – ～ないでください',
@@ -220,7 +219,6 @@ const Set<String> _dedicatedGrammarTitles = {
   'Zachęta/propozycja',
   'Od… do… – から / まで',
   'Położenie względem czegoś',
-  'Mieć coś – をもっています',
   'Dawanie, otrzymywanie, pożyczanie i uczenie',
   'Nominalizacja こと・の + が すき・じょうず',
   'Wiele czynności – ～たり、～たりする',
@@ -343,7 +341,7 @@ String? grammarTopicLessonId(String label) {
     case 'Forma て – łączenie czynności':
       return 'teRenyuu';
     case 'Czynność ciągła – ～ています':
-      return 'teImasu';
+      return 'opisywanie_stanu';
     case 'Można – ～てもいいです':
       return 'teMoi';
     case 'Nie można – ～てはいけません':

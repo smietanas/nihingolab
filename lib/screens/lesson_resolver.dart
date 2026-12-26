@@ -25,7 +25,6 @@ import 'grammar/nominalization_screen.dart';
 import 'general/months_screen.dart';
 import 'grammar/opisywanie_stanu_screen.dart';
 import 'grammar/position_screen.dart';
-import 'grammar/possession_screen.dart';
 import 'general/particles_screen.dart';
 import 'general/poniewaz_kara_screen.dart';
 import 'general/question_words_screen.dart';
@@ -65,7 +64,7 @@ Widget? lessonScreenForId(String id) {
     case 'dawanieOtrzymywanie':
       return const GivingReceivingScreen();
     case 'miecCos':
-      return const PossessionScreen();
+      return const OpisywanieStanuScreen();
     case 'pozycja':
       return const PositionScreen();
     case 'karaMade':
@@ -85,7 +84,7 @@ Widget? lessonScreenForId(String id) {
     case 'teRenyuu':
       return const TeRenyuuScreen();
     case 'teImasu':
-      return const TeImasuScreen();
+      return const OpisywanieStanuScreen();
     case 'teMoi':
       return const TeMoiScreen();
     case 'teIkenai':
@@ -173,7 +172,7 @@ Widget? _grammarTopicScreen(GrammarTopic topic) {
     case 'Forma て – łączenie czynności':
       return const TeRenyuuScreen();
     case 'Czynność ciągła – ～ています':
-      return const TeImasuScreen();
+      return const OpisywanieStanuScreen();
     case 'Można – ～てもいいです':
       return const TeMoiScreen();
     case 'Nie można – ～てはいけません':
@@ -203,7 +202,7 @@ Widget? _grammarTopicScreen(GrammarTopic topic) {
     case 'Położenie względem czegoś':
       return const PositionScreen();
     case 'Mieć coś – をもっています':
-      return const PossessionScreen();
+      return const OpisywanieStanuScreen();
     case 'Dawanie, otrzymywanie, pożyczanie i uczenie':
       return const GivingReceivingScreen();
     case 'Nominalizacja こと・の + が すき・じょうず':

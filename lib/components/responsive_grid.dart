@@ -7,6 +7,41 @@ int categoryGridColumns(double width) {
   return columns;
 }
 
+class CenteredCategoryGrid extends StatelessWidget {
+  const CenteredCategoryGrid({
+    super.key,
+    required this.children,
+    this.mainAxisSpacing = 16,
+    this.crossAxisSpacing = 16,
+  });
+
+  final List<Widget> children;
+  final double mainAxisSpacing;
+  final double crossAxisSpacing;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (children.isEmpty) return const SizedBox.shrink();
+        final columns = categoryGridColumns(constraints.maxWidth)
+            .clamp(1, children.length);
+        final width =
+            (constraints.maxWidth - crossAxisSpacing * (columns - 1)) / columns;
+        return Wrap(
+          alignment: WrapAlignment.center,
+          spacing: crossAxisSpacing,
+          runSpacing: mainAxisSpacing,
+          children: [
+            for (final child in children)
+              SizedBox(width: width, height: width, child: child),
+          ],
+        );
+      },
+    );
+  }
+}
+
 class ResponsiveCategoryGrid extends StatelessWidget {
   const ResponsiveCategoryGrid({
     super.key,

@@ -128,8 +128,6 @@ class _CategoryGroupScreenState extends State<CategoryGroupScreen> {
                               if (start > 0) _divider(),
                               _grid(
                                 widget.categories.skip(start).take(3).toList(),
-                                padToThree:
-                                    start + 3 >= widget.categories.length,
                               ),
                             ],
                           ],
@@ -144,25 +142,11 @@ class _CategoryGroupScreenState extends State<CategoryGroupScreen> {
     );
   }
 
-  Widget _grid(List<MainCategory> items, {bool padToThree = false}) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = categoryGridColumns(constraints.maxWidth);
-        return GridView.count(
-          crossAxisCount: columns,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 16,
-          crossAxisSpacing: 16,
-          childAspectRatio: 1,
-          children: [
-            for (final category in items) MainCategoryTile(category: category),
-            if (padToThree)
-              for (var index = items.length; index < columns; index++)
-                const SizedBox.shrink(),
-          ],
-        );
-      },
+  Widget _grid(List<MainCategory> items) {
+    return CenteredCategoryGrid(
+      children: [
+        for (final category in items) MainCategoryTile(category: category),
+      ],
     );
   }
 

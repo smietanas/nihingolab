@@ -20,7 +20,6 @@ import 'komentowanie_screen.dart';
 import 'nominalization_screen.dart';
 import 'opisywanie_stanu_screen.dart';
 import 'position_screen.dart';
-import 'possession_screen.dart';
 import 'tatari_screen.dart';
 
 Widget buildGrammarTopicScreen(GrammarTopic topic) {
@@ -37,7 +36,7 @@ Widget buildGrammarTopicScreen(GrammarTopic topic) {
     case 'Forma て – łączenie czynności':
       return const TeRenyuuScreen();
     case 'Czynność ciągła – ～ています':
-      return const TeImasuScreen();
+      return const OpisywanieStanuScreen();
     case 'Można – ～てもいいです':
       return const TeMoiScreen();
     case 'Nie można – ～てはいけません':
@@ -67,7 +66,7 @@ Widget buildGrammarTopicScreen(GrammarTopic topic) {
     case 'Położenie względem czegoś':
       return const PositionScreen();
     case 'Mieć coś – をもっています':
-      return const PossessionScreen();
+      return const OpisywanieStanuScreen();
     case 'Dawanie, otrzymywanie, pożyczanie i uczenie':
       return const GivingReceivingScreen();
     case 'Nominalizacja こと・の + が すき・じょうず':

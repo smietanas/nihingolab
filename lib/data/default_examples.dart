@@ -2032,38 +2032,6 @@ const Map<String, List<LessonExample>> defaultExamples = {
     ),
     LessonExample(japanese: 'いって', romaji: 'itte', translation: 'いく (iść)'),
   ],
-  'teImasu': [
-    LessonExample(
-      japanese: 'いま にほんごを べんきょうしています。',
-      romaji: 'ima nihongowo benyoushiteimasu.',
-      translation: 'Teraz uczę się japońskiego.',
-    ),
-    LessonExample(
-      japanese: 'いま、おちゃを のんでいます。',
-      romaji: 'imachawo nondeimasu.',
-      translation: 'Teraz piję herbatę.',
-    ),
-    LessonExample(
-      japanese: 'けっこん しています。',
-      romaji: 'kekon shiteimasu.',
-      translation: 'Jestem żonaty / zamężna.',
-    ),
-    LessonExample(
-      japanese: 'ならに すんでいます。',
-      romaji: 'narani sundeimasu.',
-      translation: 'Mieszkam w Narze.',
-    ),
-    LessonExample(
-      japanese: 'やまださんは ふとっていません。',
-      romaji: 'yamadasanha futoteimasen.',
-      translation: 'Yamada nie jest gruby.',
-    ),
-    LessonExample(
-      japanese: 'よしかわさんは Tシャツを きています。',
-      romaji: 'yoshikawasanhashatsuwo kiteimasu.',
-      translation: 'Yoshikawa jest ubrany w koszulkę.',
-    ),
-  ],
   'teMoi': [
     LessonExample(
       japanese: 'たばこを すっても いいです。',
@@ -2835,53 +2803,6 @@ const Map<String, List<LessonExample>> defaultExamples = {
       translation: 'Fotografia jest za łóżkiem.',
     ),
   ],
-  'miecCos': [
-    LessonExample(
-      japanese: 'ペンを もっています。',
-      romaji: 'penwo moteimasu.',
-      translation: 'Mam długopis.',
-    ),
-    LessonExample(
-      japanese: 'くるまを もっています。',
-      romaji: 'kurumawo moteimasu.',
-      translation: 'Mam samochód.',
-    ),
-    LessonExample(
-      japanese: 'かばんを もっています。',
-      romaji: 'kabanwo moteimasu.',
-      translation: 'Mam torbę.',
-    ),
-    LessonExample(
-      japanese: 'スマホを もっています。',
-      romaji: 'sumahowo moteimasu.',
-      translation: 'Mam smartfona.',
-    ),
-    LessonExample(
-      japanese: 'おかねを もっています。',
-      romaji: 'okanewo moteimasu.',
-      translation: 'Mam pieniądze.',
-    ),
-    LessonExample(
-      japanese: 'いぬを もっています。',
-      romaji: 'inuwo moteimasu.',
-      translation: 'Mam psa.',
-    ),
-    LessonExample(
-      japanese: 'パソコンを もっています。',
-      romaji: 'pasokonwo moteimasu.',
-      translation: 'Mam komputer.',
-    ),
-    LessonExample(
-      japanese: 'きょうだいを もっています。',
-      romaji: 'youdaiwo moteimasu.',
-      translation: 'Mam rodzeństwo.',
-    ),
-    LessonExample(
-      japanese: 'かさを もっています。',
-      romaji: 'kasawo moteimasu.',
-      translation: 'Mam przy sobie parasol.',
-    ),
-  ],
   'dawanieOtrzymywanie': [
     LessonExample(
       japanese: 'わたしは せんせいに コーヒーを あげました。',
@@ -3100,6 +3021,81 @@ const Map<String, List<LessonExample>> defaultExamples = {
       japanese: 'しょくどうで たべています。',
       romaji: 'shokudoude tabeteimasu.',
       translation: 'Je w stołówce.',
+    ),
+    LessonExample(
+      japanese: 'いま にほんごを べんきょうしています。',
+      romaji: 'ima nihongowo benyoushiteimasu.',
+      translation: 'Teraz uczę się japońskiego.',
+    ),
+    LessonExample(
+      japanese: 'いま、おちゃを のんでいます。',
+      romaji: 'imachawo nondeimasu.',
+      translation: 'Teraz piję herbatę.',
+    ),
+    LessonExample(
+      japanese: 'けっこん しています。',
+      romaji: 'kekon shiteimasu.',
+      translation: 'Jestem żonaty / zamężna.',
+    ),
+    LessonExample(
+      japanese: 'ならに すんでいます。',
+      romaji: 'narani sundeimasu.',
+      translation: 'Mieszkam w Narze.',
+    ),
+    LessonExample(
+      japanese: 'やまださんは ふとっていません。',
+      romaji: 'yamadasanha futoteimasen.',
+      translation: 'Yamada nie jest gruby.',
+    ),
+    LessonExample(
+      japanese: 'よしかわさんは Tシャツを きています。',
+      romaji: 'yoshikawasanhashatsuwo kiteimasu.',
+      translation: 'Yoshikawa jest ubrany w koszulkę.',
+    ),
+    LessonExample(
+      japanese: 'ペンを もっています。',
+      romaji: 'penwo moteimasu.',
+      translation: 'Mam długopis.',
+    ),
+    LessonExample(
+      japanese: 'くるまを もっています。',
+      romaji: 'kurumawo moteimasu.',
+      translation: 'Mam samochód.',
+    ),
+    LessonExample(
+      japanese: 'かばんを もっています。',
+      romaji: 'kabanwo moteimasu.',
+      translation: 'Mam torbę.',
+    ),
+    LessonExample(
+      japanese: 'スマホを もっています。',
+      romaji: 'sumahowo moteimasu.',
+      translation: 'Mam smartfona.',
+    ),
+    LessonExample(
+      japanese: 'おかねを もっています。',
+      romaji: 'okanewo moteimasu.',
+      translation: 'Mam pieniądze.',
+    ),
+    LessonExample(
+      japanese: 'いぬを もっています。',
+      romaji: 'inuwo moteimasu.',
+      translation: 'Mam psa.',
+    ),
+    LessonExample(
+      japanese: 'パソコンを もっています。',
+      romaji: 'pasokonwo moteimasu.',
+      translation: 'Mam komputer.',
+    ),
+    LessonExample(
+      japanese: 'きょうだいを もっています。',
+      romaji: 'youdaiwo moteimasu.',
+      translation: 'Mam rodzeństwo.',
+    ),
+    LessonExample(
+      japanese: 'かさを もっています。',
+      romaji: 'kasawo moteimasu.',
+      translation: 'Mam przy sobie parasol.',
     ),
   ],
 };

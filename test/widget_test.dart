@@ -241,6 +241,7 @@ void main() {
     await tester.pumpAndSettle();
 
     for (final label in [
+      'Burza',
       'Zdania',
       'Pytania',
       'Odgadnij ze słuchu',
@@ -259,6 +260,30 @@ void main() {
 
     expect(find.byIcon(Icons.home_rounded), findsOneWidget);
     expect(find.byIcon(Icons.person_rounded), findsOneWidget);
+  });
+
+  testWidgets('Burza reveals answer and moves to next question', (
+    WidgetTester tester,
+  ) async {
+    await _startApp(tester);
+    await tester.tap(find.text('Ćwiczenia'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Burza'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Burza'), findsOneWidget);
+    expect(find.text('Odkryj odpowiedź'), findsOneWidget);
+
+    await tester.tap(find.text('Odkryj odpowiedź'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Odkryj odpowiedź'), findsNothing);
+    expect(find.text('Odkrytych: 1'), findsOneWidget);
+
+    await tester.tap(find.text('Następne pytanie'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Odkryj odpowiedź'), findsOneWidget);
   });
 
   testWidgets('Nauka group search filters its tiles', (
@@ -1228,10 +1253,11 @@ void main() {
     await tester.tap(find.text('Forma て'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Mieć coś'));
+    await tester.tap(find.text('Opisywanie stanu'));
     await tester.pumpAndSettle();
 
-    expect(find.text('を もっています – mieć / posiadać'), findsOneWidget);
+    expect(find.text('Mieć coś / posiadać – を もっています'), findsOneWidget);
+    expect(find.text('Czynność ciągła / nawyk – ～ています'), findsOneWidget);
 
     await tester.tap(find.text('Przykłady'));
     await tester.pumpAndSettle();
@@ -1257,9 +1283,9 @@ void main() {
 
     expect(find.text('うえ'), findsOneWidget);
     expect(find.text('Formy określania pozycji'), findsOneWidget);
-    expect(find.text('punkt odniesienia'), findsNWidgets(3));
-    expect(find.text('が'), findsOneWidget);
-    expect(find.text('の'), findsNWidgets(4));
+    expect(find.text('punkt odniesienia'), findsNWidgets(4));
+    expect(find.text('が'), findsNWidgets(2));
+    expect(find.text('の'), findsNWidgets(5));
 
     await tester.tap(find.text('Przykłady'));
     await tester.pumpAndSettle();
@@ -1374,7 +1400,7 @@ void main() {
     expect(library.forLesson('naideKudasai').length, 6);
     expect(library.forLesson('teKara').length, 7);
     expect(library.forLesson('narimasu').length, 7);
-    expect(library.forLesson('opisywanie_stanu').length, 7);
+    expect(library.forLesson('opisywanie_stanu').length, 22);
     expect(library.forLesson('tatari').length, 10);
 
     expect(
@@ -1647,7 +1673,7 @@ void main() {
     await tester.tap(find.text('Przykłady'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('よしかわさんは'), findsOneWidget);
+    expect(find.textContaining('よしかわさんは'), findsWidgets);
     expect(find.text('Yamada nie ma założonej koszuli.'), findsOneWidget);
   });
 

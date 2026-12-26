@@ -30,19 +30,23 @@ class PositionScreen extends StatelessWidget {
       parts: [
         _PositionPart('Co', 'podmiot', Color(0xFF5C6BC0)),
         _PositionPart('が', null, Color(0xFF546E7A), romaji: 'ga'),
-        _PositionPart(
-          'odniesienie',
-          'punkt odniesienia',
-          Color(0xFFEF6C00),
-        ),
+        _PositionPart('odniesienie', 'punkt odniesienia', Color(0xFFEF6C00)),
         _PositionPart('の', null, Color(0xFF8E24AA), romaji: 'no'),
         _PositionPart('pozycja', 'słowo położenia', Color(0xFF00897B)),
         _PositionPart('に', null, Color(0xFF5C6BC0), romaji: 'ni'),
-        _PositionPart(
-          'あります／います',
-          'istnienie',
-          Color(0xFF2E7D32),
-        ),
+        _PositionPart('あります／います', 'istnienie', Color(0xFF2E7D32)),
+      ],
+    ),
+    _PositionPattern(
+      label: 'Pytanie o miejsce – (odniesienie) の pozycja に なに が あります',
+      parts: [
+        _PositionPart('odniesienie', 'punkt odniesienia', Color(0xFFEF6C00)),
+        _PositionPart('の', null, Color(0xFF8E24AA), romaji: 'no'),
+        _PositionPart('pozycja', 'słowo położenia', Color(0xFF00897B)),
+        _PositionPart('に', null, Color(0xFF5C6BC0), romaji: 'ni'),
+        _PositionPart('なに', 'co', Color(0xFF5C6BC0), romaji: 'nani'),
+        _PositionPart('が', null, Color(0xFF546E7A), romaji: 'ga'),
+        _PositionPart('あります', 'jest / znajduje się', Color(0xFF2E7D32)),
       ],
     ),
     _PositionPattern(
@@ -50,11 +54,7 @@ class PositionScreen extends StatelessWidget {
       parts: [
         _PositionPart('Co', 'podmiot', Color(0xFF5C6BC0)),
         _PositionPart('は', null, Color(0xFF546E7A), romaji: 'wa'),
-        _PositionPart(
-          'odniesienie',
-          'punkt odniesienia',
-          Color(0xFFEF6C00),
-        ),
+        _PositionPart('odniesienie', 'punkt odniesienia', Color(0xFFEF6C00)),
         _PositionPart('の', null, Color(0xFF8E24AA), romaji: 'no'),
         _PositionPart('pozycja', 'słowo położenia', Color(0xFF00897B)),
         _PositionPart('です', null, Color(0xFF2E7D32), romaji: 'desu'),
@@ -63,11 +63,7 @@ class PositionScreen extends StatelessWidget {
     _PositionPattern(
       label: 'Przydawka',
       parts: [
-        _PositionPart(
-          'punkt odniesienia',
-          null,
-          Color(0xFFEF6C00),
-        ),
+        _PositionPart('punkt odniesienia', null, Color(0xFFEF6C00)),
         _PositionPart('の', null, Color(0xFF8E24AA), romaji: 'no'),
         _PositionPart('pozycja', 'słowo położenia', Color(0xFF00897B)),
         _PositionPart('の', null, Color(0xFF8E24AA), romaji: 'no'),
@@ -137,9 +133,11 @@ class PositionScreen extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          for (var partIndex = 0;
-                              partIndex < _patterns[index].parts.length;
-                              partIndex++) ...[
+                          for (
+                            var partIndex = 0;
+                            partIndex < _patterns[index].parts.length;
+                            partIndex++
+                          ) ...[
                             if (partIndex > 0) const SizedBox(width: 6),
                             _chip(_patterns[index].parts[partIndex]),
                           ],
@@ -260,8 +258,7 @@ class PositionScreen extends StatelessWidget {
   }
 
   Widget _chip(_PositionPart part) {
-    final hasRomaji =
-        part.romaji != null && AppSettings.instance.showRomaji;
+    final hasRomaji = part.romaji != null && AppSettings.instance.showRomaji;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),

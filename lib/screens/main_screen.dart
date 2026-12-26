@@ -258,22 +258,10 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   Widget _searchGrid(List<MainCategory> categories) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = categoryGridColumns(constraints.maxWidth);
-        return GridView.count(
-          crossAxisCount: columns,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 16,
-          crossAxisSpacing: 16,
-          childAspectRatio: 1,
-          children: [
-            for (final category in categories)
-              MainCategoryTile(category: category),
-          ],
-        );
-      },
+    return CenteredCategoryGrid(
+      children: [
+        for (final category in categories) MainCategoryTile(category: category),
+      ],
     );
   }
 }
