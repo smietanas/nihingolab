@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 
-import 'components/kana_input_accessory.dart';
 import 'components/quick_forms_drawer.dart';
 import 'components/update_gate.dart';
 import 'navigation.dart';
@@ -55,10 +54,8 @@ class MyApp extends StatelessWidget {
           theme: AppTheme.light(),
           initialRoute: '/welcome',
           builder: (context, child) {
-            Widget content = KanaInputAccessory(
-              child: QuickFormsDrawer(
-                child: UpdateGate(child: child ?? const SizedBox.shrink()),
-              ),
+            Widget content = QuickFormsDrawer(
+              child: UpdateGate(child: child ?? const SizedBox.shrink()),
             );
 
             if (!kIsWeb) return content;
