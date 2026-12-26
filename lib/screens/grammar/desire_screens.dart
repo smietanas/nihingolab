@@ -9,13 +9,14 @@ class TaiScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const _DesireScreen(
-      title: 'Chęć zrobienia – ～たい',
+      title: 'Chęć robienia/posiadania',
       lessonId: 'tai',
       sections: [
         _Section(
-          title: '～たい / ～たくない',
+          title: 'Chęć robienia czegoś – ～たい / ～たくない',
           color: Color(0xFF5C6BC0),
-          description: 'Czasownik w temacie + たいです (chcę) / '
+          description:
+              'Czasownik w temacie + たいです (chcę) / '
               'たくないです (nie chcę).',
           patterns: [
             _Pattern([
@@ -31,14 +32,21 @@ class TaiScreen extends StatelessWidget {
           ],
         ),
         _Section(
-          title: 'Kiedy? – とき',
+          title: 'Chęć posiadania czegoś – ～が ほしいです',
           color: Color(0xFF00897B),
-          description: 'Chęć można połączyć z „kiedy…” – najpierw とき, '
-              'potem たいです.',
+          description:
+              'Rzeczownik + が + ほしいです (chcę mieć) / '
+              'ほしくないです (nie chcę mieć).',
           patterns: [
             _Pattern([
-              _Part('〜とき、', 'kiedy…', Color(0xFF5C6BC0)),
-              _Part('〜たいです', 'chcę', Color(0xFF00897B)),
+              _Part('rzeczownik', null, Color(0xFF5C6BC0)),
+              _Part('が', null, Color(0xFF546E7A)),
+              _Part('ほしいです', 'chcę', Color(0xFF00897B)),
+            ]),
+            _Pattern([
+              _Part('rzeczownik', null, Color(0xFF5C6BC0)),
+              _Part('が', null, Color(0xFF546E7A)),
+              _Part('ほしくないです', 'nie chcę', Color(0xFFEF6C00)),
             ]),
           ],
         ),
@@ -59,7 +67,8 @@ class HoshiScreen extends StatelessWidget {
         _Section(
           title: '～が ほしいです',
           color: Color(0xFF00897B),
-          description: 'Rzeczownik + が + ほしいです (chcę mieć) / '
+          description:
+              'Rzeczownik + が + ほしいです (chcę mieć) / '
               'ほしくないです (nie chcę mieć).',
           patterns: [
             _Pattern([
@@ -85,19 +94,34 @@ class MashouScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const _DesireScreen(
-      title: 'Zachęta – ～ましょう',
+      title: 'Zachęta/propozycja',
       lessonId: 'mashou',
       sections: [
         _Section(
           title: '～ましょう – chodźmy!',
           color: Color(0xFFEF6C00),
-          description: 'Zamiast ます dodajemy ましょう. Wyraża zachętę '
+          description:
+              'Zamiast ます dodajemy ましょう. Wyraża zachętę '
               'lub wspólną propozycję.',
           patterns: [
             _Pattern([
               _Part('czasownik', 'forma ます', Color(0xFF5C6BC0)),
               _Part('→', null, Color(0xFF546E7A)),
               _Part('ましょう', 'chodźmy', Color(0xFFEF6C00)),
+            ]),
+          ],
+        ),
+        _Section(
+          title: '～ませんか – może…?',
+          color: Color(0xFF8E24AA),
+          description:
+              'Przeczenie czasownika + か. Służy do propozycji '
+              'lub zaproszenia.',
+          patterns: [
+            _Pattern([
+              _Part('czasownik', 'przeczenie', Color(0xFF5C6BC0)),
+              _Part('+', null, Color(0xFF546E7A)),
+              _Part('か', 'pytanie / propozycja', Color(0xFF8E24AA)),
             ]),
           ],
         ),
@@ -118,7 +142,8 @@ class MasenkaScreen extends StatelessWidget {
         _Section(
           title: '～ませんか – może…?',
           color: Color(0xFF8E24AA),
-          description: 'Przeczenie czasownika + か. Służy do propozycji '
+          description:
+              'Przeczenie czasownika + か. Służy do propozycji '
               'lub zaproszenia.',
           patterns: [
             _Pattern([

@@ -48,6 +48,41 @@ class NominalizationScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             _card(
+              title: 'Definicja',
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Nominalizacja (こと・の) – to zamiana czasownika lub '
+                    'całego zdania w rzeczownik. Dzięki temu możemy mówić '
+                    'o czynności jako o rzeczy, zjawisku lub fakcie.',
+                    style: TextStyle(color: _text, fontSize: 13.5, height: 1.5),
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                    'こと – nominalizuje czynność lub fakt, często w znaczeniu '
+                    'ogólnym, abstrakcyjnym.',
+                    style: TextStyle(
+                      color: Color(0xFF5C6BC0),
+                      fontSize: 13.5,
+                      height: 1.5,
+                    ),
+                  ),
+                  SizedBox(height: 6),
+                  Text(
+                    'の – również zamienia czynność w rzeczownik, ale częściej '
+                    'odnosi się do czegoś konkretnego, co obserwujemy '
+                    'lub czego doświadczamy.',
+                    style: TextStyle(
+                      color: Color(0xFF00897B),
+                      fontSize: 13.5,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _card(
               title: 'Konstrukcja',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -92,25 +127,39 @@ class NominalizationScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: const [
-                  _Rule(
-                    '〜こと',
-                    [
-                      'tylko z czasownikami',
-                      'na końcu zdania można',
-                      '〜ことが できる / 〜ことが すきです',
-                      'w środku zdania mało naturalne',
-                    ],
-                    Color(0xFF5C6BC0),
-                  ),
+                  _Rule('〜こと', [
+                    'tylko z czasownikami',
+                    'na końcu zdania można',
+                    '〜ことが できる / 〜ことが すきです',
+                    'w środku zdania mało naturalne',
+                  ], Color(0xFF5C6BC0)),
                   SizedBox(height: 10),
-                  _Rule(
-                    '〜の',
-                    [
-                      'można z przymiotnikami i czasownikami',
-                      'zawsze jako łącznik w zdaniu',
-                      'np. すき, きらい, じょうず, にがて',
-                    ],
-                    Color(0xFF00897B),
+                  _Rule('〜の', [
+                    'można z przymiotnikami i czasownikami',
+                    'zawsze jako łącznik w zdaniu',
+                    'np. すき, きらい, じょうず, にがて',
+                  ], Color(0xFF00897B)),
+                ],
+              ),
+            ),
+            _card(
+              title: 'Więcej przykładów z こと',
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _Example(
+                    'にほんごを べんきょうすることが すきです。',
+                    'Lubię uczyć się japońskiego.',
+                  ),
+                  _Example('えいがを みることが すきです。', 'Lubię oglądać filmy.'),
+                  _Example('ここで はたらくことが できます。', 'Można tu pracować.'),
+                  _Example(
+                    'やくそくを わすれることは よくないです。',
+                    'Zapominanie o obietnicach jest złe.',
+                  ),
+                  _Example(
+                    'くるまを うんてんすることが じょうずです。',
+                    'Dobrze umiem prowadzić samochód.',
                   ),
                 ],
               ),
@@ -159,9 +208,7 @@ class NominalizationScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
-        color: shaded
-            ? _accent.withValues(alpha: 0.04)
-            : Colors.transparent,
+        color: shaded ? _accent.withValues(alpha: 0.04) : Colors.transparent,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -276,12 +323,44 @@ class _Rule extends StatelessWidget {
           for (final line in lines)
             Text(
               '• $line',
-              style: const TextStyle(
-                color: _text,
-                fontSize: 13,
-                height: 1.5,
-              ),
+              style: const TextStyle(color: _text, fontSize: 13, height: 1.5),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Example extends StatelessWidget {
+  const _Example(this.japanese, this.polish);
+
+  final String japanese;
+  final String polish;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            japanese,
+            style: const TextStyle(
+              color: Color(0xFF5C6BC0),
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              height: 1.4,
+            ),
+          ),
+          Text(
+            polish,
+            style: const TextStyle(
+              color: Color(0xFF5C4632),
+              fontSize: 12.5,
+              height: 1.4,
+            ),
+          ),
         ],
       ),
     );

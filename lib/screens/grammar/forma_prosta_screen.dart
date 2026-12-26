@@ -415,6 +415,33 @@ class _FormaProstaBody extends StatelessWidget {
                             'To ciasto jest pyszne!',
                             _purple,
                           ),
+                          _divider(_purple),
+                          _groupLabel('～ね i ～よ', _accent),
+                          _paragraph(
+                            '～ね – wyrażamy opinię, z którą zakładamy, '
+                            'że rozmówca może się zgodzić. Szukamy '
+                            'potwierdzenia lub wspólnego odczucia.',
+                          ),
+                          _example(
+                            'このケーキは おいしいね。',
+                            'To ciasto jest pyszne, prawda?',
+                            _purple,
+                          ),
+                          _paragraph(
+                            '～よ – przekazujemy rozmówcy informację, '
+                            'podkreślamy ją lub chcemy, żeby ją zauważył.',
+                          ),
+                          _example(
+                            'このケーキは おいしいよ。',
+                            'To ciasto jest pyszne! '
+                                '(Mówię ci / powinieneś spróbować).',
+                            _purple,
+                          ),
+                          _paragraph(
+                            'Najprościej zapamiętać: ね – „prawda?”, '
+                            '„co nie?”, „zgadzasz się?”; よ – „mówię ci”, '
+                            '„wiedz, że…”, „uwierz mi”.',
+                          ),
                           _divider(_green),
                           _groupLabel('な-przymiotniki – です → だ', _orange),
                           _paragraph(

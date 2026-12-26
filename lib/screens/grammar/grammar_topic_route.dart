@@ -54,18 +54,14 @@ Widget buildGrammarTopicScreen(GrammarTopic topic) {
       return const KataScreen();
     case 'Łączenie przymiotników – ～くて、～で':
       return const KuteScreen();
-    case 'Stopniowanie – いちばん':
+    case 'Najbardziej – いちばん':
       return const IchibanScreen();
     case 'Porównywanie より・ほうが':
       return const YoriScreen();
-    case 'Chęć zrobienia – ～たい':
+    case 'Chęć robienia/posiadania':
       return const TaiScreen();
-    case 'Chęć posiadania – ほしい':
-      return const HoshiScreen();
-    case 'Zachęta – ～ましょう':
+    case 'Zachęta/propozycja':
       return const MashouScreen();
-    case 'Propozycja – ～ませんか':
-      return const MasenkaScreen();
     case 'Od… do… – から / まで':
       return const KaraMadeScreen();
     case 'Położenie względem czegoś':
@@ -96,21 +92,13 @@ Widget buildGrammarTopicScreen(GrammarTopic topic) {
 
   final description = topic.description;
   if (description != null) {
-    return InfoScreen(
-      title: label,
-      body: description,
-      menuIndex: 0,
-    );
+    return InfoScreen(title: label, body: description, menuIndex: 0);
   }
 
   final lessonId = grammarPlaceholderId(label);
   if (lessonId != null) {
     return TopicLessonScreen(
-      topic: LessonInfo(
-        id: lessonId,
-        title: label,
-        icon: topic.icon,
-      ),
+      topic: LessonInfo(id: lessonId, title: label, icon: topic.icon),
     );
   }
 

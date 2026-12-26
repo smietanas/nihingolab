@@ -42,12 +42,36 @@ class DoswiadczenieScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Mam takie doświadczenie, że kiedyś… robiłem.',
+                  'Używamy, aby opowiedzieć o doświadczeniach '
+                  'z przeszłości.',
                   style: TextStyle(
                     color: _text.withValues(alpha: 0.8),
                     fontSize: 13.5,
                     height: 1.4,
                   ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'た to czasownik w formie prostej – dlatego w tej '
+                  'konstrukcji używamy formy prostej zakończonej na た.',
+                  style: TextStyle(
+                    color: _text.withValues(alpha: 0.65),
+                    fontSize: 12,
+                    fontStyle: FontStyle.italic,
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: const [
+                    _Chip('czasownik', 'forma prosta (た)', Color(0xFF5C6BC0)),
+                    _Chip('', 'こと', Color(0xFF00897B)),
+                    _Chip('', 'が', Color(0xFF546E7A)),
+                    _Chip('', 'あります', Color(0xFFEF6C00)),
+                  ],
                 ),
                 const SizedBox(height: 14),
                 _conjugationRow('たべる', 'たべた'),
@@ -112,5 +136,46 @@ class DoswiadczenieScreen extends StatelessWidget {
       ),
     );
   }
+}
 
+class _Chip extends StatelessWidget {
+  const _Chip(this.top, this.bottom, this.color);
+
+  final String top;
+  final String bottom;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (top.isNotEmpty)
+            Text(
+              top,
+              style: TextStyle(
+                color: color,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          Text(
+            bottom,
+            style: TextStyle(
+              color: color,
+              fontSize: top.isEmpty ? 13 : 10.5,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

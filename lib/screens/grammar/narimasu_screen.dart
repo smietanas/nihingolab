@@ -37,6 +37,16 @@ class NarimasuScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
+                    'Konstrukcja opisuje zmianę stanu, cechy lub sytuacji '
+                    '– informuje, że coś staje się jakieś.',
+                    style: TextStyle(
+                      color: _text.withValues(alpha: 0.8),
+                      fontSize: 13.5,
+                      height: 1.45,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
                     'stawać się…, robić się…',
                     style: TextStyle(
                       color: _text.withValues(alpha: 0.8),
@@ -85,9 +95,9 @@ class NarimasuScreen extends StatelessWidget {
                 title: 'rzeczowniki',
                 color: _green,
                 parts: [
-                  _Part('25歳', _accent),
+                  _Part('にじゅうごさい', _accent),
                   _Part(' + に なります ', _text),
-                  _Part('25歳に なります', _green),
+                  _Part('にじゅうごさいに なります', _green),
                 ],
                 note: 'staje się 25-latkiem',
               ),
@@ -151,10 +161,7 @@ class NarimasuScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           note,
-          style: TextStyle(
-            color: _text.withValues(alpha: 0.8),
-            fontSize: 13,
-          ),
+          style: TextStyle(color: _text.withValues(alpha: 0.8), fontSize: 13),
         ),
       ],
     );

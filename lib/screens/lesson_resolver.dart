@@ -79,7 +79,8 @@ Widget? lessonScreenForId(String id) {
     case 'nakereba':
       return const NakerebaScreen();
     case 'nakutemo':
-      return const NakutemoScreen();    case 'teKara':
+      return const NakutemoScreen();
+    case 'teKara':
       return const TeKaraScreen();
     case 'teRenyuu':
       return const TeRenyuuScreen();
@@ -92,7 +93,8 @@ Widget? lessonScreenForId(String id) {
     case 'teKudasai':
       return const TeKudasaiScreen();
     case 'naideKudasai':
-      return const NaideKudasaiScreen();    case 'maeni':
+      return const NaideKudasaiScreen();
+    case 'maeni':
       return const MaeNiScreen();
     case 'toki':
       return const TokiScreen();
@@ -132,11 +134,7 @@ Widget? lessonScreenForId(String id) {
     if (topic.id != id) {
       continue;
     }
-    final info = LessonInfo(
-      id: topic.id,
-      title: topic.label,
-      icon: topic.icon,
-    );
+    final info = LessonInfo(id: topic.id, title: topic.label, icon: topic.icon);
     final numberLesson = numberLessonFor(topic.label);
     return numberLesson == null
         ? TopicLessonScreen(topic: info)
@@ -169,7 +167,8 @@ Widget? _grammarTopicScreen(GrammarTopic topic) {
     case 'Musieć – ～なければなりません':
       return const NakerebaScreen();
     case 'Nie trzeba – ～なくてもいいです':
-      return const NakutemoScreen();    case 'Zaraz po – ～てから':
+      return const NakutemoScreen();
+    case 'Zaraz po – ～てから':
       return const TeKaraScreen();
     case 'Forma て – łączenie czynności':
       return const TeRenyuuScreen();
@@ -182,7 +181,8 @@ Widget? _grammarTopicScreen(GrammarTopic topic) {
     case 'Prośba „nie rób” – ～ないでください':
       return const NaideKudasaiScreen();
     case 'Prośba – ～てください':
-      return const TeKudasaiScreen();    case '～まえに – przed':
+      return const TeKudasaiScreen();
+    case '～まえに – przed':
       return const MaeNiScreen();
     case '～とき – kiedy':
       return const TokiScreen();
@@ -190,18 +190,14 @@ Widget? _grammarTopicScreen(GrammarTopic topic) {
       return const KataScreen();
     case 'Łączenie przymiotników – ～くて、～で':
       return const KuteScreen();
-    case 'Stopniowanie – いちばん':
+    case 'Najbardziej – いちばん':
       return const IchibanScreen();
     case 'Porównywanie より・ほうが':
       return const YoriScreen();
-    case 'Chęć zrobienia – ～たい':
+    case 'Chęć robienia/posiadania':
       return const TaiScreen();
-    case 'Chęć posiadania – ほしい':
-      return const HoshiScreen();
-    case 'Zachęta – ～ましょう':
+    case 'Zachęta/propozycja':
       return const MashouScreen();
-    case 'Propozycja – ～ませんか':
-      return const MasenkaScreen();
     case 'Od… do… – から / まで':
       return const KaraMadeScreen();
     case 'Położenie względem czegoś':
@@ -236,10 +232,6 @@ Widget? _grammarTopicScreen(GrammarTopic topic) {
   }
 
   return TopicLessonScreen(
-    topic: LessonInfo(
-      id: lessonId,
-      title: topic.label,
-      icon: topic.icon,
-    ),
+    topic: LessonInfo(id: lessonId, title: topic.label, icon: topic.icon),
   );
 }

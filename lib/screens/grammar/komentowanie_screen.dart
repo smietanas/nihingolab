@@ -32,6 +32,16 @@ class KomentowanieScreen extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
+            const SizedBox(height: 6),
+            const Text(
+              'Konstrukcja służąca do opisywania cechy, wyglądu lub '
+              'właściwości osoby albo rzeczy.',
+              style: TextStyle(
+                color: Color(0xFF5C4632),
+                fontSize: 13,
+                height: 1.45,
+              ),
+            ),
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(18),
@@ -65,10 +75,7 @@ class KomentowanieScreen extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _block(
-                          'Rzeczownik główny\n(temat zdania)',
-                          _mainNoun,
-                        ),
+                        _block('Rzeczownik główny\n(temat zdania)', _mainNoun),
                         const SizedBox(width: 6),
                         _particleChip('は'),
                         const SizedBox(width: 6),
@@ -129,5 +136,4 @@ class KomentowanieScreen extends StatelessWidget {
       ),
     );
   }
-
 }

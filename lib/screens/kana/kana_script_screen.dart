@@ -4,8 +4,6 @@ import '../../components/bottom_menu.dart';
 import '../../components/square_category_tile.dart';
 import '../../data/kana.dart';
 import 'kana_chart_screen.dart';
-import 'kana_mic_exercise_screen.dart';
-import 'kana_text_exercise_screen.dart';
 
 class KanaScriptScreen extends StatelessWidget {
   const KanaScriptScreen({
@@ -79,34 +77,8 @@ class KanaScriptScreen extends StatelessWidget {
                         icon: Icons.grid_view_rounded,
                         onPressed: () => Navigator.of(context).push(
                           MaterialPageRoute(
-                            builder: (_) => KanaChartScreen(
-                              title: title,
-                              groups: groups,
-                            ),
-                          ),
-                        ),
-                      ),
-                      SquareCategoryTile(
-                        label: 'Ćwiczenie tekst',
-                        icon: Icons.keyboard_rounded,
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => KanaTextExerciseScreen(
-                              title: title,
-                              groups: groups,
-                            ),
-                          ),
-                        ),
-                      ),
-                      SquareCategoryTile(
-                        label: 'Ćwiczenie mikrofon',
-                        icon: Icons.mic_rounded,
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => KanaMicExerciseScreen(
-                              title: title,
-                              groups: groups,
-                            ),
+                            builder: (_) =>
+                                KanaChartScreen(title: title, groups: groups),
                           ),
                         ),
                       ),

@@ -12,6 +12,11 @@ class KuteScreen extends StatelessWidget {
     return const _ComparisonScreen(
       title: 'Łączenie przymiotników – ～くて、～で',
       lessonId: 'kute',
+      description:
+          'Jeżeli chcemy użyć więcej niż jednego przymiotnika, '
+          'np. coś opisujemy, możemy połączyć przymiotniki. '
+          'W zależności od kolejności przymiotniki い oraz な '
+          'łązymy w taki sposób:',
       sections: [
         _Section(
           title: 'い → くて',
@@ -49,13 +54,17 @@ class IchibanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const _ComparisonScreen(
-      title: 'Stopniowanie – いちばん',
+      title: 'Najbardziej – いちばん',
       lessonId: 'ichiban',
+      description:
+          'Używamy, jeżeli chcemy powiedzieć „Najbardziej”. '
+          'Zazwyczaj łączymy z (のなか)で.',
       sections: [
         _Section(
           title: 'いちばん / (のなか)で',
           color: Color(0xFF8E24AA),
-          description: 'いちばん to „najbardziej / numer 1”. '
+          description:
+              'いちばん to „najbardziej / numer 1”. '
               '(のなか)で oznacza „spośród”. Często zapisuje się '
               'skrótowo tylko で.',
           patterns: [
@@ -71,6 +80,41 @@ class IchibanScreen extends StatelessWidget {
                 'najbardziej',
                 Color(0xFF8E24AA),
                 romaji: 'ichiban',
+              ),
+            ]),
+          ],
+        ),
+        _Section(
+          title: 'Więcej przykładów',
+          color: Color(0xFF00897B),
+          description: 'いちばん z różnymi przymiotnikami i rzeczownikami.',
+          patterns: [
+            _Pattern([
+              _Part(
+                'にほんごが いちばん すきです。',
+                'Japoński jest moim ulubionym językiem.',
+                Color(0xFF00897B),
+              ),
+            ]),
+            _Pattern([
+              _Part(
+                'この ケーキが いちばん おいしいです。',
+                'To ciasto jest najpyszniejsze.',
+                Color(0xFF00897B),
+              ),
+            ]),
+            _Pattern([
+              _Part(
+                'ともだちの なかで いちばん やさしいです。',
+                'Wśród przyjaciół jest najżyczliwszy.',
+                Color(0xFF00897B),
+              ),
+            ]),
+            _Pattern([
+              _Part(
+                'いちばん たかい やまは ふじさんです。',
+                'Najwyższą górą jest Fuji.',
+                Color(0xFF00897B),
               ),
             ]),
           ],
@@ -92,7 +136,8 @@ class YoriScreen extends StatelessWidget {
         _Section(
           title: 'より – niż',
           color: Color(0xFF00897B),
-          description: 'Rzeczownik 1 jest bardziej jakiś tam niż '
+          description:
+              'Rzeczownik 1 jest bardziej jakiś tam niż '
               'Rzeczownik 2.',
           patterns: [
             _Pattern([
@@ -108,18 +153,14 @@ class YoriScreen extends StatelessWidget {
         _Section(
           title: 'のほうが – bardziej / raczej',
           color: Color(0xFFEF6C00),
-          description: 'Samodzielna forma porównania. Używamy jej zwykle '
+          description:
+              'Samodzielna forma porównania. Używamy jej zwykle '
               'wtedy, gdy temat jest już znany i rozmówcy o nim '
               'rozmawiali.',
           patterns: [
             _Pattern([
               _Part('rzeczownik 1', 'podmiot', Color(0xFF5C6BC0)),
-              _Part(
-                'のほうが',
-                'bardziej',
-                Color(0xFFEF6C00),
-                romaji: 'no houga',
-              ),
+              _Part('のほうが', 'bardziej', Color(0xFFEF6C00), romaji: 'no houga'),
               _Part('przymiotnik', null, Color(0xFF00897B)),
               _Part('です', null, Color(0xFF546E7A)),
             ]),
@@ -128,7 +169,8 @@ class YoriScreen extends StatelessWidget {
         _Section(
           title: 'より + のほうが – mocne podkreślenie',
           color: Color(0xFF8E24AA),
-          description: 'Aby podkreślić porównanie, można w jednym zdaniu '
+          description:
+              'Aby podkreślić porównanie, można w jednym zdaniu '
               'użyć jednocześnie より i ほうが.',
           patterns: [
             _Pattern([
@@ -152,12 +194,7 @@ class YoriScreen extends StatelessWidget {
                 Color(0xFF5C6BC0),
                 romaji: 'X to X to',
               ),
-              _Part(
-                'どちらが',
-                'które',
-                Color(0xFF8E24AA),
-                romaji: 'dochira ga',
-              ),
+              _Part('どちらが', 'które', Color(0xFF8E24AA), romaji: 'dochira ga'),
               _Part('przymiotnik', null, Color(0xFF00897B)),
               _Part('ですか', null, Color(0xFF546E7A), romaji: 'desu ka'),
             ]),
@@ -173,11 +210,13 @@ class _ComparisonScreen extends StatelessWidget {
     required this.title,
     required this.lessonId,
     required this.sections,
+    this.description,
   });
 
   final String title;
   final String lessonId;
   final List<_Section> sections;
+  final String? description;
 
   static const Color _accent = Color(0xFF8C5A2B);
   static const Color _text = Color(0xFF5C4632);
@@ -209,6 +248,17 @@ class _ComparisonScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
+            if (description != null) ...[
+              Text(
+                description!,
+                style: const TextStyle(
+                  color: _text,
+                  fontSize: 13.5,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
             for (final section in sections) ...[
               _card(section),
               const SizedBox(height: 14),

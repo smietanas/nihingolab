@@ -27,7 +27,8 @@ class MaeNiScreen extends StatelessWidget {
         _Section(
           title: 'Czasownik + まえに',
           color: Color(0xFFEF6C00),
-          description: 'Czasownik w formie słownikowej + まえに, '
+          description:
+              'Czasownik w formie słownikowej + まえに, '
               'czyli „zanim coś zrobimy”.',
           patterns: [
             _Pattern([
@@ -49,11 +50,15 @@ class TokiScreen extends StatelessWidget {
     return const _TimeScreen(
       title: '～とき – kiedy',
       lessonId: 'toki',
+      description:
+          'Używamy do określania momentu lub okresu, '
+          'w którym coś się dzieje, działo lub wydarzy.',
       sections: [
         _Section(
           title: 'N の とき / czasownik + とき',
           color: Color(0xFF00897B),
-          description: '〜とき oznacza „kiedy…”. Z rzeczownikiem '
+          description:
+              '〜とき oznacza „kiedy…”. Z rzeczownikiem '
               'używamy の: こどものとき (kiedy byłem dzieckiem).',
           patterns: [
             _Pattern([
@@ -80,7 +85,8 @@ class KataScreen extends StatelessWidget {
         _Section(
           title: '〜かた – sposób robienia',
           color: Color(0xFF8E24AA),
-          description: 'Bierzemy czasownik w formie ます i odcinamy ます. '
+          description:
+              'Bierzemy czasownik w formie ます i odcinamy ます. '
               'Obiekt + の + czasownik + かた.',
           patterns: [
             _Pattern([
@@ -105,11 +111,13 @@ class _TimeScreen extends StatelessWidget {
     required this.title,
     required this.lessonId,
     required this.sections,
+    this.description,
   });
 
   final String title;
   final String lessonId;
   final List<_Section> sections;
+  final String? description;
 
   static const Color _accent = Color(0xFF8C5A2B);
   static const Color _text = Color(0xFF5C4632);
@@ -141,6 +149,17 @@ class _TimeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
+            if (description != null) ...[
+              Text(
+                description!,
+                style: const TextStyle(
+                  color: _text,
+                  fontSize: 13.5,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
             for (final section in sections) ...[
               _card(section),
               const SizedBox(height: 14),

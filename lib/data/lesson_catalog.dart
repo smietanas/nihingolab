@@ -5,11 +5,7 @@ import 'grammar_sections.dart';
 import 'number_topics.dart';
 
 class LessonInfo {
-  const LessonInfo({
-    required this.id,
-    required this.title,
-    required this.icon,
-  });
+  const LessonInfo({required this.id, required this.title, required this.icon});
 
   final String id;
   final String title;
@@ -48,11 +44,7 @@ const List<LessonInfo> _coreLessons = [
     title: 'Komentowanie',
     icon: Icons.visibility_rounded,
   ),
-  LessonInfo(
-    id: 'imasuArimasu',
-    title: 'います / あります',
-    icon: Icons.pets_rounded,
-  ),
+  LessonInfo(id: 'imasuArimasu', title: 'います / あります', icon: Icons.pets_rounded),
   LessonInfo(
     id: 'nai',
     title: 'Forma przecząca – ～ない',
@@ -67,7 +59,8 @@ const List<LessonInfo> _coreLessons = [
     id: 'nakutemo',
     title: 'Nie trzeba – ～なくてもいいです',
     icon: Icons.free_cancellation_rounded,
-  ),  LessonInfo(
+  ),
+  LessonInfo(
     id: 'teKara',
     title: 'Zaraz po – ～てから',
     icon: Icons.arrow_forward_rounded,
@@ -101,28 +94,22 @@ const List<LessonInfo> _coreLessons = [
     id: 'naideKudasai',
     title: 'Prośba „nie rób” – ～ないでください',
     icon: Icons.do_not_disturb_rounded,
-  ),  LessonInfo(
-    id: 'maeni',
-    title: '～まえに – przed',
-    icon: Icons.history_rounded,
   ),
-  LessonInfo(
-    id: 'toki',
-    title: '～とき – kiedy',
-    icon: Icons.access_time_rounded,
-  ),
+  LessonInfo(id: 'maeni', title: '～まえに – przed', icon: Icons.history_rounded),
+  LessonInfo(id: 'toki', title: '～とき – kiedy', icon: Icons.access_time_rounded),
   LessonInfo(
     id: 'kata',
     title: 'Sposób robienia – ～かた',
     icon: Icons.build_rounded,
-  ),  LessonInfo(
+  ),
+  LessonInfo(
     id: 'kute',
     title: 'Łączenie przymiotników – ～くて、～で',
     icon: Icons.merge_rounded,
   ),
   LessonInfo(
     id: 'ichiban',
-    title: 'Stopniowanie – いちばん',
+    title: 'Najbardziej – いちばん',
     icon: Icons.emoji_events_rounded,
   ),
   LessonInfo(
@@ -227,12 +214,10 @@ const Set<String> _dedicatedGrammarTitles = {
   '～とき – kiedy',
   'Sposób robienia – ～かた',
   'Łączenie przymiotników – ～くて、～で',
-  'Stopniowanie – いちばん',
+  'Najbardziej – いちばん',
   'Porównywanie より・ほうが',
-  'Chęć zrobienia – ～たい',
-  'Chęć posiadania – ほしい',
-  'Zachęta – ～ましょう',
-  'Propozycja – ～ませんか',
+  'Chęć robienia/posiadania',
+  'Zachęta/propozycja',
   'Od… do… – から / まで',
   'Położenie względem czegoś',
   'Mieć coś – をもっています',
@@ -278,11 +263,7 @@ List<LessonInfo> allLessons() {
         continue;
       }
       lessons.add(
-        LessonInfo(
-          id: 'g_$current',
-          title: topic.label,
-          icon: topic.icon,
-        ),
+        LessonInfo(id: 'g_$current', title: topic.label, icon: topic.icon),
       );
     }
   }
@@ -292,16 +273,12 @@ List<LessonInfo> allLessons() {
     if (_coreGeneralTitles.contains(topic.label)) {
       continue;
     }
-    lessons.add(
-      LessonInfo(id: topic.id, title: topic.label, icon: topic.icon),
-    );
+    lessons.add(LessonInfo(id: topic.id, title: topic.label, icon: topic.icon));
   }
 
   for (var index = 0; index < numberTopics.length; index++) {
     final topic = numberTopics[index];
-    lessons.add(
-      LessonInfo(id: topic.id, title: topic.label, icon: topic.icon),
-    );
+    lessons.add(LessonInfo(id: topic.id, title: topic.label, icon: topic.icon));
   }
 
   _cachedLessons = List.unmodifiable(lessons);
@@ -360,7 +337,8 @@ String? grammarTopicLessonId(String label) {
     case 'Musieć – ～なければなりません':
       return 'nakereba';
     case 'Nie trzeba – ～なくてもいいです':
-      return 'nakutemo';    case 'Zaraz po – ～てから':
+      return 'nakutemo';
+    case 'Zaraz po – ～てから':
       return 'teKara';
     case 'Forma て – łączenie czynności':
       return 'teRenyuu';
@@ -373,7 +351,8 @@ String? grammarTopicLessonId(String label) {
     case 'Prośba „nie rób” – ～ないでください':
       return 'naideKudasai';
     case 'Prośba – ～てください':
-      return 'teKudasai';    case '～まえに – przed':
+      return 'teKudasai';
+    case '～まえに – przed':
       return 'maeni';
     case '～とき – kiedy':
       return 'toki';
@@ -381,17 +360,14 @@ String? grammarTopicLessonId(String label) {
       return 'kata';
     case 'Porównywanie より・ほうが':
       return 'yori';
-    case 'Chęć zrobienia – ～たい':
+    case 'Chęć robienia/posiadania':
       return 'tai';
-    case 'Chęć posiadania – ほしい':
-      return 'hoshi';
-    case 'Zachęta – ～ましょう':
+    case 'Zachęta/propozycja':
       return 'mashou';
-    case 'Propozycja – ～ませんか':
-      return 'masenka';
   }
   return grammarPlaceholderId(normalized);
 }
+
 String? grammarPlaceholderId(String label) {
   var grammarIndex = 0;
   for (final section in grammarSections) {

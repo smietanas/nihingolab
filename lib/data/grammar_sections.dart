@@ -42,10 +42,7 @@ const List<GrammarSection> grammarSections = [
         label: 'Położenie względem czegoś',
         icon: Icons.place_rounded,
       ),
-      GrammarTopic(
-        label: 'Od… do… – から / まで',
-        icon: Icons.swap_horiz_rounded,
-      ),
+      GrammarTopic(label: 'Od… do… – から / まで', icon: Icons.swap_horiz_rounded),
     ],
   ),
   GrammarSection(
@@ -53,21 +50,10 @@ const List<GrammarSection> grammarSections = [
     icon: Icons.favorite_rounded,
     topics: [
       GrammarTopic(
-        label: 'Chęć zrobienia\n～たい',
+        label: 'Chęć robienia/posiadania',
         icon: Icons.favorite_border_rounded,
       ),
-      GrammarTopic(
-        label: 'Chęć posiadania\nほしい',
-        icon: Icons.shopping_bag_rounded,
-      ),
-      GrammarTopic(
-        label: 'Zachęta\n～ましょう',
-        icon: Icons.groups_rounded,
-      ),
-      GrammarTopic(
-        label: 'Propozycja\n～ませんか',
-        icon: Icons.mail_outline_rounded,
-      ),
+      GrammarTopic(label: 'Zachęta/propozycja', icon: Icons.groups_rounded),
     ],
   ),
   GrammarSection(
@@ -83,7 +69,7 @@ const List<GrammarSection> grammarSections = [
         icon: Icons.visibility_rounded,
       ),
       GrammarTopic(
-        label: 'Stopniowanie – いちばん',
+        label: 'Najbardziej – いちばん',
         icon: Icons.emoji_events_rounded,
       ),
       GrammarTopic(
@@ -102,7 +88,8 @@ const List<GrammarSection> grammarSections = [
             'ひまな → ひまな + に なります → ひまに なります '
             '(robi się więcej wolnego czasu)\n\n'
             'rzeczowniki:\n'
-            '25歳 → 25歳 + に なります → 25歳に なります '
+            'にじゅうごさい → にじゅうごさい + に なります → '
+            'にじゅうごさいに なります '
             '(staje się 25-latkiem)\n\n'
             'Przykłady:\n'
             '１）くらくなりました。\n'
@@ -138,14 +125,8 @@ const List<GrammarSection> grammarSections = [
     title: 'Forma prosta',
     icon: Icons.rule_rounded,
     topics: [
-      GrammarTopic(
-        label: 'Czasowniki',
-        icon: Icons.directions_run_rounded,
-      ),
-      GrammarTopic(
-        label: 'Przymiotniki',
-        icon: Icons.palette_rounded,
-      ),
+      GrammarTopic(label: 'Czasowniki', icon: Icons.directions_run_rounded),
+      GrammarTopic(label: 'Przymiotniki', icon: Icons.palette_rounded),
     ],
   ),
   GrammarSection(
@@ -183,10 +164,7 @@ const List<GrammarSection> grammarSections = [
         label: 'Czynność ciągła – ～ています',
         icon: Icons.autorenew_rounded,
       ),
-      GrammarTopic(
-        label: 'Opisywanie stanu',
-        icon: Icons.visibility_rounded,
-      ),
+      GrammarTopic(label: 'Opisywanie stanu', icon: Icons.visibility_rounded),
       GrammarTopic(
         label: 'Mieć coś – をもっています',
         icon: Icons.inventory_2_rounded,
@@ -195,22 +173,13 @@ const List<GrammarSection> grammarSections = [
         label: 'Można – ～てもいいです',
         icon: Icons.check_circle_outline_rounded,
       ),
-      GrammarTopic(
-        label: 'Nie można – ～てはいけません',
-        icon: Icons.block_rounded,
-      ),
+      GrammarTopic(label: 'Nie można – ～てはいけません', icon: Icons.block_rounded),
       GrammarTopic(
         label: 'Prośba „nie rób” – ～ないでください',
         icon: Icons.do_not_disturb_rounded,
       ),
-      GrammarTopic(
-        label: 'Prośba – ～てください',
-        icon: Icons.pan_tool_rounded,
-      ),
-      GrammarTopic(
-        label: 'Zaraz po – ～てから',
-        icon: Icons.arrow_forward_rounded,
-      ),
+      GrammarTopic(label: 'Prośba – ～てください', icon: Icons.pan_tool_rounded),
+      GrammarTopic(label: 'Zaraz po – ～てから', icon: Icons.arrow_forward_rounded),
     ],
   ),
   GrammarSection(

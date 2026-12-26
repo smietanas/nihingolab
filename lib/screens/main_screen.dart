@@ -1,24 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../components/bottom_menu.dart';
-import '../components/flip_category_tile.dart';
-import '../components/update_gate.dart';
-import '../components/search_field.dart';
+import '../components/main_category_tile.dart';
 import '../components/responsive_grid.dart';
-import '../components/square_category_tile.dart';
-import '../data/pin_library.dart';
-import 'kanji/kanji_screen.dart';
-import 'flashcards_screen.dart';
-import 'general/general_screen.dart';
-import 'grammar/grammar_screen.dart';
-import 'kana/kana_menu_screen.dart';
-import 'listening/listening_screen.dart';
-import 'numbers/numbers_screen.dart';
-import 'practice/grammar_guess_screen.dart';
-import 'practice/questions_screen.dart';
-import 'quick_review_screen.dart';
-import 'practice/sentences_screen.dart';
-import 'practice/verb_form_guess_screen.dart';
+import '../components/search_field.dart';
+import '../components/update_gate.dart';
+import '../data/main_categories.dart';
+import 'category_group_screen.dart';
 import 'welcome_screen.dart';
 
 class MainScreen extends StatefulWidget {
@@ -30,6 +18,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   static const Color _accent = Color(0xFF8C5A2B);
+  static const Color _green = Color(0xFF2E7D32);
 
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
@@ -59,214 +48,20 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
-  List<({String label, IconData icon, Widget Function() screen})> get _tiles =>
-      [
-        (
-          label: 'Ogólne',
-          icon: Icons.menu_book_rounded,
-          screen: () => const GeneralScreen(),
-        ),
-        (
-          label: 'Liczbowe',
-          icon: Icons.numbers_rounded,
-          screen: () => const NumbersScreen(),
-        ),
-        (
-          label: 'Gramatyki',
-          icon: Icons.text_fields_rounded,
-          screen: () => const GrammarScreen(),
-        ),
-        (
-          label: 'Zdania',
-          icon: Icons.brush_rounded,
-          screen: () => const SentencesScreen(),
-        ),
-        (
-          label: 'Pytania',
-          icon: Icons.translate_rounded,
-          screen: () => const QuestionsScreen(),
-        ),
-        (
-          label: 'Odgadnij ze słuchu',
-          icon: Icons.hearing_rounded,
-          screen: () => const ListeningScreen(),
-        ),
-        (
-          label: 'Odgadnij gramatyki',
-          icon: Icons.psychology_rounded,
-          screen: () => const GrammarGuessMenuScreen(),
-        ),
-        (
-          label: 'Zgadnij formę czasownika',
-          icon: Icons.edit_note_rounded,
-          screen: () => const VerbFormGuessScreen(),
-        ),
-        (
-          label: 'Fiszki',
-          icon: Icons.auto_stories_rounded,
-          screen: () => const FlashcardsScreen(),
-        ),
-        (
-          label: 'Hiragana Katakana',
-          icon: Icons.brush_rounded,
-          screen: () => const KanaMenuScreen(),
-        ),
-        (
-          label: 'Kanji',
-          icon: Icons.font_download_rounded,
-          screen: () => const KanjiScreen(),
-        ),
-        (
-          label: 'Szybka powtórka',
-          icon: Icons.bolt_rounded,
-          screen: () => const QuickReviewScreen(),
-        ),
-      ];
-
-  Widget _tileWidget(
-    ({String label, IconData icon, Widget Function() screen}) tile,
-  ) {
-    void onPressed() {
-      Navigator.of(context)
-          .push(MaterialPageRoute(builder: (_) => tile.screen()));
-    }
-
-    final back = switch (tile.label) {
-      'Hiragana Katakana' => const Text(
-        'あ い う え お\nア イ ウ エ オ',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Color(0xFF7B1FA2),
-          fontSize: 12.5,
-          fontWeight: FontWeight.w800,
-          height: 1.5,
-        ),
-      ),
-      'Kanji' => const Text(
-        '日本語　漢字\n学生　先生',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Color(0xFF7B1FA2),
-          fontSize: 12.5,
-          fontWeight: FontWeight.w800,
-          height: 1.5,
-        ),
-      ),
-      'Szybka powtórka' => AnimatedBuilder(
-        animation: PinLibrary.instance,
-        builder: (context, _) {
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                'Podpiętych kategorii\ndo powtórki:',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(0xFF5C4632),
-                  fontSize: 11,
-                  height: 1.3,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '${PinLibrary.instance.items.length}',
-                style: const TextStyle(
-                  color: Color(0xFF7B1FA2),
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-      _ => null,
-    };
-
-    if (back != null) {
-      return FlipCategoryTile(
-        label: tile.label,
-        icon: tile.icon,
-        back: back,
-        onPressed: onPressed,
-      );
-    }
-
-    return SquareCategoryTile(
-      label: tile.label,
-      icon: tile.icon,
-      onPressed: onPressed,
-    );
-  }
-
-  Widget _grid(
-    List<({String label, IconData icon, Widget Function() screen})> tiles, {
-    bool padToThree = false,
+  void _openGroup({
+    required String title,
+    required String description,
+    required List<MainCategory> categories,
+    required Color color,
   }) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = categoryGridColumns(constraints.maxWidth);
-        return GridView.count(
-          crossAxisCount: columns,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 16,
-          crossAxisSpacing: 16,
-          childAspectRatio: 1,
-          children: [
-            for (final tile in tiles) _tileWidget(tile),
-            if (padToThree)
-              for (var index = tiles.length; index < columns; index++)
-                const SizedBox.shrink(),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _divider() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      child: Row(
-        children: [
-          Expanded(
-            child: Container(
-              height: 1,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    _accent.withValues(alpha: 0.05),
-                    _accent.withValues(alpha: 0.3),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Container(
-              width: 7,
-              height: 7,
-              decoration: const BoxDecoration(
-                color: Color(0xFFC0392B),
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Container(
-              height: 1,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    _accent.withValues(alpha: 0.3),
-                    _accent.withValues(alpha: 0.05),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CategoryGroupScreen(
+          title: title,
+          description: description,
+          categories: categories,
+          color: color,
+        ),
       ),
     );
   }
@@ -274,8 +69,8 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     final query = _query.toLowerCase();
-    final tiles = _tiles
-        .where((tile) => tile.label.toLowerCase().contains(query))
+    final results = allCategories
+        .where((category) => category.label.toLowerCase().contains(query))
         .toList();
 
     return Scaffold(
@@ -331,33 +126,61 @@ class _MainScreenState extends State<MainScreen> {
                   ),
                 ),
               Expanded(
-                child: query.isEmpty
-                    ? SingleChildScrollView(
+                child: query.isNotEmpty
+                    ? results.isEmpty
+                          ? const Center(
+                              child: Text(
+                                'Brak pasujących kategorii',
+                                style: TextStyle(
+                                  color: Color(0xFF5C4632),
+                                  fontSize: 15,
+                                ),
+                              ),
+                            )
+                          : SingleChildScrollView(
+                              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                              child: _searchGrid(results),
+                            )
+                    : SingleChildScrollView(
                         padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            _grid(_tiles.sublist(0, 3)),
-                            _divider(),
-                            _grid(_tiles.sublist(3, 9)),
-                            _divider(),
-                            _grid(_tiles.sublist(9, 12)),
+                            _groupCard(
+                              title: 'Nauka',
+                              description:
+                                  'Tutaj nauczysz się wszystkich partykuł, '
+                                  'rzeczy związanych z liczbami, '
+                                  'klasyfikatorami, różnych gramatyk '
+                                  'oraz znaków hiragany, katakany i Kanji.',
+                              icon: Icons.school_rounded,
+                              color: _accent,
+                              onPressed: () => _openGroup(
+                                title: 'Nauka',
+                                description: 'Wybierz dział, którego chcesz się nauczyć.',
+                                categories: learningCategories,
+                                color: _accent,
+                              ),
+                            ),
+                            const SizedBox(height: 18),
+                            _groupCard(
+                              title: 'Ćwiczenia',
+                              description:
+                                  'Tutaj przećwiczysz zdania, pytania, '
+                                  'gramatyki, jak również hiraganę '
+                                  'i katakanę.',
+                              icon: Icons.fitness_center_rounded,
+                              color: _green,
+                              onPressed: () => _openGroup(
+                                title: 'Ćwiczenia',
+                                description:
+                                    'Wybierz ćwiczenie, które chcesz wykonać.',
+                                categories: practiceCategories,
+                                color: _green,
+                              ),
+                            ),
                           ],
                         ),
-                      )
-                    : tiles.isEmpty
-                    ? const Center(
-                        child: Text(
-                          'Brak pasujących kategorii',
-                          style: TextStyle(
-                            color: Color(0xFF5C4632),
-                            fontSize: 15,
-                          ),
-                        ),
-                      )
-                    : SingleChildScrollView(
-                        padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                        child: _grid(tiles),
                       ),
               ),
               const BottomMenu(),
@@ -365,6 +188,92 @@ class _MainScreenState extends State<MainScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _groupCard({
+    required String title,
+    required String description,
+    required IconData icon,
+    required Color color,
+    required VoidCallback onPressed,
+  }) {
+    return Material(
+      color: Colors.white.withValues(alpha: 0.9),
+      borderRadius: BorderRadius.circular(26),
+      elevation: 3,
+      shadowColor: color.withValues(alpha: 0.2),
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(26),
+        child: Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(color: color.withValues(alpha: 0.4)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 58,
+                height: 58,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(icon, color: color, size: 30),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: color,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      description,
+                      style: const TextStyle(
+                        color: Color(0xFF5C4632),
+                        fontSize: 13,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(Icons.chevron_right_rounded, color: color, size: 26),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _searchGrid(List<MainCategory> categories) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = categoryGridColumns(constraints.maxWidth);
+        return GridView.count(
+          crossAxisCount: columns,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          childAspectRatio: 1,
+          children: [
+            for (final category in categories)
+              MainCategoryTile(category: category),
+          ],
+        );
+      },
     );
   }
 }
